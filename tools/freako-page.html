@@ -1,0 +1,2016 @@
+<title>Explore My Freakness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one long story page built from "answers". Each world is a tall section with a sticky full-screen stage; captions sit on the stage, the next world takes over as you scroll. Single dark look by choice: a night-to-sunrise film. */
+:root{
+  --ink:#070908;
+  --ink-2:#111513;
+  --paper:#f5eee0;
+  --dim:#b9bcaf;
+  --orange:#f0913f;
+  --line:rgba(245,238,224,.18);
+  --glass:rgba(10,13,11,.62);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font:16px/1.55 var(--body);margin:0}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.gutter{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{display:flex;gap:12px;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.eyebrow i{font-style:normal;color:var(--dim)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;text-wrap:balance;margin:0}
+h2{font-weight:800;font-size:clamp(32px,4.6vw,58px);line-height:.97}
+p{margin:0}
+.lead{color:var(--dim);font-size:17px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 18px;font-weight:600;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;border:0}
+.btn.solid{background:var(--orange);color:var(--ink)}
+.btn.ghost{background:rgba(7,9,8,.4);color:var(--paper);border:1px solid var(--line)}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:rgba(7,9,8,.62);border:1px solid var(--line);border-radius:999px;padding:6px 9px;backdrop-filter:blur(6px)}
+.ai-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;background:linear-gradient(to bottom,rgba(7,9,8,.7),transparent)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
+.wordmark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}
+.brand span:not(.wordmark){font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-actions{display:flex;gap:8px;flex:none}
+.bar .btn{padding:10px 14px;font-size:13px}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--orange);z-index:21}
+.worlds{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:19;display:grid;gap:4px;justify-items:end;list-style:none;margin:0;padding:0}
+.worlds a{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--dim);padding:5px 0;transition:color .3s}
+.worlds a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
+.worlds:hover a span,.worlds a.on span{opacity:1;transform:none}
+.worlds a::after{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,border-color .3s}
+.worlds a.on{color:var(--paper)}
+.worlds a.on::after{background:var(--orange);border-color:var(--orange)}
+
+/* intro builder */
+.intro{min-height:100vh;display:grid;align-items:center;padding-block:calc(96px + env(safe-area-inset-top,0px)) 64px;background:radial-gradient(80% 60% at 70% 30%,rgba(240,145,63,.13),transparent 70%),var(--ink)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;max-width:1180px;margin-inline:auto;width:100%}
+.intro h1{font-weight:800;font-size:clamp(44px,6.6vw,92px);line-height:.92;margin:18px 0 20px}
+.intro h1 em{font-style:normal;color:var(--orange)}
+.builder{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);display:grid;gap:16px;min-width:0}
+.builder header{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.builder header b{color:var(--orange);font-weight:500}
+.q{display:grid;gap:8px}
+.q label{font:500 12px/1.2 var(--body);color:var(--dim)}
+.field{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:rgba(255,255,255,.02);font-size:15px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.field .caret{display:inline-block;width:2px;height:18px;background:var(--orange);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;background:rgba(240,145,63,.14);color:var(--paper);border:1px solid rgba(240,145,63,.4);opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.chip.in{opacity:1;transform:none}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--dim);display:flex;justify-content:space-between;align-items:center;transition:all .3s}
+.toggle div.sel{border-color:var(--orange);color:var(--paper);background:rgba(240,145,63,.1)}
+.build-bar{height:44px;border-radius:12px;background:var(--orange);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.build-bar i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.28);width:0;transition:width .25s linear}
+.build-bar span{position:relative}
+.scroll-cue{margin-top:28px;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.scroll-cue svg{width:12px;height:12px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+/* shared sticky world */
+.world{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,transparent,rgba(5,7,6,.86));pointer-events:none;z-index:2}
+.shade-l{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,7,6,.78),rgba(5,7,6,.2) 55%,transparent);pointer-events:none;z-index:2}
+.caption{position:absolute;z-index:4;left:max(32px,env(safe-area-inset-left,0px));bottom:calc(36px + env(safe-area-inset-bottom,0px));width:min(500px,calc(100% - 64px));display:grid}
+.cap{grid-area:1/1;align-self:end;opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.cap.on{opacity:1;transform:none;visibility:visible;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.cap h2{margin:14px 0 12px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.cap p{color:var(--dim);font-size:16.5px;max-width:44ch}
+
+/* bench */
+#bench{height:520vh}
+#stage3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.layer{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.layer svg{position:absolute;inset:0;width:100%;height:100%}
+.callout{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.callout b{display:block;font:600 13px/1.2 var(--body);color:var(--paper)}
+.callout span{display:block;font:500 10.5px/1.5 var(--mono);color:var(--orange);letter-spacing:.06em;text-transform:uppercase}
+.layer line{stroke:rgba(245,238,224,.55);stroke-width:1}
+.layer circle{fill:var(--orange)}
+.polaroid{position:absolute;z-index:4;right:max(64px,env(safe-area-inset-right,0px));top:calc(90px + env(safe-area-inset-top,0px));width:min(300px,34vw);background:#efe7d6;padding:10px 10px 14px;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:rotate(3deg);transition:opacity .6s,transform .6s}
+.polaroid img{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:2px}
+.polaroid figcaption{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font:500 11px/1.2 var(--mono);color:#3a332b;letter-spacing:.04em}
+.polaroid figcaption b{font:700 14px/1 var(--display);letter-spacing:-.01em}
+.polaroid.off{opacity:0;transform:rotate(8deg) translateY(-30px)}
+.nogl #stage3d{display:none}
+.nogl #bench .stage{background:url(img/bench.webp) center/cover}
+
+/* trek map */
+#trek{height:640vh}
+#trek .stage{background:#1d2a20}
+.map{position:absolute;left:0;top:0;width:2044px;height:1142px;transform-origin:0 0;will-change:transform}
+.map img{width:2044px;height:1142px;max-width:none}
+.map svg{position:absolute;inset:0;width:2044px;height:1142px;overflow:visible}
+.route-plan{fill:none;stroke:rgba(255,255,255,.75);stroke-width:4;stroke-dasharray:2 16;stroke-linecap:round}
+.route-glow{fill:none;stroke:#ff8a32;stroke-width:26;stroke-linecap:round;stroke-linejoin:round;opacity:.45;filter:url(#blur)}
+.route{fill:none;stroke:#ffd29a;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.pin circle.dot{fill:#f5eee0;stroke:#2a2620;stroke-width:4;transition:fill .4s}
+.pin circle.ring{fill:none;stroke:var(--orange);stroke-width:4;opacity:0}
+.pin.on circle.dot{fill:var(--orange)}
+.pin.on circle.ring{animation:ring 2s ease-out infinite}
+@keyframes ring{0%{opacity:.9;r:16}100%{opacity:0;r:46}}
+.pin text{font:700 30px var(--display);fill:#fff;paint-order:stroke;stroke:rgba(10,12,10,.75);stroke-width:7px;letter-spacing:-.01em}
+.camp-card{position:absolute;z-index:4;left:max(32px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-46%);width:min(400px,calc(100% - 64px));display:grid}
+.ccard{grid-area:1/1;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);visibility:hidden;transition:opacity .55s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.ccard.on{opacity:1;transform:none;visibility:visible;transition:opacity .55s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.ccard figure{margin:0;position:relative}
+.ccard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ccard figure .ai-tag{position:absolute;left:12px;bottom:12px}
+.ccard .body{padding:18px 20px 20px;display:grid;gap:8px}
+.ccard h3{font-weight:800;font-size:26px;line-height:1.05}
+.ccard p{color:var(--dim);font-size:15px}
+.trek-head{position:absolute;z-index:4;left:max(32px,env(safe-area-inset-left,0px));top:calc(84px + env(safe-area-inset-top,0px));transition:opacity .5s}
+.trek-head h2{font-size:clamp(28px,3.6vw,46px);margin-top:12px}
+.trek-meta{position:absolute;z-index:4;right:max(64px,env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));text-align:right;font:500 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.trek-meta strong{display:block;font:500 26px/1 var(--mono);letter-spacing:-.03em;text-transform:none;font-variant-numeric:tabular-nums}
+.fade-in{position:absolute;inset:0;background:#000;z-index:5;pointer-events:none}
+
+/* hobby worlds */
+.hobby{height:300vh}
+.hobby .art{position:absolute;inset:-4%;background-size:cover;background-position:center;will-change:transform}
+.hobby .copy{position:absolute;z-index:4;left:max(32px,env(safe-area-inset-left,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 64px));display:grid;gap:14px}
+.hobby .copy .ai-tag{justify-self:start}
+.lines{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.lines li{display:flex;gap:12px;align-items:baseline;font-size:17px;opacity:.15;transform:translateX(-8px);transition:opacity .5s,transform .5s}
+.lines li.in{opacity:1;transform:none}
+.lines li b{font:500 11px/1 var(--mono);color:var(--orange);letter-spacing:.1em;flex:none}
+.play-card{position:absolute;z-index:4;right:max(64px,env(safe-area-inset-right,0px));top:calc(96px + env(safe-area-inset-top,0px));background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:12px;min-width:220px}
+.play-card .score{display:flex;justify-content:space-between;align-items:baseline;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.play-card .score strong{font:500 34px/1 var(--mono);color:var(--paper);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.play-card .btn{justify-content:center}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--dim)}
+.rules li::before{content:"· ";color:var(--orange)}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.fx svg{position:absolute;inset:0;width:100%;height:100%}
+.six{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);font:800 clamp(64px,12vw,170px)/1 var(--display);color:var(--orange);letter-spacing:-.06em;opacity:0;text-shadow:0 10px 60px rgba(0,0,0,.5);pointer-events:none;z-index:5}
+.six.go{animation:six 1.3s cubic-bezier(.2,.9,.2,1)}
+@keyframes six{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+
+/* web world */
+#web{height:340vh}
+#web .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#0b0f14}
+#web .art-side{position:relative;overflow:hidden}
+#web .art-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#web .art-side .ai-tag{position:absolute;left:20px;bottom:20px;z-index:2}
+#web .work-side{display:grid;align-content:center;gap:22px;padding:calc(84px + env(safe-area-inset-top,0px)) max(72px,env(safe-area-inset-right,0px)) 40px 48px;min-width:0}
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f6f1e7;color:#1d1a16;box-shadow:0 30px 70px rgba(0,0,0,.5);min-width:0}
+.browser .chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#e5ddcd}
+.browser .chrome i{width:9px;height:9px;border-radius:50%;background:#c9bfab}
+.browser .chrome span{margin-left:10px;font:500 11px/1 var(--mono);color:#6d6457;background:#f6f1e7;border-radius:6px;padding:5px 10px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.site{padding:14px;display:grid;gap:10px;min-height:230px}
+.blk{border-radius:8px;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),background .6s}
+.blk.in{opacity:1;transform:none}
+.site .nav{height:22px;display:flex;justify-content:space-between;align-items:center}
+.site .nav b{font:800 14px/1 var(--display);color:#2e5d3a}
+.site .nav span{display:flex;gap:8px}
+.site .nav span i{width:30px;height:6px;border-radius:3px;background:#cfc4b0}
+.site .hero{height:96px;background:linear-gradient(120deg,#2e5d3a,#6f9a4a);display:flex;flex-direction:column;justify-content:center;padding:0 16px;gap:8px}
+.site .hero i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.85);width:60%}
+.site .hero i+i{width:38%;height:7px;opacity:.7}
+.site .hero em{display:block;width:90px;height:22px;border-radius:999px;background:#f0913f;margin-top:4px}
+.site .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.site .cards div{height:62px;border-radius:8px;background:#e9e1d1}
+.site .foot{height:20px;background:#ddd3c0}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sites a{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:rgba(255,255,255,.02);transition:border-color .3s,background .3s;min-width:0}
+.sites a:hover{border-color:var(--orange);background:rgba(240,145,63,.07)}
+.sites b{font:700 15px/1.2 var(--display)}
+.sites span{font-size:12.5px;color:var(--dim)}
+.sites em{font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+
+/* make yours */
+.yours{padding-block:120px 80px;background:radial-gradient(70% 60% at 30% 20%,rgba(240,145,63,.12),transparent 70%),var(--ink)}
+.yours-grid{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.yours h2{margin:16px 0 14px}
+.form{display:grid;gap:18px;margin-top:28px}
+.form label{display:grid;gap:8px;font-size:13px;color:var(--dim)}
+.form input[type=text]{height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--paper);padding:0 14px;font-size:15px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button:hover{border-color:var(--orange)}
+.picks button{border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);padding:9px 13px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .25s}
+.picks button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes button{border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--dim);padding:12px;text-align:left;cursor:pointer;display:grid;gap:3px;font-size:13px}
+.modes button b{color:var(--paper);font-size:14px}
+.modes button[aria-pressed=true]{border-color:var(--orange);background:rgba(240,145,63,.1)}
+.preview{position:sticky;top:90px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5);min-width:0}
+.pv-scene{position:relative;aspect-ratio:4/3;overflow:hidden;transition:background .6s}
+.pv-scene svg{position:absolute;inset:0;width:100%;height:100%}
+.pv-scene .ai-tag{position:absolute;left:14px;top:14px}
+.pv-water{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pv-water span{font:800 clamp(34px,6vw,64px)/1 var(--display);color:rgba(255,255,255,.16);transform:rotate(-14deg);letter-spacing:-.04em}
+.pv-body{padding:20px 22px 22px;background:var(--ink-2);display:grid;gap:10px}
+.pv-body small{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pv-body h3{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1}
+.pv-body h3 em{font-style:normal;color:var(--pv,#f0913f);transition:color .5s}
+.pv-worlds{display:flex;flex-wrap:wrap;gap:6px}
+.pv-worlds span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.price{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.price div{font-size:13px;color:var(--dim)}
+.price strong{display:block;font:800 24px/1 var(--display);color:var(--paper)}
+footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}
+footer .wordmark{font-size:18px}
+
+@media (max-width:820px){
+  .intro-grid,.yours-grid{grid-template-columns:1fr;gap:36px}
+  .worlds{display:none}
+  .bar .btn.ghost{display:none}
+  .brand span:not(.wordmark){display:none}
+  .caption,.hobby .copy{left:max(16px,env(safe-area-inset-left,0px));width:calc(100% - 32px);bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .polaroid{right:16px;top:calc(76px + env(safe-area-inset-top,0px));width:46vw}
+  .camp-card{left:16px;right:16px;width:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:none}
+  .ccard{display:grid;grid-template-columns:110px minmax(0,1fr)}
+  .ccard img{height:100%;aspect-ratio:auto}
+  .ccard figure .ai-tag{display:none}
+  .ccard .body{padding:14px}
+  .ccard h3{font-size:20px}
+  .ccard p{font-size:13.5px}
+  .trek-meta{display:none}
+  .trek-head{left:16px}
+  .play-card{right:16px;top:calc(72px + env(safe-area-inset-top,0px));min-width:0;padding:12px 14px}
+  .play-card .rules{display:none}
+  .play-card .score strong{font-size:26px}
+  .lines li{font-size:15px}
+  #cricket .art{background-position:62% center}
+  #badminton .art{background-position:70% center}
+  .bar{background:rgba(7,9,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-bottom:12px}
+  .polaroid{width:32vw;top:calc(70px + env(safe-area-inset-top,0px));right:12px;padding:6px 6px 8px}
+  .polaroid figcaption{margin-top:6px;font-size:9px}
+  .polaroid figcaption b{font-size:11px}
+  .polaroid figcaption .ai-tag{display:none}
+  .pin text{display:none}
+  .trek-head{top:calc(76px + env(safe-area-inset-top,0px))}
+  .trek-head h2{font-size:26px}
+  .yours{padding-block:90px 60px}
+  #web .stage{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}
+  #web .work-side{padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));align-content:start;gap:14px}
+  .site{min-height:150px}
+  .site .hero{height:64px}
+  .site .cards div{height:36px}
+  .sites{grid-template-columns:1fr 1fr}
+  .sites span{display:none}
+  .preview{position:relative;top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .cap,.cap.on,.ccard,.ccard.on{transition:opacity .2s linear,visibility 0s}
+  .scroll-cue svg,.field .caret{animation:none}
+}
+</style>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="bar gutter">
+  <a class="brand" href="#top"><span class="wordmark">freako</span><span>Gopi's page</span></a>
+  <div class="bar-actions">
+    <button class="btn ghost" id="play" type="button"><svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path id="playIcon" d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span id="playLabel">Play the story</span></button>
+    <a class="btn solid" href="#yours" data-quiz="">Make yours</a>
+  </div>
+</header>
+<nav aria-label="Worlds"><ul class="worlds" id="worlds">
+  <li><a href="#top" data-sec="top"><span>Answers</span></a></li>
+  <li><a href="#bench" data-sec="bench"><span>Repair bench</span></a></li>
+  <li><a href="#trek" data-sec="trek"><span>Trekking</span></a></li>
+  <li><a href="#badminton" data-sec="badminton"><span>Badminton</span></a></li>
+  <li><a href="#cricket" data-sec="cricket"><span>Cricket</span></a></li>
+  <li><a href="#web" data-sec="web"><span>Websites</span></a></li>
+  <li><a href="#yours" data-sec="yours"><span>Make yours</span></a></li>
+</ul></nav>
+
+<main>
+<section class="intro gutter" id="top">
+  <div class="intro-grid">
+    <div>
+      <div class="eyebrow">A Freako page <i>built from 5 answers</i></div>
+      <h1>Everyone is a <em>freak</em> for something.</h1>
+      <p class="lead">Gopi answered a few questions. Freako turned the answers into this page: one world for each thing he can't stop doing. Scroll to explore his freakness, then make yours.</p>
+      <div class="scroll-cue">Scroll to explore <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    </div>
+    <div class="builder" aria-label="Gopi's answers">
+      <header><span>Freako page builder</span><b id="stepLabel">Answers</b></header>
+      <div class="q"><label>Your name</label><div class="field" id="fName"><span id="nameText"></span><span class="caret"></span></div></div>
+      <div class="q"><label>What are you a freak for?</label>
+        <div class="field" id="fFreaks">
+          <span class="chip">Fixing broken things</span><span class="chip">Trekking</span><span class="chip">Badminton</span><span class="chip">Cricket</span><span class="chip">Building websites</span>
+        </div></div>
+      <div class="q"><label>Your story in one line</label><div class="field"><span id="lineText"></span></div></div>
+      <div class="q"><label>Pictures</label>
+        <div class="toggle"><div id="mOwn">My own photos</div><div id="mAi">AI-painted from my photos</div></div></div>
+      <div class="build-bar"><i id="buildFill"></i><span id="buildText">Waiting for answers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="bench" aria-label="World 1: the repair bench">
+  <div class="stage">
+    <canvas id="stage3d" aria-hidden="true"></canvas>
+    <div class="layer" id="layer" aria-hidden="true"><svg id="lines"></svg></div>
+    <figure class="polaroid" id="polaroid"><img src="img/bench.webp" alt="Painted scene: young Gopi opening a cracked phone at a repair bench in Erode"><figcaption><span><b>Erode, 2018</b><br>the repair shop</span><span class="ai-tag" style="color:#efe7d6">AI-painted</span></figcaption></figure>
+    <div class="shade-b"></div>
+    <div class="caption">
+      <article class="cap on"><div class="eyebrow">World 1 · Fixing broken things <i>2018</i></div><h2>It started with a cracked screen.</h2><p>After a mobile hardware course, Gopi spent two years repairing phones and laptops. Every fault had a cause, if you opened the device up carefully enough.</p></article>
+      <article class="cap"><div class="eyebrow">Open it up <i>2019</i></div><h2>Take it apart until the problem has nowhere to hide.</h2><p>Repair is a hard business to profit from, but the habit stuck: see how it really works before touching anything.</p></article>
+      <article class="cap"><div class="eyebrow">The switch <i>November 2020</i></div><h2>Then the circuits turned into code.</h2><p>He moved into software. Same job, different tools: once he fixed broken phones; now he fixes and builds websites.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="trek" aria-label="World 2: trekking">
+  <div class="stage">
+    <div class="map" id="map">
+      <img src="img/valley.webp" alt="Painted map of the Valley of Flowers with a river, a suspension bridge and a snowy peak" width="2044" height="1142">
+      <svg viewBox="0 0 2044 1142" aria-hidden="true">
+        <defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+        <path class="route-plan" id="routePlan"/>
+        <path class="route-glow" id="routeGlow"/>
+        <path class="route" id="route"/>
+        <g id="pins"></g>
+      </svg>
+    </div>
+    <div class="shade-l"></div>
+    <div class="fade-in" id="trekFade"></div>
+    <div class="trek-head" id="trekHead"><div class="eyebrow">World 2 · Trekking <i>Valley of Flowers</i></div><h2>Every climb is<br>one camp at a time.</h2></div>
+    <div class="camp-card" id="campCards"></div>
+    <div class="trek-meta" aria-hidden="true">Treks done<strong id="trekCount">3</strong>Valley of Flowers · Velliangiri · Kannagi</div>
+  </div>
+</section>
+
+<section class="world hobby" id="badminton" aria-label="World 3: badminton">
+  <div class="stage">
+    <div class="art" style="background-image:url(img/badminton.webp)" role="img" aria-label="Painted scene: Gopi jumping for a smash in an indoor badminton court"></div>
+    <div class="fx" id="fxShuttle" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="shuttlePath" d="M14 78 Q 45 -6 92 40" fill="none"/></svg></div>
+    <div class="shade-b"></div>
+    <div class="play-card"><div class="score">Smashes<strong id="smashCount">0</strong></div><button class="btn solid" id="smashBtn" type="button">Hit a smash</button></div>
+    <div class="copy">
+      <span class="ai-tag">AI-painted from Gopi's photos</span>
+      <div class="eyebrow">World 3 · Badminton</div>
+      <h2>Fast hands, calm head.</h2>
+      <ul class="lines" data-lines>
+        <li><b>01</b>Footwork first. Power follows.</li>
+        <li><b>02</b>Read the shuttle early, commit late.</li>
+        <li><b>03</b>Every point resets. So does every bug.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="world hobby" id="cricket" aria-label="World 4: cricket">
+  <div class="stage">
+    <div class="art" style="background-image:url(img/cricket.webp)" role="img" aria-label="Painted scene: Gopi in cricket whites at the moment of release, bowling fast at a batsman on a club ground"></div>
+    <div class="six" id="six" aria-hidden="true">BOWLED!</div>
+    <div class="shade-b"></div>
+    <div class="play-card"><div class="score">Wickets<strong id="runCount">0</strong></div><button class="btn solid" id="sixBtn" type="button">Bowl a yorker</button></div>
+    <div class="copy">
+      <span class="ai-tag">AI-painted from Gopi's photos</span>
+      <div class="eyebrow">World 4 · Cricket <i>club fast bowler</i></div>
+      <h2>Runs in hard. Aims at the stumps.</h2>
+      <ul class="lines" data-lines>
+        <li><b>01</b>Plays club cricket as a fast bowler.</li>
+        <li><b>02</b>Pace comes from rhythm, not just strength.</li>
+        <li><b>03</b>Same as shipping: hit the right spot, over and over.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="web" aria-label="World 5: building websites">
+  <div class="stage">
+    <div class="art-side"><img src="img/webdev.webp" alt="Painted scene: Gopi building a website late at night with filter coffee beside two monitors"><span class="ai-tag">AI-painted from Gopi's photos</span></div>
+    <div class="work-side">
+      <div class="eyebrow">World 5 · Building websites <i>2020–now</i></div>
+      <h2>Now he builds the web.</h2>
+      <p class="lead">Same habit as the repair bench: find the real problem, then build it properly. Seven sites so far, for shops and companies in India, Singapore and Canada.</p>
+      <div class="browser" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span id="url">meharmart.com</span></div>
+        <div class="site"><div class="blk nav"><b>Mehar Mart</b><span><i></i><i></i><i></i></span></div><div class="blk hero"><i></i><i></i><em></em></div><div class="blk cards"><div></div><div></div><div></div></div><div class="blk foot"></div></div></div>
+      <div class="sites">
+        <a href="https://meharmart.com/" target="_blank" rel="noopener"><em>Built from scratch</em><b>Mehar Mart</b><span>Grocery, Chennai: delivery check, WhatsApp ordering</span></a>
+        <a href="https://araboutique.com/" target="_blank" rel="noopener"><em>Built from scratch</em><b>Ara Boutique</b><span>Fashion jewellery: variants, wishlist, tracking</span></a>
+        <a href="https://www.hepda.co/" target="_blank" rel="noopener"><em>Full revamp</em><b>HEPDA</b><span>Industrial networking, Singapore and Canada</span></a>
+        <a href="https://www.imsconsultancy.com.sg/" target="_blank" rel="noopener"><em>Full revamp</em><b>IMS Consultancy</b><span>ISO consultancy, Singapore</span></a>
+      </div>
+      <div><a class="btn ghost" id="workLink" href="#yours">Need a website? See how he works →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="yours gutter" id="yours">
+  <div class="yours-grid">
+    <div>
+      <div class="eyebrow">Your turn</div>
+      <h2>What are you a freak for?</h2>
+      <p class="lead">Pick up to 3 things you love. Take the 90-second freak quiz, share the memories behind them and a few photos, and Freako builds an animated world for each one, like the worlds above. Make one for yourself, or as a gift.</p>
+      <div class="form">
+        <div><label style="margin-bottom:8px">Pick a freak to start. You can add up to 3</label>
+          <div class="picks" id="picks"><button type="button" data-quiz="0">Book</button><button type="button" data-quiz="1">Movie</button><button type="button" data-quiz="2">Gym</button><button type="button" data-quiz="3">Dance & Music</button><button type="button" data-quiz="4">Food</button><button type="button" data-quiz="5">Dress</button><button type="button" data-quiz="6">Gaming</button><button type="button" data-quiz="7">Cricket & Sports</button><button type="button" data-quiz="8">Travel</button><button type="button" data-quiz="9">Tech & Gadget</button><button type="button" data-quiz="10">Pet</button><button type="button" data-quiz="">Something else</button></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" type="button" data-quiz="">Start the freak quiz</button><button class="btn ghost" type="button" data-quiz="sample">See an example story</button></div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="pv-scene" style="background:linear-gradient(160deg,#2a1d10,#7a4a1c)"><span class="ai-tag">Example result</span>
+        <div style="position:absolute;left:22px;bottom:20px;right:22px;display:grid;gap:6px">
+          <div style="font:800 clamp(64px,12vw,96px)/.85 var(--display);letter-spacing:-.06em;color:var(--orange)">72</div>
+          <div style="font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Freak Score</div></div></div>
+      <div class="pv-body">
+        <small>getfreako.com/your-name</small>
+        <h3>Fur Fanatic · <em>Dog Devotee</em></h3>
+        <div class="pv-worlds"><span>10 tap questions</span><span>11 freak types</span><span>No login</span><span>18+</span></div>
+        <div class="price"><div><strong>₹299</strong>Free preview. Pay only to unlock and publish.</div><button class="btn solid" type="button" data-quiz="">Start free</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="gutter"><span><span class="wordmark">freako</span>&nbsp; Made with Freako · getfreako.com is coming soon</span><span>Gopi's page · Erode, Tamil Nadu</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+/* ===== shared page logic (no 3D) ===== */
+window.Freako = (() => {
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const prog = el => { const r = el.getBoundingClientRect(); const total = r.height - innerHeight; return { p: total > 0 ? clamp(-r.top / total) : 0, vis: r.top < innerHeight && r.bottom > 0 }; };
+
+  /* intro: answers type themselves in, then the page "builds" */
+  (function intro() {
+    const name = 'Gopi Sekar', line = 'From a repair bench in Erode to building the web.';
+    const nameEl = $('#nameText'), lineEl = $('#lineText'), chips = [...document.querySelectorAll('#fFreaks .chip')];
+    const fill = $('#buildFill'), txt = $('#buildText'), step = $('#stepLabel');
+    const caret = document.querySelector('#fName .caret');
+    if (reduce) { nameEl.textContent = name; lineEl.textContent = line; chips.forEach(c => c.classList.add('in')); $('#mAi').classList.add('sel'); fill.style.width = '100%'; txt.textContent = '5 worlds ready. Scroll down'; step.textContent = 'Built'; return; }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const type = async (el, s, d) => { for (const ch of s) { el.textContent += ch; await wait(d); } };
+    (async () => {
+      await wait(500); await type(nameEl, name, 70); caret.remove();
+      for (const c of chips) { await wait(260); c.classList.add('in'); }
+      await wait(300); await type(lineEl, line, 24);
+      await wait(250); $('#mOwn').classList.add('sel'); await wait(450); $('#mOwn').classList.remove('sel'); $('#mAi').classList.add('sel');
+      step.textContent = 'Building';
+      const worlds = ['Repair bench', 'Trekking', 'Badminton', 'Cricket', 'Websites'];
+      for (let i = 0; i < worlds.length; i++) { txt.textContent = 'Building world ' + (i + 1) + ': ' + worlds[i]; fill.style.width = ((i + 1) / worlds.length * 100) + '%'; await wait(520); }
+      txt.textContent = '5 worlds ready. Scroll down'; step.textContent = 'Built';
+    })();
+  })();
+
+  /* ===== trek map ===== */
+  const camps = [
+    { x: 760, y: 1080, img: 'camp0', label: 'Trailhead', when: '2018', title: 'A screwdriver and a cracked screen', text: 'Two years at the repair bench in Erode. The first climb is learning how things work.' },
+    { x: 1031, y: 1013, img: 'camp1', label: 'The switch', when: 'Nov 2020', title: 'Crossing into software', text: 'He left hardware behind and walked across into code: an internship, then a full-stack role.' },
+    { x: 1189, y: 817, img: 'camp2', label: 'Lessons', when: '2021–2025', title: 'Six years of shipping', text: 'E-commerce products, payment integrations, interactive interfaces, and two promotions along the way.' },
+    { x: 966, y: 669, img: 'camp3', label: 'Off screen', when: 'weekends', title: 'Mountains, courts and streets', text: 'Valley of Flowers, Velliangiri Hills, Kannagi Hills. Then badminton and street cricket back home.' },
+    { x: 1013, y: 511, img: 'camp4', label: 'What drives me', when: 'always', title: 'Make it actually work', text: 'For the shop owner who needs orders, and the team that needs it shipped. Find the real problem, then fix it.' },
+    { x: 985, y: 120, img: 'camp5', label: 'Summit', when: '2026', title: 'Freako', text: 'A page for whatever you are a freak for. This one is his. The next one could be yours.' }
+  ];
+  const routePts = [[760, 1080], [900, 1052], [1031, 1013], [1150, 962], [1218, 880], [1189, 817], [1080, 742], [966, 669], [1040, 598], [1013, 511], [990, 410], [1008, 300], [982, 205], [985, 120]];
+  function catmull(pts) {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    }
+    return d;
+  }
+  const d = catmull(routePts);
+  const route = $('#route'), glow = $('#routeGlow'), plan = $('#routePlan');
+  [route, glow, plan].forEach(p => p.setAttribute('d', d));
+  const LEN = route.getTotalLength();
+  [route, glow].forEach(p => { p.style.strokeDasharray = LEN; p.style.strokeDashoffset = LEN; });
+  // where along the route each camp sits
+  camps.forEach(c => { let best = 1e9, at = 0; for (let s = 0; s <= LEN; s += 4) { const q = route.getPointAtLength(s); const dd = (q.x - c.x) ** 2 + (q.y - c.y) ** 2; if (dd < best) { best = dd; at = s; } } c.at = at / LEN; });
+  const pinsG = $('#pins'), NS = 'http://www.w3.org/2000/svg';
+  camps.forEach((c, i) => {
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pin'); g.setAttribute('transform', `translate(${c.x} ${c.y})`);
+    const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('class', 'ring'); ring.setAttribute('r', 16);
+    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', 'dot'); dot.setAttribute('r', 14);
+    const t = document.createElementNS(NS, 'text'); t.textContent = c.label; t.setAttribute('x', i % 2 ? -30 : 30); t.setAttribute('y', 10); t.setAttribute('text-anchor', i % 2 ? 'end' : 'start');
+    g.append(ring, dot, t); pinsG.appendChild(g); c.pin = g;
+  });
+  const cardsEl = $('#campCards');
+  camps.forEach((c, i) => {
+    const a = document.createElement('article'); a.className = 'ccard';
+    a.innerHTML = `<figure><img src="img/${c.img}.webp" alt="Painted scene from camp ${i + 1}: ${c.label}" loading="lazy"><span class="ai-tag">AI-painted from Gopi's photos</span></figure><div class="body"><div class="eyebrow">Camp ${i + 1} · ${c.label} <i>${c.when}</i></div><h3>${c.title}</h3><p>${c.text}</p></div>`;
+    cardsEl.appendChild(a); c.card = a;
+  });
+  const map = $('#map'), trekSec = $('#trek'), trekFade = $('#trekFade'), trekHead = $('#trekHead');
+  let tCur = 0, lastCamp = -2;
+  function trek(dt) {
+    const { p, vis } = prog(trekSec); if (!vis) return;
+    tCur = reduce ? p : tCur + (p - tCur) * (1 - Math.pow(.002, dt));
+    const t = sm(.06, .94, tCur);
+    route.style.strokeDashoffset = glow.style.strokeDashoffset = LEN * (1 - t);
+    const head = route.getPointAtLength(LEN * t);
+    const vw = innerWidth, vh = innerHeight, narrow = vw < 820;
+    const base = Math.max(vw / 2044, vh / 1142);
+    const zoom = 1 + (narrow ? .45 : .75) * sm(0, .1, tCur) * (1 - sm(.88, 1, tCur));
+    const s = base * zoom;
+    const fx = narrow ? .5 : .64, fy = narrow ? .36 : .5;
+    let tx = vw * fx - head.x * s, ty = vh * fy - head.y * s;
+    tx = clamp(tx, vw - 2044 * s, 0); ty = clamp(ty, vh - 1142 * s, 0);
+    map.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    trekFade.style.opacity = (1 - sm(0, .05, tCur)).toFixed(3);
+    trekHead.style.opacity = (1 - sm(.035, .065, tCur)).toFixed(3);
+    let ci = -1; camps.forEach((c, i) => { const on = t >= c.at - .004; c.pin.classList.toggle('on', on); if (on) ci = i; });
+    if (tCur < .075) ci = -1;
+    if (ci !== lastCamp) { camps.forEach((c, i) => c.card.classList.toggle('on', i === ci)); lastCamp = ci; }
+  }
+
+  /* ===== hobby worlds ===== */
+  const hobbies = [...document.querySelectorAll('.hobby')].map(sec => ({ sec, art: sec.querySelector('.art'), lines: [...sec.querySelectorAll('[data-lines] li')] }));
+  function hobbiesTick() {
+    hobbies.forEach(h => {
+      const { p, vis } = prog(h.sec); if (!vis) return;
+      const z = 1 + .1 * p;
+      h.art.style.transform = reduce ? '' : `scale(${z.toFixed(4)}) translate3d(${(-p * 1.5).toFixed(2)}%,${(p * 1).toFixed(2)}%,0)`;
+      h.lines.forEach((li, i) => li.classList.toggle('in', p > .15 + i * .2));
+    });
+  }
+  // badminton smash: a shuttle flies along an arc
+  const fx = $('#fxShuttle'), sp = $('#shuttlePath');
+  let smashes = 0;
+  $('#smashBtn').addEventListener('click', () => {
+    smashes++; $('#smashCount').textContent = smashes;
+    const el = document.createElement('div');
+    el.innerHTML = '<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 30 L8 6 Q20 0 32 6 Z" fill="#f5eee0" stroke="#5a5348" stroke-width="1.4"/><path d="M14 9 L20 30 M26 9 L20 30 M20 4 L20 30" stroke="#b9b1a2" stroke-width="1"/><circle cx="20" cy="31" r="5.5" fill="#f0913f"/></svg>';
+    el.style.cssText = 'position:absolute;left:0;top:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))';
+    fx.appendChild(el);
+    const L = sp.getTotalLength(), t0 = performance.now(), dur = reduce ? 10 : 700;
+    (function step(now) {
+      const k = clamp((now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const q = sp.getPointAtLength(L * e), q2 = sp.getPointAtLength(Math.min(L, L * e + 1));
+      const x = q.x / 100 * fx.clientWidth, y = q.y / 100 * fx.clientHeight;
+      const ang = Math.atan2((q2.y - q.y) * fx.clientHeight, (q2.x - q.x) * fx.clientWidth) * 180 / Math.PI;
+      el.style.transform = `translate(${x - 23}px,${y - 23}px) rotate(${ang - 90}deg)`; el.style.opacity = k > .85 ? (1 - k) / .15 : 1;
+      if (k < 1) requestAnimationFrame(step); else el.remove();
+    })(t0);
+  });
+  // cricket six
+  let runs = 0;
+  $('#sixBtn').addEventListener('click', () => {
+    runs += 1; $('#runCount').textContent = runs;
+    const s = $('#six'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
+  });
+
+  /* ===== web world: a site assembles itself ===== */
+  const webSec = $('#web'), blks = [...document.querySelectorAll('#web .blk')], urlEl = $('#url');
+  const sitesCycle = [['meharmart.com', 'Mehar Mart', '#2e5d3a,#6f9a4a'], ['araboutique.com', 'Ara Boutique', '#7a3b54,#c86f8a'], ['hepda.co', 'HEPDA', '#1d3a5f,#3f7ab5'], ['imsconsultancy.com.sg', 'IMS Consultancy', '#24433f,#4f8c80']];
+  let lastSite = -1;
+  function webTick() {
+    const { p, vis } = prog(webSec); if (!vis) return;
+    const k = (p * 4) % 1, si = Math.min(3, Math.floor(p * 4));
+    blks.forEach((b, i) => b.classList.toggle('in', p > .01 + i * .02));
+    if (si !== lastSite) {
+      const [u, n, g] = sitesCycle[si]; urlEl.textContent = u;
+      webSec.querySelector('.nav b').textContent = n; webSec.querySelector('.nav b').style.color = g.split(',')[0];
+      webSec.querySelector('.hero').style.background = `linear-gradient(120deg,${g})`; lastSite = si;
+    }
+  }
+
+  /* ===== nav, progress, autoplay ===== */
+  const navLinks = [...document.querySelectorAll('#worlds a')];
+  const secs = navLinks.map(a => document.getElementById(a.dataset.sec));
+  const progEl = $('#progress');
+  let lastNav = -1;
+  function navTick() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progEl.style.transform = `scaleX(${clamp(scrollY / Math.max(1, max)).toFixed(4)})`;
+    let idx = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) idx = i; });
+    if (idx !== lastNav) { navLinks.forEach((a, i) => a.classList.toggle('on', i === idx)); lastNav = idx; }
+  }
+  const playBtn = $('#play'), playLabel = $('#playLabel'), playIcon = $('#playIcon');
+  let playing = false, playY = 0;
+  const SPEED = 0.42; // screen heights per second
+  function setPlaying(v) {
+    playing = v; playY = scrollY;
+    playLabel.textContent = v ? 'Pause' : 'Play the story';
+    playIcon.setAttribute('d', v ? 'M3 2h3v10H3zM8 2h3v10H8z' : 'M3 1.5v11l9-5.5z');
+  }
+  playBtn.addEventListener('click', () => {
+    if (playing) return setPlaying(false);
+    if (scrollY >= document.getElementById('yours').offsetTop - 10) scrollTo(0, 0);
+    setPlaying(true);
+  });
+  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (playing) setPlaying(false); }, { passive: true }));
+  addEventListener('keydown', e => { if (playing && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) setPlaying(false); });
+  function playTick(dt) {
+    if (!playing) return;
+    const stop = document.getElementById('yours').offsetTop;
+    playY += innerHeight * SPEED * dt;
+    if (playY >= stop) { playY = stop; setPlaying(false); }
+    scrollTo(0, playY);
+  }
+
+  let last = performance.now();
+  const hooks = [];
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    playTick(dt); trek(dt); hobbiesTick(); webTick(); navTick();
+    hooks.forEach(h => h(dt, now));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  return { clamp, sm, lerp, prog, onFrame: h => hooks.push(h) };
+})();
+</script>
+<script>
+/* ===== World 1: the 3D repair bench (three.js) ===== */
+(() => {
+if (typeof THREE === 'undefined') { document.body.classList.add('nogl'); return; }
+const V2 = THREE.Vector2, V3 = THREE.Vector3, C = THREE.Color;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const col = h => new C(h).convertSRGBToLinear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = innerWidth < 720 || matchMedia('(pointer:coarse)').matches;
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const params = new URLSearchParams(location.search);
+
+/* ================= renderer + post ================= */
+const canvas = document.getElementById('stage3d');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) {}
+if (!renderer) { document.body.classList.add('nogl'); return; }
+const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+renderer.setPixelRatio(DPR);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 0.02, 600);
+const small = new THREE.Group(), big = new THREE.Group();
+scene.add(small, big);
+scene.fog = new THREE.Fog(0x000000, 30, 200);
+
+const hasPost = !!(THREE.EffectComposer && THREE.UnrealBloomPass && THREE.RenderPass && THREE.ShaderPass);
+let composer = null, bloom = null, finalPass = null;
+if (hasPost) {
+  const gl = renderer.getContext();
+  const half = renderer.capabilities.isWebGL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
+  const rt = new THREE.WebGLRenderTarget(innerWidth * DPR, innerHeight * DPR, { type: half ? THREE.HalfFloatType : THREE.UnsignedByteType, format: THREE.RGBAFormat });
+  composer = new THREE.EffectComposer(renderer, rt);
+  composer.setPixelRatio(DPR);
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  bloom = new THREE.UnrealBloomPass(new V2(innerWidth, innerHeight), .85, .55, .82);
+  composer.addPass(bloom);
+  finalPass = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, time: { value: 0 }, exposure: { value: 1.0 }, res: { value: new V2(1, 1) }, vig: { value: .55 } },
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: `uniform sampler2D tDiffuse;uniform float time;uniform float exposure;uniform vec2 res;uniform float vig;varying vec2 vUv;
+      vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
+      void main(){vec3 c=texture2D(tDiffuse,vUv).rgb*exposure;c=aces(c);c=pow(c,vec3(1.0/2.2));
+        vec2 q=vUv-0.5;q.x*=res.x/res.y*0.75;float v=smoothstep(0.95,0.2,length(q));c*=mix(1.0-vig,1.0,v);
+        float n=fract(sin(dot(floor(vUv*res)+fract(time)*91.7,vec2(12.9898,78.233)))*43758.5453);c+=(n-0.5)*0.028;
+        gl_FragColor=vec4(c,1.0);}`
+  });
+  composer.addPass(finalPass);
+} else {
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+}
+
+/* ================= environment (studio reflections) ================= */
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 12, 24), new THREE.MeshBasicMaterial({ color: col(0x1b140f), side: THREE.BackSide })));
+  const panel = (w, h, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  panel(7, 4, new C(6, 4.2, 2.4), -5, 5, 2);
+  panel(1.4, 9, new C(1.1, 1.6, 2.8), 7, 2, -6);
+  panel(12, 1.2, new C(1.4, 1.3, 1.2), 0, 5.8, -7);
+  panel(3, 3, new C(.6, .5, .4), 6, 1, 6);
+  scene.environment = pmrem.fromScene(env, .035).texture;
+  pmrem.dispose();
+}
+
+/* ================= lights (constant set; only intensities change) ================= */
+const hemi = new THREE.HemisphereLight(col(0xffe3c4), col(0x1a120c), .25);
+const lamp = new THREE.SpotLight(col(0xffc68a), 7, 8, .6, .65, 1.4);
+lamp.position.set(-1.05, 1.55, .2);
+lamp.target.position.set(.05, 0, .1);
+lamp.castShadow = true;
+lamp.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+lamp.shadow.camera.near = .3; lamp.shadow.camera.far = 5;
+lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .01;
+const rim = new THREE.DirectionalLight(col(0x8fb4ff), 1.3); rim.position.set(1.4, 1.5, -3);
+const sun = new THREE.DirectionalLight(col(0xffd9a8), 0);
+const sparkLight = new THREE.PointLight(col(0xff9a45), 0, 16, 1.6);
+scene.add(hemi, lamp, lamp.target, rim, sun, sparkLight);
+
+/* ================= helpers ================= */
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; if (srgb) t.encoding = THREE.sRGBEncoding; return t;
+}
+const mStd = (hex, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: col(hex), roughness: .5, metalness: .1, transparent: true }, o));
+function rrShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+function slab(w, h, r, thick, bevel, hole) {
+  const sh = rrShape(w - 2 * bevel, h - 2 * bevel, Math.max(.002, r - bevel));
+  if (hole) sh.holes.push(rrShape(hole[0], hole[1], hole[2]));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(.0005, thick - 2 * bevel), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10 });
+  g.rotateX(-Math.PI / 2); g.translate(0, bevel, 0); g.computeVertexNormals();
+  return g;
+}
+function topPlate(w, h, r) {
+  const g = new THREE.ShapeGeometry(rrShape(w, h, r), 10);
+  const p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + w / 2) / w, (p.getY(i) + h / 2) / h);
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
+const glowTex = canvasTex(128, 128, (g) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.55)'); gr.addColorStop(.6, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+}, false);
+const bokehTex = canvasTex(128, 128, (g) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 60);
+  gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.82, 'rgba(255,255,255,.7)'); gr.addColorStop(.92, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill();
+}, false);
+const dotTex = canvasTex(64, 64, (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 28, 0, 7); g.fill(); }, false);
+const cloudTex = canvasTex(256, 128, (g) => {
+  seed = 77;
+  for (let i = 0; i < 40; i++) {
+    const x = 40 + rnd() * 176, y = 50 + rnd() * 40 - Math.abs(x - 128) * .12, r = 18 + rnd() * 30;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+}, false);
+
+/* ================= the trail: one path shared by the PCB trace and the mountain ================= */
+const K = 10, BW = .62, BH = 1.2, D0 = 1.0;
+const path = new THREE.Path();
+path.moveTo(-1.2, 2.0); path.lineTo(-1.2, 0.9); path.lineTo(0.9, 0.9); path.lineTo(0.9, -2.6); path.lineTo(-0.4, -2.6); path.lineTo(-0.4, -6.6);
+path.splineThru([new V2(-0.9, -9.5), new V2(-2.2, -13), new V2(0.8, -17.5), new V2(-1.5, -22.5), new V2(2.6, -27.5), new V2(0.2, -32.5),
+  new V2(4.6, -37.5), new V2(3.2, -43), new V2(6.8, -48), new V2(7.4, -52), new V2(8, -55)]);
+let qBoard = .2;
+for (let t = 0; t <= 1; t += .0005) { if (path.getPoint(t).y < -6) { qBoard = t; break; } }
+const trail2D = []; for (let i = 0; i <= 500; i++) trail2D.push(path.getPoint(i / 500));
+const distTrail = (x, z) => { let d = 1e9; for (const v of trail2D) { const dd = (v.x - x) ** 2 + (v.y - z) ** 2; if (dd < d) d = dd; } return Math.sqrt(d); };
+const riverX = z => -6.8 + 2.2 * Math.sin(z * .11) + .8 * Math.sin(z * .27 + 1);
+const G = (x, z, cx, cz, s) => Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (2 * s * s));
+function baseH(x, z) {
+  let h = Math.max(0, -z - 4) * .06;
+  h += 17 * G(x, z, 8, -55, 9) + 13 * G(x, z, -27, -40, 11) + 12 * G(x, z, 31, -30, 10) + 16 * G(x, z, -12, -82, 13) + 11 * G(x, z, 27, -73, 10) + 9 * G(x, z, -40, -12, 12) + 8 * G(x, z, 40, -5, 11);
+  h += .011 * x * x * clamp((-z - 2) / 20);
+  const n = Math.sin(x * .35 + Math.cos(z * .2)) * Math.cos(z * .31) + Math.sin(x * .9 + z * .4) * .35 + Math.sin(x * 1.7 - z * 1.3) * .12;
+  h += n * .75 * clamp(clamp((-z - 6) / 15) + Math.abs(x) / 30);
+  const rid = 1 - Math.abs(Math.sin(x * .42 + Math.sin(z * .29) * 1.6) * Math.cos(z * .37 + Math.sin(x * .23) * 1.3));
+  h += rid * rid * Math.max(0, h - 6) * .13 * (1 - G(x, z, 8, -55, 4));
+  if (z < -7) { const dx = x - riverX(z); h -= 1.1 * Math.exp(-dx * dx / 4.5) * clamp((-z - 7) / 4); }
+  return h * sm(4, 11, Math.hypot(x, z));
+}
+let R = -1;
+const mAt = (x, z) => 1 - sm(R - 16, R, Math.hypot(x, z * .85));
+const hAt = (x, z) => baseH(x, z) * mAt(x, z);
+class Trail extends THREE.Curve {
+  getPoint(t, o = new V3()) { const v = path.getPoint(clamp(t)); return o.set(v.x, hAt(v.x, v.y) + .14, v.y); }
+  getPointAt(u, o) { return this.getPoint(u, o); }
+  getTangentAt(u, o) { return this.getTangent(u, o); }
+}
+const trail = new Trail();
+
+/* ================= PCB texture (identical on the small board and the giant one) ================= */
+const PW = 768, PH = 1536;
+const toPx = (x, z) => [(x + 3.1) / 6.2 * PW, (z + 6) / 12 * PH];
+const boardPts = [];
+for (let i = 0; i <= 500; i++) { const v = path.getPoint(qBoard * i / 500); boardPts.push(toPx(v.x, v.y)); }
+const CHIPS = [[-1.2, 3.0, 2.2, 1.9, 'A12'], [1.6, 3.7, 1.2, 1.0, 'PMU'], [1.6, -0.6, 1.3, 1.6, 'LPDDR'], [-1.9, -1.4, 1.0, 1.1, 'RF'], [-1.7, 5.1, 1.0, .6, 'USB']];
+const baseC = document.createElement('canvas'); baseC.width = PW; baseC.height = PH;
+function drawBase() {
+  seed = 41;
+  const g = baseC.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, PW, PH); bg.addColorStop(0, '#0f3d2b'); bg.addColorStop(1, '#0a2c20');
+  g.fillStyle = bg; g.fillRect(0, 0, PW, PH);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .025})`; g.fillRect(rnd() * PW, rnd() * PH, 2, 2); }
+  // ground pour hatch
+  g.strokeStyle = 'rgba(40,110,75,.25)'; g.lineWidth = 1;
+  for (let i = -PH; i < PW; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + PH, PH); g.stroke(); }
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let i = 0; i < 170; i++) {
+    let x = Math.round(rnd() * PW / 24) * 24, y = Math.round(rnd() * PH / 24) * 24;
+    const w = rnd() < .25 ? 7 : 3.4;
+    g.strokeStyle = `rgba(212,165,92,${.2 + rnd() * .25})`; g.lineWidth = w;
+    g.beginPath(); g.moveTo(x, y);
+    const n = 2 + (rnd() * 3 | 0);
+    for (let s = 0; s < n; s++) {
+      if (s % 2) { const d = (rnd() - .5) * 380; y += d; } else { const d = (rnd() - .5) * 320; x += d; }
+      x = Math.round(x / 12) * 12; y = Math.round(y / 12) * 12; g.lineTo(x, y);
+    }
+    g.stroke(); g.fillStyle = 'rgba(232,192,120,.85)'; g.beginPath(); g.arc(x, y, w + 2.5, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 360; i++) {
+    const x = rnd() * PW, y = rnd() * PH;
+    g.fillStyle = 'rgba(226,186,112,.8)'; g.beginPath(); g.arc(x, y, 4.6, 0, 7); g.fill();
+    g.fillStyle = '#07120d'; g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 260; i++) { // passives footprints
+    const x = rnd() * PW, y = rnd() * PH, v = rnd() < .5;
+    g.fillStyle = 'rgba(230,195,125,.85)';
+    if (v) { g.fillRect(x, y, 6, 5); g.fillRect(x, y + 11, 6, 5); } else { g.fillRect(x, y, 5, 6); g.fillRect(x + 11, y, 5, 6); }
+  }
+  CHIPS.forEach(([cx, cz, w, h, label]) => {
+    const [x, y] = toPx(cx, cz), W = w / 6.2 * PW, H = h / 12 * PH;
+    g.fillStyle = 'rgba(230,192,120,.9)';
+    for (let k = 0; k < Math.floor((W - 10) / 12); k++) { g.fillRect(x - W / 2 + 7 + k * 12, y - H / 2 - 9, 5, 9); g.fillRect(x - W / 2 + 7 + k * 12, y + H / 2, 5, 9); }
+    g.fillStyle = '#141619'; g.fillRect(x - W / 2, y - H / 2, W, H);
+    g.strokeStyle = 'rgba(244,237,223,.5)'; g.lineWidth = 2; g.strokeRect(x - W / 2 - 14, y - H / 2 - 16, W + 28, H + 32);
+    g.fillStyle = 'rgba(244,237,223,.55)'; g.font = '600 20px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.fillText(label, x, y + 7);
+  });
+  g.fillStyle = 'rgba(244,237,223,.6)'; g.font = '500 20px "JetBrains Mono", monospace'; g.textAlign = 'left';
+  g.fillText('ERODE BENCH · REV 2018', 36, PH - 44);
+  g.font = '500 16px "JetBrains Mono", monospace'; g.fillText('TP1  TP2  J4  C118', PW - 250, 60);
+  g.strokeStyle = 'rgba(244,237,223,.3)'; g.lineWidth = 3; g.strokeRect(16, 16, PW - 32, PH - 32);
+  // gold edge connector
+  g.fillStyle = 'rgba(236,196,110,.95)';
+  for (let k = 0; k < 14; k++) g.fillRect(PW * .62 + k * 14, PH - 30, 8, 22);
+}
+drawBase();
+const pcbC = document.createElement('canvas'); pcbC.width = PW; pcbC.height = PH;
+const pg = pcbC.getContext('2d');
+const pcbTex = new THREE.CanvasTexture(pcbC); pcbTex.anisotropy = 8; pcbTex.encoding = THREE.sRGBEncoding;
+function strokePts(f) {
+  const n = Math.max(2, Math.floor(boardPts.length * f));
+  pg.beginPath(); pg.moveTo(boardPts[0][0], boardPts[0][1]);
+  for (let i = 1; i < n; i++) pg.lineTo(boardPts[i][0], boardPts[i][1]);
+  pg.stroke();
+}
+let glowDrawn = -1;
+function drawPCB(gl) {
+  pg.drawImage(baseC, 0, 0); pg.lineCap = 'round'; pg.lineJoin = 'round';
+  pg.strokeStyle = 'rgba(230,180,100,.9)'; pg.lineWidth = 11; strokePts(1);
+  if (gl > .001) {
+    pg.save(); pg.shadowColor = '#ff8a3a'; pg.shadowBlur = 40; pg.strokeStyle = '#ffae5e'; pg.lineWidth = 22; strokePts(gl); pg.restore();
+    pg.strokeStyle = '#fff3e0'; pg.lineWidth = 6; strokePts(gl);
+  }
+  pcbTex.needsUpdate = true; glowDrawn = gl;
+}
+drawPCB(0);
+
+/* ================= small world: the repair bench ================= */
+seed = 11;
+const woodTex = canvasTex(1024, 512, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#3d2617'); bg.addColorStop(1, '#2e1c11');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) {
+    g.strokeStyle = `rgba(${10 + rnd() * 50 | 0},${6 + rnd() * 26 | 0},2,${.1 + rnd() * .25})`; g.lineWidth = .8 + rnd() * 3;
+    g.beginPath(); const y = rnd() * h; g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 24) g.lineTo(x, y + Math.sin(x * .012 + i) * 6 + Math.sin(x * .05 + i * 2) * 1.5);
+    g.stroke();
+  }
+  for (let i = 0; i < 6; i++) { const x = rnd() * w, y = rnd() * h; const gr = g.createRadialGradient(x, y, 0, x, y, 30 + rnd() * 30); gr.addColorStop(0, 'rgba(20,10,4,.45)'); gr.addColorStop(1, 'rgba(20,10,4,0)'); g.fillStyle = gr; g.fillRect(x - 70, y - 70, 140, 140); }
+});
+woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(1.5, 1.5);
+const matTex = canvasTex(512, 680, (g, w, h) => {
+  g.fillStyle = '#163f33'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(244,237,223,.09)'; g.lineWidth = 1;
+  for (let x = 16; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (let y = 16; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.strokeStyle = 'rgba(244,237,223,.3)'; g.lineWidth = 1.4;
+  for (let x = 16; x < w; x += 16) { g.beginPath(); g.moveTo(x, h - 8); g.lineTo(x, h - ((x - 16) % 64 ? 18 : 32)); g.stroke(); }
+  g.fillStyle = 'rgba(244,237,223,.35)'; g.font = '500 14px "JetBrains Mono", monospace';
+  for (let x = 16, k = 0; x < w; x += 64, k++) g.fillText(String(k), x + 3, h - 36);
+});
+const displayTex = canvasTex(512, 1040, (g, w, h) => {
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#0c1230'); sky.addColorStop(.55, '#3a2a55'); sky.addColorStop(.78, '#d0794c'); sky.addColorStop(1, '#f1b26a');
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  const ridge = (base, amp, colr, s) => { seed = s; g.fillStyle = colr; g.beginPath(); g.moveTo(0, h); let y = base; for (let x = 0; x <= w; x += 16) { y = base - Math.abs(Math.sin(x * .011 + s)) * amp - rnd() * amp * .25; g.lineTo(x, y); } g.lineTo(w, h); g.fill(); };
+  ridge(h * .8, 160, '#2b1d37', 3); ridge(h * .88, 110, '#1a1226', 9); ridge(h * .95, 70, '#0d0a14', 17);
+  g.fillStyle = 'rgba(255,255,255,.95)'; g.textAlign = 'center';
+  g.font = '300 150px "Instrument Sans", system-ui, sans-serif'; g.fillText('6:12', w / 2, 270);
+  g.font = '500 28px "Instrument Sans", system-ui, sans-serif'; g.fillText('Sunday · Erode', w / 2, 120);
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '500 22px "Instrument Sans", system-ui, sans-serif'; g.fillText('swipe up to open', w / 2, h - 60);
+  g.fillRect(w / 2 - 70, h - 34, 140, 6);
+  // crack
+  seed = 5;
+  const ix = w * .68, iy = h * .38;
+  g.strokeStyle = 'rgba(235,245,255,.85)'; g.lineWidth = 2.2;
+  for (let i = 0; i < 17; i++) {
+    let a = i / 17 * Math.PI * 2 + rnd() * .4, x = ix, y = iy; const L = 60 + rnd() * 560;
+    g.beginPath(); g.moveTo(x, y);
+    for (let s = 0; s < L; s += 16) { a += (rnd() - .5) * .45; x += Math.cos(a) * 16; y += Math.sin(a) * 16; g.lineTo(x, y); if (rnd() < .06) { g.stroke(); g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); } }
+    g.stroke(); g.lineWidth = 2.2;
+  }
+  g.strokeStyle = 'rgba(235,245,255,.55)'; g.lineWidth = 1.4;
+  for (let r = 12; r < 80; r += 16) { g.beginPath(); for (let k = 0; k <= 14; k++) { const a = k / 14 * Math.PI * 2, rr = r + (rnd() - .5) * 8; const px = ix + Math.cos(a) * rr, py = iy + Math.sin(a) * rr; k ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+  const flash = g.createRadialGradient(ix, iy, 0, ix, iy, 60); flash.addColorStop(0, 'rgba(255,255,255,.35)'); flash.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = flash; g.fillRect(ix - 60, iy - 60, 120, 120);
+});
+const batteryTex = canvasTex(512, 640, (g, w, h) => {
+  g.fillStyle = '#1b1e24'; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(244,237,223,.9)'; g.font = '700 46px "Instrument Sans", sans-serif'; g.textAlign = 'left'; g.fillText('Li-ion', 40, 110);
+  g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(244,237,223,.7)';
+  g.fillText('3.85V  4,000 mAh', 40, 170); g.fillText('15.4 Wh', 40, 214);
+  g.strokeStyle = 'rgba(240,145,63,.9)'; g.lineWidth = 4; g.strokeRect(40, 260, 120, 60); g.fillStyle = 'rgba(240,145,63,.9)'; g.fillRect(160, 278, 12, 24); g.fillRect(48, 268, 30, 44);
+  g.font = '500 20px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(244,237,223,.4)'; g.fillText('DO NOT PUNCTURE', 40, h - 60);
+});
+
+const bench = new THREE.Mesh(new THREE.BoxGeometry(9, .3, 6), mStd(0xffffff, { map: woodTex, roughness: .62, metalness: 0 }));
+bench.position.y = -.15; bench.receiveShadow = true; small.add(bench);
+const cutMat = new THREE.Mesh(slab(1.9, 2.5, .04, .008, .002), mStd(0xffffff, { map: null, roughness: .9, metalness: 0 }));
+{ const top = new THREE.Mesh(topPlate(1.9, 2.5, .04), mStd(0xffffff, { map: matTex, roughness: .92, metalness: 0 })); top.position.y = .0085; top.receiveShadow = true; cutMat.add(top); }
+cutMat.material.color = col(0x163f33); cutMat.receiveShadow = true; cutMat.position.set(.05, 0, .1); small.add(cutMat);
+const benchProps = [bench, cutMat];
+
+// desk lamp head with a glowing bulb
+const lampHead = new THREE.Group();
+const shadeGeo = new THREE.CylinderGeometry(.07, .2, .24, 32, 1, true); shadeGeo.rotateX(-Math.PI / 2);
+const shade = new THREE.Mesh(shadeGeo, mStd(0x23262b, { side: THREE.DoubleSide, metalness: .7, roughness: .35 }));
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(.065, 24, 16), new THREE.MeshBasicMaterial({ color: new C(9, 6.2, 3.2), transparent: true }));
+bulb.position.z = .05;
+const arm = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1.2, 10), mStd(0x23262b, { metalness: .7, roughness: .35 }));
+arm.position.set(0, .2, -.6); arm.rotation.x = .9;
+lampHead.add(shade, bulb, arm);
+lampHead.position.copy(lamp.position); lampHead.lookAt(lamp.target.position);
+small.add(lampHead);
+const bulbGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new C(2.2, 1.4, .6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+bulbGlow.scale.set(.9, .9, 1); bulbGlow.position.copy(lamp.position); small.add(bulbGlow);
+
+// props: screw tray, tweezers, spudger, solder spool
+const tray = new THREE.Mesh(slab(.42, .3, .05, .045, .006, [.36, .24, .035]), mStd(0x30343b, { metalness: .5, roughness: .4 }));
+tray.position.set(1.05, 0, .55); tray.rotation.y = -.25; tray.castShadow = tray.receiveShadow = true;
+const trayFloor = new THREE.Mesh(slab(.4, .28, .045, .006, 0), mStd(0x1a1d22, { metalness: .3, roughness: .6 }));
+tray.add(trayFloor); small.add(tray); benchProps.push(tray);
+const tweez = new THREE.Group();
+[-1, 1].forEach(s => { const b = new THREE.Mesh(new THREE.BoxGeometry(.012, .008, .62), mStd(0xc7cbd0, { metalness: .9, roughness: .22 })); b.position.x = s * .018; b.rotation.y = s * .03; b.castShadow = true; tweez.add(b); });
+tweez.position.set(-.78, .006, .55); tweez.rotation.y = .5; small.add(tweez); benchProps.push(tweez);
+const spud = new THREE.Mesh(new THREE.BoxGeometry(.026, .014, .5), mStd(0x101114, { roughness: .45 }));
+spud.position.set(-.7, .008, -.35); spud.rotation.y = -.35; spud.castShadow = true; small.add(spud); benchProps.push(spud);
+const spool = new THREE.Group();
+const sp1 = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .12, 32), mStd(0xb4733b, { metalness: .85, roughness: .32 }));
+const sp2 = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .015, 32), mStd(0x1c1e22, { roughness: .5 }));
+const sp3 = sp2.clone(); sp2.position.y = .068; sp3.position.y = -.068;
+spool.add(sp1, sp2, sp3); spool.position.set(-1.25, .076, -.75); spool.traverse(o => { if (o.isMesh) o.castShadow = true; });
+small.add(spool); benchProps.push(spool);
+
+// the phone, built in layers
+const phone = new THREE.Group(); phone.position.set(0, .0085, .05); small.add(phone);
+const PWD = .72, PLN = 1.48, PRAD = .095;
+const rear = new THREE.Mesh(slab(PWD, PLN, PRAD, .03, .008), mStd(0x2a2e35, { metalness: .65, roughness: .3 }));
+const battery = new THREE.Group();
+const batBody = new THREE.Mesh(slab(.52, .62, .025, .03, .004), mStd(0x1b1e24, { roughness: .45 }));
+const batTop = new THREE.Mesh(topPlate(.5, .6, .02), mStd(0xffffff, { map: batteryTex, roughness: .5 })); batTop.position.y = .0305;
+battery.add(batBody, batTop); battery.position.set(0, .031, .33);
+const pcbGroup = new THREE.Group(); pcbGroup.position.y = .064;
+const pcbBody = new THREE.Mesh(new THREE.BoxGeometry(BW, .012, BH), mStd(0x0b2a1d, { roughness: .6, metalness: .05 }));
+const pcbTop = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: pcbTex, transparent: true }));
+pcbTop.rotation.x = -Math.PI / 2; pcbTop.position.y = .0062;
+pcbGroup.add(pcbBody, pcbTop);
+const compGroup = new THREE.Group(); pcbGroup.add(compGroup);
+const shieldMat = mStd(0xc9ccd1, { metalness: 1, roughness: .28 });
+const chipMat = mStd(0x121418, { roughness: .35, metalness: .2 });
+CHIPS.forEach(([x, z, w, h], i) => {
+  const m = new THREE.Mesh(slab(w / K, h / K, .008, i === 0 ? .016 : .01, .002), i === 0 ? shieldMat : chipMat);
+  m.position.set(x / K, .0062, z / K); m.castShadow = true; compGroup.add(m);
+});
+{
+  const capGeo = new THREE.BoxGeometry(.012, .008, .007);
+  const caps = new THREE.InstancedMesh(capGeo, mStd(0xffffff, { roughness: .5 }), 240);
+  const mtx = new THREE.Matrix4(), cc = new C();
+  seed = 99;
+  for (let i = 0; i < 240; i++) {
+    const x = (rnd() - .5) * (BW - .05), z = (rnd() - .5) * (BH - .05);
+    mtx.makeRotationY(rnd() < .5 ? 0 : Math.PI / 2); mtx.setPosition(x, .0102, z);
+    caps.setMatrixAt(i, mtx);
+    caps.setColorAt(i, cc.copy(col([0xb88a55, 0x7a5a3a, 0x8a8f96, 0x2a2c30][rnd() * 4 | 0])));
+  }
+  compGroup.add(caps);
+  const conn = new THREE.Mesh(new THREE.BoxGeometry(.11, .012, .05), mStd(0xd9b46a, { metalness: .9, roughness: .3 }));
+  conn.position.set(.18, .012, -.5); compGroup.add(conn);
+  const flex = new THREE.Mesh(new THREE.BoxGeometry(.06, .002, .22), mStd(0xc06a2a, { roughness: .4 }));
+  flex.position.set(-.2, .009, .45); compGroup.add(flex);
+}
+const frameMat = mStd(0xb9bec5, { metalness: .95, roughness: .26 });
+const frame = new THREE.Mesh(slab(PWD, PLN, PRAD, .05, .006, [PWD - .05, PLN - .05, PRAD - .025]), frameMat);
+frame.position.y = .03;
+const displayPivot = new THREE.Group(); displayPivot.position.set(-PWD / 2, .08, 0);
+const display = new THREE.Group(); display.position.x = PWD / 2;
+const glassMat = mStd(0x050608, { metalness: .2, roughness: .06 });
+const glass = new THREE.Mesh(slab(PWD, PLN, PRAD, .016, .004), glassMat);
+const screenMat = new THREE.MeshStandardMaterial({ map: displayTex, emissive: new C(1, 1, 1), emissiveMap: displayTex, emissiveIntensity: .75, roughness: .08, metalness: .1, transparent: true });
+const screenPlane = new THREE.Mesh(topPlate(PWD - .045, PLN - .045, PRAD - .02), screenMat); screenPlane.position.y = .0162;
+const dispBack = new THREE.Mesh(topPlate(PWD - .03, PLN - .03, PRAD - .015), mStd(0x3e4249, { metalness: .45, roughness: .55, side: THREE.DoubleSide }));
+dispBack.rotation.x = Math.PI; dispBack.position.y = -.0005;
+const dispFlex = new THREE.Mesh(new THREE.BoxGeometry(.08, .003, .3), mStd(0xc06a2a, { roughness: .4 })); dispFlex.position.set(.22, -.003, .35);
+display.add(glass, screenPlane, dispBack, dispFlex); displayPivot.add(display);
+phone.add(rear, battery, pcbGroup, frame, displayPivot);
+[rear, batBody, pcbBody, frame, glass].forEach(m => { m.castShadow = true; m.receiveShadow = true; });
+
+// pentalobe screws on the bottom edge, and the driver
+const screwMat = mStd(0xd0d3d7, { metalness: .9, roughness: .25 });
+const screwGeo = new THREE.CylinderGeometry(.011, .011, .014, 12); screwGeo.rotateX(Math.PI / 2);
+const screws = [-.12, .12].map((x, i) => {
+  const s = new THREE.Mesh(screwGeo, screwMat); s.castShadow = true;
+  s.userData.home = new V3(x, .055, PLN / 2 + .007);
+  s.userData.tray = new V3(1.05 + (i ? .07 : -.07), .03, .58).sub(phone.position);
+  s.position.copy(s.userData.home); phone.add(s); return s;
+});
+const driver = new THREE.Group();
+{
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(.004, .006, .05, 10), mStd(0x8f949a, { metalness: 1, roughness: .2 })); tip.rotation.x = Math.PI / 2; tip.position.z = .025;
+  const shaftM = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .3, 12), mStd(0xd9dde1, { metalness: 1, roughness: .18 })); shaftM.rotation.x = Math.PI / 2; shaftM.position.z = .2;
+  const handleM = new THREE.Mesh(new THREE.CylinderGeometry(.034, .03, .3, 24), mStd(0xd23e2b, { roughness: .35, metalness: 0 })); handleM.rotation.x = Math.PI / 2; handleM.position.z = .5;
+  const capM = new THREE.Mesh(new THREE.CylinderGeometry(.034, .034, .03, 24), mStd(0x16181b, { roughness: .4 })); capM.rotation.x = Math.PI / 2; capM.position.z = .665;
+  [tip, shaftM, handleM, capM].forEach(m => { m.castShadow = true; driver.add(m); });
+}
+small.add(driver);
+
+// bokeh lights in the dark behind the bench, and dust in the lamp beam
+const bokeh = new THREE.Group(); small.add(bokeh);
+seed = 23;
+for (let i = 0; i < 46; i++) {
+  const warm = rnd() < .65;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: bokehTex, color: warm ? new C(1.0, .62, .3) : new C(.35, .8, .85), transparent: true, opacity: .12 + rnd() * .3, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const sz = .25 + rnd() * .7; s.scale.set(sz, sz, 1);
+  s.position.set((rnd() - .5) * 11, .4 + rnd() * 3.6, -4.5 - rnd() * 5);
+  s.userData.base = s.material.opacity; s.userData.ph = rnd() * 6;
+  bokeh.add(s);
+}
+const dustGeo = new THREE.BufferGeometry();
+const dustPos = new Float32Array(220 * 3);
+for (let i = 0; i < 220; i++) { dustPos[i * 3] = -1 + rnd() * 1.6; dustPos[i * 3 + 1] = .1 + rnd() * 1.5; dustPos[i * 3 + 2] = -.6 + rnd() * 1.4; }
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({ size: .012, map: glowTex, color: new C(1.6, 1.1, .6), transparent: true, opacity: .6, depthWrite: false, blending: THREE.AdditiveBlending });
+const dust = new THREE.Points(dustGeo, dustMat); small.add(dust);
+
+// electrons on the small board
+const ELEC = 22;
+const elecMat = new THREE.SpriteMaterial({ map: glowTex, color: new C(3, 1.6, .6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+const smallElec = [], bigElec = [];
+for (let i = 0; i < ELEC; i++) {
+  const a = new THREE.Sprite(elecMat); a.scale.set(.045, .045, 1); pcbGroup.add(a); smallElec.push(a);
+}
+
+const layer = document.getElementById('layer');
+/* ================= teardown callouts ================= */
+const svg = document.getElementById('lines');
+const callouts = [
+  { name: 'Display assembly', sub: 'cracked glass', obj: display, off: new V3(.36, .03, -.2) },
+  { name: 'Midframe', sub: 'aluminium', obj: frame, off: new V3(.36, .05, -.35) },
+  { name: 'Logic board', sub: 'where the fault lives', obj: pcbGroup, off: new V3(.31, .01, -.1) },
+  { name: 'Battery', sub: '4,000 mAh', obj: battery, off: new V3(.26, .03, .2) },
+  { name: 'Rear housing', sub: 'two pentalobe screws', obj: rear, off: new V3(.36, .02, .62) }
+].map(c => {
+  const el = document.createElement('div'); el.className = 'callout'; el.innerHTML = `<b>${c.name}</b><span>${c.sub}</span>`; layer.appendChild(el);
+  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); svg.appendChild(ln);
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', '3'); svg.appendChild(dot);
+  return Object.assign(c, { el, ln, dot, w: new V3() });
+});
+
+/* ================= camera paths ================= */
+const K0 = { pos: new V3(1.85, 1.2, 2.25), look: new V3(-.05, .08, .05) };
+const K1 = { pos: new V3(1.35, .82, 1.85), look: new V3(0, .06, .2) };
+const K2 = { pos: new V3(.62, .26, 1.68), look: new V3(-.02, .06, .66) };
+const K3 = { pos: new V3(.95, 1.05, 1.75), look: new V3(-.25, .2, .1) };
+const K4 = { pos: new V3(1.75, 1.45, 1.85), look: new V3(-.12, .34, 0) };
+const upY = new V3(0, 1, 0), upZ = new V3(0, 0, -1);
+const vPos = new V3(), vLook = new V3(), vUp = new V3(), tA = new V3(), tB = new V3(), tC = new V3();
+function chase(q, outPos, outLook) {
+  const a = trail.getPoint(q), b = trail.getPoint(Math.min(1, q + .04));
+  const f = b.sub(a); f.y = 0; f.normalize();
+  const side = new V3(-f.z, 0, f.x);
+  outPos.copy(a).addScaledVector(f, -11).addScaledVector(side, 3.6);
+  outPos.y = Math.max(a.y + 7, hAt(outPos.x, outPos.z) + 3.5);
+  outLook.copy(trail.getPoint(Math.min(1, q + .16))); outLook.y += 3;
+}
+const black = col(0x040605), benchBg = col(0x0e0a08);
+const bgC = new C();
+const proj = new V3();
+function toScreen(pos) { proj.copy(pos).project(camera); return { x: (proj.x * .5 + .5) * innerWidth, y: (-proj.y * .5 + .5) * innerHeight, ok: proj.z < 1 }; }
+let qh = qBoard;
+function update(p, t) {
+  small.visible = true; big.visible = false;
+    /* driver removes two bottom screws */
+    const s = clamp((p - .075) / .07) * 2, si = Math.min(1, Math.floor(s)), sf = s - si;
+    const target = screws[si].userData.home;
+    const prev = si === 0 ? tA.set(.15, .0815, 1.5) : screws[0].userData.home;
+    const app = sm(0, .35, sf);
+    tB.copy(prev).lerp(target, app);
+    const back = Math.sin(app * Math.PI) * .25;
+    driver.position.copy(tB).add(phone.position); driver.position.z += .012 + back;
+    if (p < .075) driver.position.set(.15 + (reduce ? 0 : Math.sin(t * 1.4) * .01), .07 + .02, 1.55 + (1 - sm(.03, .075, p)) * .6);
+    const away = sm(.145, .19, p);
+    driver.position.lerp(tC.set(.4, .25, 2.4), away);
+    driver.rotation.z = -s * Math.PI * 4;
+    driver.visible = p > .02 && p < .2;
+    screws.forEach((sc, i) => {
+      const done = s >= i + 1 ? 1 : (i === si ? sm(.5, 1, sf) : 0);
+      sc.position.copy(sc.userData.home); sc.position.z += done * .045;
+      sc.rotation.z = -(done * 8 + (i === si ? sf * 10 : 0));
+      const drop = sm(.15 + i * .01, .2 + i * .01, p);
+      if (drop > 0) { sc.position.lerp(sc.userData.tray, drop); sc.position.y += Math.sin(drop * Math.PI) * .25; sc.rotation.x = drop * 4; }
+      sc.visible = p < .37;
+    });
+
+    /* display hinges open like a book, then the layers separate */
+    const open = sm(.155, .225, p);
+    displayPivot.rotation.z = open * 1.95;
+    const e = sm(.225, .33, p), f = sm(.34, .47, p);
+    displayPivot.position.set(-PWD / 2 - .25 * e, .08 + .28 * e + 2.6 * sm(.35, .45, p), 0);
+    frame.position.y = .03 + .62 * e;
+    pcbGroup.position.y = .064 + .38 * e + .45 * f;
+    battery.position.y = .031 + .17 * e;
+    rear.position.y = 0;
+    const fadeA = 1 - sm(.35, .43, p), fadeB = 1 - sm(.34, .43, p);
+    glassMat.opacity = screenMat.opacity = dispBack.material.opacity = dispFlex.material.opacity = fadeA;
+    frameMat.opacity = fadeB;
+    rear.material.opacity = batBody.material.opacity = batTop.material.opacity = fadeB;
+    displayPivot.visible = fadeA > .01; frame.visible = fadeB > .01; rear.visible = battery.visible = fadeB > .01;
+    const compFade = 1 - sm(.41, .465, p);
+    compGroup.children.forEach(c => { c.material.opacity = compFade; }); compGroup.visible = compFade > .01;
+    const benchFade = 1 - sm(.37, .47, p);
+    benchProps.forEach(o => o.traverse(m => { if (m.material) m.material.opacity = benchFade; }));
+    benchProps.forEach(o => o.visible = benchFade > .01);
+    screenMat.emissiveIntensity = .75 * (1 - sm(.15, .2, p) * .65);
+
+    const g = sm(.37, .49, p);
+    if (Math.abs(g - glowDrawn) > .004 || (g === 0 && glowDrawn !== 0)) drawPCB(g);
+    smallElec.forEach((el, i) => {
+      const u = ((i / ELEC + t * .09) % 1) * qBoard * g;
+      const v = path.getPoint(u);
+      el.position.set(v.x / K, .009, v.y / K); el.visible = g > .05;
+      el.material.opacity = 1;
+    });
+
+    /* camera */
+    vPos.copy(K0.pos).lerp(K1.pos, sm(0, .07, p)).lerp(K2.pos, sm(.07, .11, p)).lerp(K3.pos, sm(.145, .21, p)).lerp(K4.pos, sm(.22, .32, p));
+    vLook.copy(K0.look).lerp(K1.look, sm(0, .07, p)).lerp(K2.look, sm(.07, .11, p)).lerp(K3.look, sm(.145, .21, p)).lerp(K4.look, sm(.22, .32, p));
+    const topY = phone.position.y + pcbGroup.position.y + pcbTop.position.y;
+    tA.set(0, topY + D0, phone.position.z + .0001); tB.set(0, topY, phone.position.z);
+    const d = sm(.335, .5, p);
+    vPos.lerp(tA, d); vLook.lerp(tB, d);
+    vUp.copy(upY).lerp(upZ, sm(.37, .5, p)).normalize();
+    if (!reduce && p < .335) { const k = 1 - d; vPos.x += Math.sin(t * .31) * .025 * k; vPos.y += Math.sin(t * .47) * .015 * k; }
+
+    /* light and air */
+    const lampK = 1 - sm(.36, .47, p);
+    const flick = reduce ? 1 : 1 + Math.sin(t * 6.3) * .012 + Math.sin(t * 17.1) * .008;
+    lamp.intensity = 7 * lampK * flick; rim.intensity = 1.3 * lampK;
+    hemi.color.copy(col(0xffe3c4)); hemi.groundColor.copy(col(0x1a120c)); hemi.intensity = .28 * lampK;
+    bulb.material.opacity = lampK; bulbGlow.material.opacity = lampK * .9;
+    sun.intensity = 0; sparkLight.intensity = 0;
+    dustMat.opacity = .6 * lampK;
+    bokeh.children.forEach(b => b.material.opacity = b.userData.base * lampK * (reduce ? 1 : .8 + .2 * Math.sin(t * .6 + b.userData.ph)));
+    if (!reduce) { dust.rotation.y = t * .025; dust.position.y = Math.sin(t * .4) * .03; }
+    bgC.copy(benchBg).lerp(black, sm(.34, .47, p));
+    scene.background = bgC; scene.fog.color.copy(black); scene.fog.near = 30; scene.fog.far = 200;
+    if (bloom) { bloom.strength = .85; bloom.threshold = .82; }
+    if (finalPass) finalPass.uniforms.vig.value = .6;
+    qh = qBoard;
+  camera.position.copy(vPos); camera.up.copy(vUp); camera.lookAt(vLook);
+  camera.updateMatrixWorld();
+  const cop = sm(.255, .285, p) * (1 - sm(.33, .355, p));
+  const narrow = innerWidth < 720;
+  callouts.forEach(c => {
+    if (cop < .01) { c.el.style.opacity = 0; c.ln.style.opacity = 0; c.dot.style.opacity = 0; return; }
+    c.obj.updateMatrixWorld(); c.w.copy(c.off); c.obj.localToWorld(c.w);
+    const sp = toScreen(c.w);
+    if (!c.wid) c.wid = c.el.offsetWidth;
+    const lx = Math.min(innerWidth - c.wid - 12, sp.x + (narrow ? 30 : 70)), ly = sp.y;
+    c.ln.setAttribute('x1', sp.x); c.ln.setAttribute('y1', sp.y); c.ln.setAttribute('x2', lx - 6); c.ln.setAttribute('y2', ly);
+    c.dot.setAttribute('cx', sp.x); c.dot.setAttribute('cy', sp.y);
+    const o = (cop * (sp.ok ? 1 : 0)).toFixed(3);
+    c.ln.style.opacity = o; c.dot.style.opacity = o; c.el.style.opacity = o;
+    c.el.style.transform = `translate(${lx.toFixed(1)}px,${(ly - 15).toFixed(1)}px)`;
+  });
+}
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  if (composer) { composer.setSize(w, h); finalPass.uniforms.res.value.set(w * DPR, h * DPR); }
+  camera.aspect = w / h; camera.fov = w / h < .8 ? 66 : 36; camera.updateProjectionMatrix();
+  callouts.forEach(c => c.wid = 0);
+}
+addEventListener('resize', resize); resize();
+const benchSec = document.getElementById('bench');
+const capEls = [...benchSec.querySelectorAll('.cap')], pol = document.getElementById('polaroid');
+let cur = 0, lastCap = -1;
+function benchFrame(dt, now) {
+  const st = Freako.prog(benchSec);
+  if (!st.vis) return;
+  const target = st.p * .5;
+  cur = reduce ? target : cur + (target - cur) * (1 - Math.pow(.002, dt));
+  if (Math.abs(target - cur) < 1e-5) cur = target;
+  update(cur, now / 1000);
+  if (composer) { finalPass.uniforms.time.value = now / 1000; composer.render(); } else renderer.render(scene, camera);
+  const ci = cur < .15 ? 0 : cur < .34 ? 1 : 2;
+  if (ci !== lastCap) { capEls.forEach((el, i) => el.classList.toggle('on', i === ci)); lastCap = ci; }
+  pol.classList.toggle('off', cur > .07);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawBase(); drawPCB(Math.max(0, glowDrawn)); });
+update(0, performance.now() / 1000);
+if (composer) composer.render(); else renderer.render(scene, camera);
+Freako.onFrame(benchFrame);
+
+})();
+</script>
+
+<div id="fq-host" hidden></div>
+<script>
+/* ===== Freako quiz + story builder, isolated in a shadow root so its styles never touch the page ===== */
+window.FQ={};
+(()=>{
+const host=document.getElementById('fq-host');
+const R=host.attachShadow({mode:'open'});
+R.innerHTML=`<style>
+/* Layout: one-screen phone app. Header with a filling freak meter, one question per screen, a sticky action bar. Single dark look by choice, matching Gopi's Freako page. */
+:host{all:initial;position:fixed;inset:0;z-index:100;display:block;
+  --ink:#070908;--ink-2:#111513;--ink-3:#1a1f1c;
+  --paper:#f5eee0;--dim:#b9bcaf;--orange:#f0913f;
+  --line:rgba(245,238,224,.16);--line-2:rgba(245,238,224,.32);
+  --hot:rgba(240,145,63,.13);--err:#ff8a7a;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+.wrap{height:100%;background:var(--ink);color:var(--paper);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+img{max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;text-wrap:balance;margin:0}
+p{margin:0}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin-inline:auto;
+  background:radial-gradient(90% 50% at 80% 0%,var(--hot),transparent 70%)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{padding-block:calc(14px + env(safe-area-inset-top,0px)) 10px;display:grid;gap:12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}
+.back{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font-size:13px;color:var(--dim)}
+.back[disabled]{visibility:hidden}
+.step{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.meter{height:8px;border-radius:999px;background:var(--ink-3);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,#c9602a,var(--orange) 70%,#ffc27d);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter-label{display:flex;justify-content:space-between;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meter-label b{color:var(--orange);font-weight:500}
+
+/* screen */
+.screen{overflow-y:auto;padding-block:18px 24px;display:grid;align-content:start;gap:18px;min-width:0}
+.screen.anim{animation:in .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;gap:10px;align-items:center;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.eyebrow::before{content:"";width:20px;height:1px;background:currentColor;flex:none}
+.qh{font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1}
+.hint{color:var(--dim);font-size:15px;max-width:44ch}
+
+/* choices */
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:58px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--ink-2);font-size:16px;font-weight:500;transition:border-color .2s,background .2s,transform .15s}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{border-color:var(--orange);background:var(--hot)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font:500 11px/1 var(--mono);color:var(--dim)}
+.opt[aria-pressed=true] .k{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.opt.multi .k{border-radius:7px}
+.hook{display:grid;gap:10px}
+.hook .opt{min-height:96px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;font:700 20px/1.15 var(--display);letter-spacing:-.02em;position:relative;overflow:hidden}
+.hook .opt small{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.hook .opt::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--hot),transparent 70%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{width:auto;min-height:48px;border-radius:999px;padding:10px 16px;font-weight:600}
+.chips .opt .k{display:none}
+.emo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.emo .opt{flex-direction:column;align-items:flex-start;gap:10px;min-height:112px;font-size:15px}
+.emo .opt .e{font-size:30px;line-height:1}
+.emo .opt .k{display:none}
+
+/* stop slider */
+.stops{display:grid;gap:14px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.track button{height:64px;border-radius:14px;border:1px solid var(--line);background:var(--ink-2);display:grid;place-items:center;font:700 18px/1 var(--display);transition:all .2s;min-width:0;padding:0 4px}
+.track button .e{font-size:28px}
+.track button[aria-pressed=true]{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.track button.lit{border-color:rgba(240,145,63,.6);background:var(--hot)}
+.stop-label{min-height:24px;font:600 17px/1.3 var(--body);color:var(--paper)}
+.ends{display:flex;justify-content:space-between;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+/* freak picker */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.type{position:relative;min-height:104px;border-radius:18px;border:1px solid var(--line);background:var(--ink-2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden;transition:border-color .2s,transform .15s}
+.type:active{transform:scale(.97)}
+.type:hover{border-color:var(--line-2)}
+.type b{font:800 19px/1.05 var(--display);letter-spacing:-.025em;position:relative}
+.type small{font:500 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);position:relative}
+.type::before{content:"";position:absolute;right:-26px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:var(--c);opacity:.28;filter:blur(2px)}
+.type.wide{grid-column:1/-1;min-height:76px;flex-direction:row;align-items:center;gap:12px;border-style:dashed}
+.hero-h{font-weight:800;font-size:clamp(36px,10.5vw,54px);line-height:.95}
+.hero-h em{font-style:normal;color:var(--orange)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 11px}
+
+/* talk-back toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center;z-index:5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* result */
+.result{border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,#1b1410,var(--ink-2) 55%);padding:22px;display:grid;gap:16px;position:relative;overflow:hidden}
+.result::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(240,145,63,.35),transparent 70%)}
+.score{display:flex;align-items:baseline;gap:10px;position:relative}
+.score strong{font:800 96px/.85 var(--display);letter-spacing:-.06em;color:var(--orange);font-variant-numeric:tabular-nums}
+.score span{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.persona{font:800 30px/1.02 var(--display);letter-spacing:-.03em;position:relative}
+.persona em{font-style:normal;color:var(--orange);display:block;font-size:20px;margin-top:6px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative}
+.ladder li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:var(--dim);padding:8px 10px;border-radius:10px}
+.ladder li b{font:500 11px/1 var(--mono)}
+.ladder li span:last-child{font:500 11px/1 var(--mono);color:var(--dim)}
+.ladder li.me{background:var(--orange);color:var(--ink);font-weight:700}
+.ladder li.me span:last-child{color:var(--ink)}
+
+/* forms */
+.field{display:grid;gap:8px}
+.field label{font-size:13px;color:var(--dim)}
+.in{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--ink-2);padding:13px 15px;font-size:17px;transition:border-color .2s}
+.in:focus{border-color:var(--orange);outline:none}
+textarea.in{min-height:120px;resize:vertical;line-height:1.45}
+.in::placeholder{color:#6f736a}
+.count{font:500 10.5px/1 var(--mono);color:var(--dim);text-align:right}
+.slug{font:500 13px/1.3 var(--mono);color:var(--dim);word-break:break-all}
+.slug b{color:var(--orange);font-weight:500}
+.row2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px}
+.top4{display:grid;gap:8px;counter-reset:t}
+.top4 div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.top4 div::before{counter-increment:t;content:counter(t);font:800 22px/1 var(--display);color:var(--orange);text-align:center}
+.err{color:var(--err);font-size:14px;min-height:20px}
+
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2);max-width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .x{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(7,9,8,.75);color:var(--paper);font-size:16px;line-height:1}
+.ph .star{position:absolute;left:6px;bottom:6px;right:6px;border:0;border-radius:999px;background:rgba(7,9,8,.75);color:var(--paper);font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 6px}
+.ph .star[aria-pressed=true]{background:var(--orange);color:var(--ink)}
+.add{display:grid;place-items:center;align-content:center;gap:6px;border-style:dashed;color:var(--dim);font-size:13px;cursor:pointer;text-align:center;padding:8px}
+.add b{font:800 34px/1 var(--display);color:var(--orange)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes .opt{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;color:var(--dim);min-height:76px}
+.modes .opt b{color:var(--paper);font-size:15px}
+.modes .opt .k{display:none}
+
+/* consent */
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--ink-2);cursor:pointer;font-size:15px}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--orange)}
+.check small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+
+/* summary */
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:c}
+.chapters li{border:1px solid var(--line);border-radius:16px;background:var(--ink-2);padding:14px 16px;display:grid;gap:6px;min-width:0}
+.chapters li .eyebrow{font-size:10.5px}
+.chapters li p{font-size:15px;overflow-wrap:anywhere}
+.chapters li p.none{color:var(--dim);font-style:italic}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+.note{font-size:13px;color:var(--dim);border-left:2px solid var(--orange);padding-left:12px}
+pre.json{margin:0;max-height:220px;overflow:auto;font:12px/1.5 var(--mono);background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--dim)}
+details summary{cursor:pointer;color:var(--dim);font-size:14px}
+
+/* bottom bar */
+.bar{padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;border-top:1px solid var(--line);background:rgba(7,9,8,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn{flex:1;min-height:54px;border-radius:999px;border:0;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px}
+.btn.solid{background:var(--orange);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line-2);flex:0 0 auto}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.bar:empty{display:none}
+
+@media (prefers-reduced-motion:reduce){.screen.anim{animation:none}.meter i,.toast{transition:none}}
+/* home + pick */
+.home-hero{display:grid;gap:16px;padding-top:6px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--ink-2)}
+.how li b{font:800 28px/1 var(--display);color:var(--orange)}
+.how li strong{display:block;font:700 17px/1.2 var(--display);letter-spacing:-.02em}
+.how li span{color:var(--dim);font-size:14px}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--hot);border:1px solid rgba(240,145,63,.35);font-size:14px;color:var(--dim)}
+.offer strong{font:800 22px/1 var(--display);color:var(--paper)}
+.linkish{background:none;border:0;color:var(--orange);font-weight:600;padding:8px 0;text-align:left;font-size:15px}
+.type[aria-pressed=true]{border-color:var(--orange);background:linear-gradient(160deg,var(--hot),var(--ink-2))}
+.type .ord{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--ink);font:700 13px/26px var(--mono);text-align:center}
+.blurb{position:relative;color:var(--paper);font-size:16px;line-height:1.45}
+.blurb small{display:block;margin-top:8px;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.feel{display:flex;flex-wrap:wrap;gap:8px}
+.feel .opt{width:auto;min-height:44px;border-radius:999px;padding:9px 15px;font-weight:600;font-size:15px}
+.feel .opt .k{display:none}
+.kitline{display:flex;align-items:center;gap:10px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kitline i{width:12px;height:12px;border-radius:50%;background:var(--kc,var(--orange));flex:none}
+/* building */
+.building{display:grid;gap:14px;padding-top:12px}
+.building ul{margin:0;padding:0;display:grid;gap:14px}
+.building li{list-style:none;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;color:var(--dim);font-size:16px}
+.building li i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:12px}
+.building li.on{color:var(--paper)}
+.building li.on i{border-color:var(--orange);border-top-color:transparent;animation:spin .8s linear infinite}
+.building li.ok{color:var(--paper)}
+.building li.ok i{background:var(--orange);border-color:var(--orange);color:var(--ink);animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-note{font-size:12.5px;color:var(--dim);border-left:2px solid var(--orange);padding-left:10px;max-width:44ch}
+
+/* ===== story player: one animated world per freak ===== */
+.story{position:fixed;inset:0;z-index:20;background:#050706;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:var(--paper)}
+.s-bar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px;background:rgba(5,7,6,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.s-bar .url{font:500 11px/1.2 var(--mono);color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.s-bar .url b{color:var(--orange);font-weight:500}
+.s-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--orange)}
+.s-btn{border:1px solid var(--line-2);background:transparent;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;flex:none;display:inline-flex;gap:6px;align-items:center}
+.s-flag{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--paper);border-radius:999px;padding:6px 9px;flex:none}
+.wd{position:relative;--k:var(--orange)}
+.wd .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.bgart{position:absolute;inset:-5%;background-size:cover;background-position:center;will-change:transform}
+.bgart.paint{filter:saturate(1.4) contrast(1.08) brightness(.82) sepia(.12)}
+.kit{position:absolute;inset:0;background:radial-gradient(70% 55% at 72% 22%,color-mix(in srgb,var(--k) 45%,transparent),transparent 70%),radial-gradient(60% 45% at 8% 92%,color-mix(in srgb,var(--k) 26%,transparent),transparent 70%),#080a09}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,6,.5),rgba(5,7,6,.05) 30%,rgba(5,7,6,.25) 55%,rgba(5,7,6,.92));pointer-events:none;z-index:2}
+.scene{position:absolute;z-index:3;right:max(8px,env(safe-area-inset-right,0px));top:calc(74px + env(safe-area-inset-top,0px));width:min(46vw,260px);aspect-ratio:1;max-width:100%;pointer-events:none;color:var(--k)}
+.scene svg{width:100%;height:100%;overflow:visible}
+.cap2{position:absolute;z-index:4;left:0;right:0;bottom:0;padding-block:0 calc(30px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;max-width:640px}
+.cap2 .eyebrow{color:var(--k)}
+.cap2 h2{font-weight:800;font-size:clamp(36px,10.5vw,68px);line-height:.94;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.cap2 h2 em{font-style:normal;color:var(--k)}
+.quote{font:500 19px/1.4 var(--body);color:var(--paper);max-width:36ch;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.quote::before{content:"“";font:800 54px/0 var(--display);color:var(--k);vertical-align:-22px;margin-right:4px}
+.withl{display:inline-flex;align-items:center;gap:8px;font:600 14px/1.2 var(--body);color:var(--paper);background:rgba(5,7,6,.55);border:1px solid color-mix(in srgb,var(--k) 55%,transparent);border-radius:999px;padding:8px 13px;justify-self:start}
+.withl b{color:var(--k)}
+.tapbtn{justify-self:start;border:0;border-radius:999px;background:var(--k);color:#0a0a0a;font-weight:700;font-size:15px;padding:13px 20px;display:inline-flex;gap:10px;align-items:center;box-shadow:0 10px 30px color-mix(in srgb,var(--k) 40%,transparent)}
+.tapbtn span{font:500 12px/1 var(--mono);background:rgba(0,0,0,.18);border-radius:999px;padding:5px 8px;min-width:28px;text-align:center}
+.feelwords{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));top:calc(84px + env(safe-area-inset-top,0px));display:grid;gap:2px;pointer-events:none}
+.feelwords span{font:800 clamp(34px,10vw,64px)/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px color-mix(in srgb,var(--paper) 70%,transparent);opacity:0;transform:translateX(-20px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.feelwords span.on{opacity:1;transform:none}
+.feelwords span:nth-child(2){-webkit-text-stroke-color:var(--k)}
+.flash{position:absolute;z-index:6;left:50%;top:42%;transform:translate(-50%,-50%);font:800 clamp(52px,15vw,130px)/1 var(--display);letter-spacing:-.05em;color:var(--k);opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.flash.go{animation:flash 1.2s cubic-bezier(.2,.9,.2,1)}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+.pt{position:absolute;z-index:6;font-size:30px;pointer-events:none;will-change:transform,opacity}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.shown{opacity:1;transform:none}
+.wm{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+.wm span{font:800 clamp(48px,16vw,110px)/1 var(--display);color:rgba(255,255,255,.12);transform:rotate(-16deg);letter-spacing:-.04em}
+
+/* intro builder */
+.s-intro{min-height:100vh;min-height:100dvh;display:grid;align-content:center;gap:22px;padding-block:100px 60px;background:radial-gradient(80% 60% at 70% 25%,rgba(240,145,63,.16),transparent 70%),#050706}
+.s-intro h1{font-weight:800;font-size:clamp(42px,12vw,84px);line-height:.92;max-width:12ch}
+.s-intro h1 em{font-style:normal;color:var(--orange)}
+.sb{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;max-width:480px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sb header{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sb header b{color:var(--orange);font-weight:500}
+.sb .fld{min-height:42px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.sb .fld label{display:none}
+.sb .lbl{font-size:12px;color:var(--dim)}
+.sb .cp{display:inline-flex;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.sb .cp.on{opacity:1;transform:none}
+.sb .bb{height:42px;border-radius:12px;background:var(--orange);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sb .bb i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.3);transition:width .3s linear}
+.sb .bb span{position:relative}
+.cue{display:flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pchip{justify-self:start;display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:8px 13px;background:rgba(5,7,6,.6);border:1px solid rgba(240,145,63,.5);font-weight:600;font-size:14px}
+.pchip b{font:500 12px/1 var(--mono);color:var(--orange)}
+
+/* letter */
+.letter{min-height:100vh;display:grid;align-content:center;gap:18px;padding-block:110px 150px;background:radial-gradient(70% 50% at 50% 30%,rgba(240,145,63,.14),transparent 70%),#050706;position:relative}
+.paper{background:#f3ead8;color:#2a241c;border-radius:6px;padding:26px 22px 28px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-1.2deg);max-width:520px;display:grid;gap:14px}
+.paper .to{font:700 24px/1.1 var(--display);letter-spacing:-.02em}
+.paper p{font:500 19px/1.55 var(--body)}
+.paper .from{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7a6a55;justify-self:end}
+.made{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.unlock{position:fixed;z-index:22;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(7,9,8,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.unlock div{font-size:13px;color:var(--dim);min-width:0}
+.unlock strong{display:block;color:var(--paper);font:800 20px/1.1 var(--display)}
+.unlock .btn{flex:0 0 auto;min-height:48px}
+.story.locked .cap2{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+
+/* scene animations */
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes sway{50%{transform:rotate(6deg)}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes dash{to{stroke-dashoffset:-60}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes paw{0%,100%{opacity:0}20%,60%{opacity:1}}
+@keyframes flip{0%,40%{transform:rotateY(0)}70%,100%{transform:rotateY(-170deg)}}
+@keyframes arc{0%{transform:translate(0,0)}100%{transform:translate(118px,6px)}}
+.a-bob{animation:bob 2.4s ease-in-out infinite}
+.a-spin{animation:spin2 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.a-eq{animation:eq 1s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.a-rise{animation:rise 2.6s ease-out infinite}
+.a-sway{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.a-blink{animation:blink 1.4s steps(2) infinite}
+.a-dash{animation:dash 2s linear infinite}
+.a-pulse{animation:pulse 2s ease-in-out infinite}
+.a-paw{animation:paw 3s ease-in-out infinite}
+.a-flip{animation:flip 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+.a-arc{animation:arc 1.8s cubic-bezier(.3,.6,.4,1) infinite}
+.zap .a-pulse{animation-duration:.25s}
+@media (min-width:760px){.scene{width:300px;right:8%}.feelwords{left:6%}}
+@media (prefers-reduced-motion:reduce){.rv,.feelwords span{transition:none;opacity:1;transform:none}.scene *{animation:none!important}}
+
+:host([hidden]){display:none!important}
+.x-close{border:1px solid var(--line);background:transparent;border-radius:999px;width:36px;height:36px;font-size:18px;line-height:1;color:var(--paper);flex:none}
+.top-right{display:flex;align-items:center;gap:10px}
+</style>`+"<div class=\"wrap\"><div class=\"app\" id=\"app\">\n  <header class=\"top gut\">\n    <div class=\"top-row\">\n      <button class=\"back\" id=\"back\" type=\"button\" disabled>\u2190 Back</button>\n      <span class=\"wordmark\">freako</span>\n      <span class=\"top-right\"><span class=\"step\" id=\"step\">Start</span><button class=\"x-close\" id=\"x-close\" type=\"button\" aria-label=\"Close the quiz\">\u00d7</button></span>\n    </div>\n    <div class=\"meter\" aria-hidden=\"true\"><i id=\"fill\"></i></div>\n    <div class=\"meter-label\"><span id=\"mLeft\">Freak meter</span><b id=\"mRight\"></b></div>\n  </header>\n  <main class=\"screen gut\" id=\"screen\" aria-live=\"polite\"></main>\n  <nav class=\"bar gut\" id=\"bar\"></nav>\n</div>\n<div class=\"story\" id=\"story\" hidden></div>\n<div class=\"toast\" id=\"toast\" role=\"status\"></div>\n</div>";
+
+const QUIZ = [{"name": "Book Freak", "levels": ["Browser", "Reader", "Bookworm", "Book Freak", "Library Legend"], "flavours": ["Story Escapist", "Knowledge Hunter", "Collector"], "q1": {"q": "Which shelf is yours?", "o": ["Fantasy and romance worlds", "Self-help, history, science", "Signed and special editions"]}, "q2": {"q": "Books finished this year?", "o": ["0-2", "3-10", "11-30", "30+"]}, "q3": {"q": "Ever stayed up till sunrise to finish a book?", "o": ["Never", "Once", "Often", "I've skipped college or work for it"]}, "q4": {"q": "Monthly spend on books", "o": ["Under ₹200", "₹200-1,000", "₹1,000-3,000", "₹3,000+"]}, "q6": {"q": "Friends ask you for book picks", "o": ["Never", "Sometimes", "Always", "I run a book club or Bookstagram"]}, "q7": {"q": "Weekend trip or a weekend alone with a book?", "o": ["Trip, obviously", "Maybe the book", "The book", "Already done it"]}, "q8": {"q": "Tick all you've done", "o": ["BookTok or Bookstagram account", "Annotated a book", "Bought a book for its cover", "Went to a book fair or lit fest", "Read 2+ books at once", "Sniffed a book on purpose"]}, "q9": {"q": "Your shelf", "o": ["Phone app only", "One shelf", "A room full", "I need a bigger house"]}, "q5": [{"q": "A series you love ends. You...", "o": ["Start the next one", "Feel a bit sad", "Have a book hangover for days", "Reread the whole series at once"]}, {"q": "What happens to what you read?", "o": ["Mostly forgotten", "A few ideas stick", "I take notes", "I keep a notes system and use it"]}, {"q": "Copies of your favourite book?", "o": ["One", "Two", "Three to five", "Lost count"]}]}, {"name": "Movie Freak", "levels": ["Popcorn Viewer", "Movie Buff", "Film Fan", "Movie Freak", "Cinema God"], "flavours": ["Mass Fan", "Cinephile", "Binge Watcher"], "q1": {"q": "Your perfect show", "o": ["First day first show of a star's film", "A subtitled festival film", "A whole season in one night"]}, "q2": {"q": "Films or series per month?", "o": ["0-2", "3-6", "7-15", "15+"]}, "q3": {"q": "Ever watched one film in a theatre 3+ times?", "o": ["Never", "Once", "A few films", "My record is in double digits"]}, "q4": {"q": "Monthly spend on OTT and tickets", "o": ["Under ₹300", "₹300-1,000", "₹1,000-2,500", "₹2,500+"]}, "q6": {"q": "Before booking, friends...", "o": ["Ask someone else", "Sometimes ask me", "Wait for my review", "Call me the group's critic"]}, "q7": {"q": "Someone posts a spoiler in the group chat", "o": ["Don't care", "Annoyed", "Mute the group", "Leave until I've watched it"]}, "q8": {"q": "Tick all you've done", "o": ["Went to a film festival", "Kept a ticket stub", "Rate films on Letterboxd or IMDb", "Watched films in 3 languages this year", "Rewatched for hidden details", "Quote dialogues daily"]}, "q9": {"q": "Your setup", "o": ["Phone", "Laptop or TV", "Big TV and soundbar", "Projector or home theatre"]}, "q5": [{"q": "Your star's release day", "o": ["Watch it later", "Go if friends go", "Book on day one", "Banners, whistles, the full celebration"]}, {"q": "Do you follow directors?", "o": ["Not really", "Know a few names", "Pick films by director", "Seen a director's full filmography"]}, {"q": "Longest binge", "o": ["One episode", "A season over a week", "A season in a day", "A whole show in a weekend, no sleep"]}]}, {"name": "Gym Freak", "levels": ["Weekend Mover", "Regular", "Gym Rat", "Gym Freak", "Iron Monk"], "flavours": ["Lifter", "Shredder", "Athlete"], "q1": {"q": "Pick your goal", "o": ["Heavier lifts", "Visible abs", "Run, play, perform"]}, "q2": {"q": "Training days a week", "o": ["0-1", "2-3", "4-5", "6-7"]}, "q3": {"q": "Ever trained while on holiday?", "o": ["Never", "Push-ups in the room", "Found a local gym", "Chose the hotel for its gym"]}, "q4": {"q": "Monthly spend on gym, supplements, gear", "o": ["Under ₹1,000", "₹1,000-3,000", "₹3,000-8,000", "₹8,000+"]}, "q6": {"q": "Friends see you as", "o": ["Not the gym type", "The fit one", "Their free trainer", "They plan around my workouts"]}, "q7": {"q": "Leg day or a party?", "o": ["Party", "Depends", "Leg day, then party", "Leg day, no question"]}, "q8": {"q": "Tick all you've done", "o": ["Own a shaker", "Gym mirror selfie", "Sunday meal prep", "Know your 1-rep max", "Have a gym playlist", "Cancelled plans to train"]}, "q9": {"q": "At home you have", "o": ["Nothing", "A mat and bands", "Dumbbells", "A home gym"]}, "q5": [{"q": "Your deadlift vs your bodyweight", "o": ["Don't know", "Under 1x", "1x to 2x", "Over 2x"]}, {"q": "Do you track food?", "o": ["Never", "Roughly", "Daily in an app", "I weigh my food"]}, {"q": "Events a year", "o": ["None", "One fun run", "A few races or matches", "I train on a plan for competitions"]}]}, {"name": "Dance & Music Freak", "levels": ["Casual Listener", "Music Lover", "Groove Junkie", "Music Freak", "Living Legend"], "flavours": ["Playlist Curator", "Performer", "Concert Chaser"], "q1": {"q": "Your music moment", "o": ["Building the perfect playlist", "On stage or the dance floor", "Front row at a live show"]}, "q2": {"q": "Hours a day with music", "o": ["Under 1", "1-3", "3-6", "Always on"]}, "q3": {"q": "Ever danced in public like nobody's watching?", "o": ["Never", "Only at weddings", "Often", "There's a viral reel"]}, "q4": {"q": "Monthly spend on music (apps, tickets, classes, gear)", "o": ["Under ₹200", "₹200-1,000", "₹1,000-3,000", "₹3,000+"]}, "q6": {"q": "Who gets the aux?", "o": ["Never me", "Sometimes me", "Always me", "People ask for my playlists"]}, "q7": {"q": "Last ticket to your favourite artist or a weekend trip?", "o": ["Trip", "Need to think", "Ticket", "Ticket, I'd sell my phone"]}, "q8": {"q": "Tick all you've done", "o": ["Shared a year-in-music screenshot", "Learned a full choreography", "Own an instrument", "Saw your favourite artist live", "Posted a dance reel", "Know lyrics in a language you don't speak"]}, "q9": {"q": "Your gear", "o": ["Phone earphones", "Good headphones", "Speaker or instrument", "Studio setup at home"]}, "q5": [{"q": "Playlists you've made", "o": ["0-2", "3-10", "11-50", "50+, with cover art"]}, {"q": "Your training", "o": ["None", "YouTube tutorials", "Regular classes", "I perform or teach"]}, {"q": "Live shows a year", "o": ["0", "1-2", "3-6", "7+, or I've travelled for one"]}]}, {"name": "Food Freak", "levels": ["Snacker", "Foodie", "Taste Hunter", "Food Freak", "Flavour Legend"], "flavours": ["Street Food Hunter", "Home Chef", "Fine Diner"], "q1": {"q": "Best plate ever", "o": ["Pani puri from a cart", "Biryani you cooked", "A chef's tasting menu"]}, "q2": {"q": "Meals out or ordered in per week", "o": ["0-1", "2-3", "4-6", "7+"]}, "q3": {"q": "Ever travelled 20 km just for one dish?", "o": ["Never", "Once", "A few times", "I plan trips around food"]}, "q4": {"q": "Monthly spend on food beyond basics", "o": ["Under ₹1,000", "₹1,000-4,000", "₹4,000-10,000", "₹10,000+"]}, "q6": {"q": "Who picks the restaurant?", "o": ["Never me", "Sometimes me", "Always me", "My reviews have followers"]}, "q7": {"q": "On a diet, you find a famous dish on a trip", "o": ["Stick to the diet", "One bite", "Eat it all", "Seconds and a parcel"]}, "q8": {"q": "Tick all you've done", "o": ["Photographed food before eating", "Wrote a food review", "Took a cooking class", "Tried a new cuisine this month", "Waited 1 hour+ for a table", "Know a vendor or chef by name"]}, "q9": {"q": "Your kitchen", "o": ["A kettle", "The basics", "Air fryer and gadgets", "A pantry of imported sauces and spices"]}, "q5": [{"q": "Street food spots you could rank", "o": ["0-2", "3-5", "6-15", "I keep a map"]}, {"q": "Your cooking level", "o": ["Instant noodles", "Daily basics", "I cook for guests", "I grind my own masalas"]}, {"q": "Fine dining meals a year", "o": ["0", "1-2", "3-6", "7+, I follow award lists"]}]}, {"name": "Dress Freak", "levels": ["Comfy Dresser", "Style Aware", "Fashionista", "Dress Freak", "Style Icon"], "flavours": ["Trend Setter", "Ethnic Royal", "Sneakerhead"], "q1": {"q": "Pick your look", "o": ["Runway-trend outfit", "Silk saree or sherwani", "Rare sneakers"]}, "q2": {"q": "How often you buy clothes", "o": ["A few times a year", "Monthly", "Every 2 weeks", "Weekly"]}, "q3": {"q": "Ever changed outfits 3+ times before leaving?", "o": ["Never", "Rarely", "Often", "Every time, with a backup in the bag"]}, "q4": {"q": "Monthly fashion spend", "o": ["Under ₹1,000", "₹1,000-4,000", "₹4,000-10,000", "₹10,000+"]}, "q6": {"q": "Friends...", "o": ["Never ask me", "Ask what to wear", "Get me to style their events", "Screenshot my outfits"]}, "q7": {"q": "Repeat an outfit in photos?", "o": ["Of course", "Sure", "Rather not", "Never"]}, "q8": {"q": "Tick all you've done", "o": ["Planned outfits for the week", "Follow fashion creators", "Had pieces tailored", "Own a limited edition piece", "Sorted wardrobe by colour", "Bought something for one event only"]}, "q9": {"q": "Your wardrobe", "o": ["One cupboard", "A full cupboard", "Overflowing", "A separate rack or room"]}, "q5": [{"q": "When do you catch a trend?", "o": ["When everyone has it", "With friends", "Before friends", "Before it trends"]}, {"q": "Can you tell Kanjivaram, Banarasi and Chanderi apart?", "o": ["No", "One of them", "All three", "I can spot real handloom by touch"]}, {"q": "Pairs you own", "o": ["1-2", "3-5", "6-15", "15+, or I've won a drop"]}]}, {"name": "Gaming Freak", "levels": ["Casual Tapper", "Gamer", "Grinder", "Gaming Freak", "Final Boss"], "flavours": ["Mobile Warrior", "PC/Console Pro", "Esports Fan"], "q1": {"q": "Your battlefield", "o": ["Battle royale on my phone", "PC or console", "Watching tournaments"]}, "q2": {"q": "Hours of gaming a week", "o": ["Under 2", "2-7", "8-20", "20+"]}, "q3": {"q": "Ever said \"one more match\" at 2 AM and played till 5?", "o": ["Never", "Once", "Often", "That is my sleep schedule"]}, "q4": {"q": "Monthly spend on games, passes, skins, gear", "o": ["Nothing", "Under ₹500", "₹500-2,000", "₹2,000+"]}, "q6": {"q": "In your squad you are", "o": ["Solo, rarely", "Casual member", "Squad leader", "I run a clan or Discord"]}, "q7": {"q": "A free day", "o": ["Go out", "Bit of both", "Mostly gaming", "12-hour session, snacks ready"]}, "q8": {"q": "Tick all you've done", "o": ["100% completed a game", "Streamed", "Bought a battle pass", "Own a gaming headset", "Played a tournament", "Rage quit and came back in 5 minutes"]}, "q9": {"q": "Games you own", "o": ["1-2", "3-10", "11-50", "50+ and a backlog"]}, "q5": [{"q": "Your rank", "o": ["Don't care", "Mid tier", "High tier", "Top tier"]}, {"q": "Your setup", "o": ["Basic laptop", "Gaming laptop or console", "Custom PC or several consoles", "Full battlestation"]}, {"q": "How you follow esports", "o": ["Highlights", "Big finals", "A team every week", "Went to a live event"]}]}, {"name": "Cricket & Sports Freak", "levels": ["Highlights Watcher", "Fan", "Die-hard", "Sports Freak", "Stadium Legend"], "flavours": ["Stadium Fan", "Stats Nerd", "Fantasy Player"], "q1": {"q": "Your match day", "o": ["In the stands with face paint", "Scorecard and stats open", "Fantasy team locked before the toss"]}, "q2": {"q": "Matches watched a month", "o": ["0-2", "3-8", "9-20", "Every match, every league"]}, "q3": {"q": "Ever skipped a wedding, exam or meeting for a match?", "o": ["Never", "Watched on my phone secretly", "Once", "More than once"]}, "q4": {"q": "Monthly spend on tickets, apps, jerseys, fantasy", "o": ["Under ₹300", "₹300-1,500", "₹1,500-5,000", "₹5,000+"]}, "q6": {"q": "Friends ask you", "o": ["Nothing", "The score", "Your prediction", "You run the match group chat"]}, "q7": {"q": "Your team loses a final", "o": ["Move on", "Sad for an evening", "Off social media for days", "Still not over it"]}, "q8": {"q": "Tick all you've done", "o": ["Own a team jersey", "Have a match superstition", "Played a local tournament", "Can recite famous commentary", "Have an autograph", "Watched a match at 3 AM"]}, "q9": {"q": "Your merch", "o": ["None", "One jersey", "Several jerseys or a bat", "A signed collection"]}, "q5": [{"q": "Matches seen live", "o": ["0", "1", "2-5", "6+, or travelled abroad for one"]}, {"q": "Name the last 5 IPL winners?", "o": ["No", "Some", "All five", "And I correct the commentators"]}, {"q": "Fantasy teams per match", "o": ["0", "1", "2-5", "The maximum allowed"]}]}, {"name": "Travel Freak", "levels": ["Homebody", "Holidayer", "Explorer", "Travel Freak", "Globe Legend"], "flavours": ["Backpacker", "Luxury Explorer", "Pilgrim & Heritage"], "q1": {"q": "Pick your trip", "o": ["Hostel dorm in the mountains", "Resort with an infinity pool", "Temples, forts and old cities"]}, "q2": {"q": "Trips a year", "o": ["0-1", "2-3", "4-6", "7+"]}, "q3": {"q": "Ever booked a trip on impulse within 48 hours?", "o": ["Never", "Once", "A few times", "That's how I travel"]}, "q4": {"q": "Yearly travel spend", "o": ["Under ₹20,000", "₹20,000-75,000", "₹75,000-2 lakh", "₹2 lakh+"]}, "q6": {"q": "On group trips you", "o": ["Just come along", "Help a bit", "Plan everything", "Get asked to plan other people's trips"]}, "q7": {"q": "You get a bonus", "o": ["Save it", "Split it", "Book a trip", "Trip already booked on hope"]}, "q8": {"q": "Tick all you've done", "o": ["Solo trip", "Stamps from 3+ countries", "Overnight sleeper train", "Kept a travel journal", "Visited 10+ states", "Have a saved packing list"]}, "q9": {"q": "Your bag", "o": ["An old bag", "A good suitcase", "A ready travel kit", "Always packed"]}, "q5": [{"q": "Longest budget trip", "o": ["A weekend", "A week", "2-4 weeks", "Months"]}, {"q": "Airline and hotel points", "o": ["Don't use them", "Some", "I plan around them", "I have elite status"]}, {"q": "Heritage sites visited", "o": ["0-2", "3-6", "7-15", "I keep a list and tick them off"]}]}, {"name": "Tech & Gadget Freak", "levels": ["Basic User", "Tech Fan", "Gadget Geek", "Tech Freak", "Tech Overlord"], "flavours": ["Early Adopter", "Tinkerer", "Spec Sheet Critic"], "q1": {"q": "Launch day, you are", "o": ["First in the queue", "Opening it to see inside", "Watching 10 reviews first"]}, "q2": {"q": "How often you read tech news or reviews", "o": ["Rarely", "Weekly", "Daily", "Several times a day"]}, "q3": {"q": "Ever bought a gadget just because it was new?", "o": ["Never", "Once", "A few times", "My drawer is the proof"]}, "q4": {"q": "Yearly gadget spend", "o": ["Under ₹10,000", "₹10,000-40,000", "₹40,000-1 lakh", "₹1 lakh+"]}, "q6": {"q": "Family and friends", "o": ["Never ask me", "Sometimes ask", "Ask before every purchase", "I'm tech support for life"]}, "q7": {"q": "New phone or a holiday?", "o": ["Holiday", "Need to think", "Phone", "Both, on EMI"]}, "q8": {"q": "Tick all you've done", "o": ["Made or watched an unboxing", "Own a smartwatch", "Own a smart home device", "Kept the original boxes", "Joined a beta", "Own 3+ charger types"]}, "q9": {"q": "Devices you use", "o": ["1-2", "3-4", "5-8", "9+"]}, "q5": [{"q": "How often you change phones", "o": ["4+ years", "2-3 years", "Every year", "I pre-order every launch"]}, {"q": "What you've built or modded", "o": ["Nothing", "Settings and launchers", "Built a PC or flashed a phone", "Arduino or Raspberry Pi projects"]}, {"q": "Can you explain refresh rate, nits and chip names?", "o": ["No", "Some", "Yes", "People share my comparisons"]}]}, {"name": "Pet Freak", "levels": ["Animal Admirer", "Pet Parent", "Fur Fanatic", "Pet Freak", "Pack Legend"], "flavours": ["Dog Devotee", "Cat Servant", "Exotic Keeper"], "q1": {"q": "Who runs your home?", "o": ["A dog who thinks they're human", "A cat who tolerates me", "Fish, birds, bunnies or a full zoo"]}, "q2": {"q": "Hours a day with your pet", "o": ["Under 1", "1-3", "3-6", "We're never apart"]}, "q3": {"q": "Ever cancelled plans because your pet looked sad?", "o": ["Never", "Once", "Often", "I don't make plans anymore"]}, "q4": {"q": "Monthly spend on food, vet, toys and grooming", "o": ["Under ₹1,000", "₹1,000-3,000", "₹3,000-8,000", "₹8,000+"]}, "q5": [{"q": "Your dog's walks", "o": ["Backyard only", "One walk a day", "Two walks and playtime", "Hikes, beaches and dog parks"]}, {"q": "Your cat's furniture", "o": ["Just the sofa", "One scratching post", "Cat tree and shelves", "The house is a cat gym"]}, {"q": "Pets at home", "o": ["One", "Two", "Three to five", "I've lost count"]}], "q6": {"q": "Your phone gallery is", "o": ["Mostly other stuff", "Some pet photos", "Mostly my pet", "My pet has its own account"]}, "q7": {"q": "Dream holiday, but no pet sitter", "o": ["Go anyway", "Find someone fast", "Take the pet along", "Cancel the trip"]}, "q8": {"q": "Tick all you've done", "o": ["Celebrated your pet's birthday", "Talk to your pet in a special voice", "Pet sleeps on your bed", "Bought your pet clothes", "Pet has more toys than you have shoes", "Vet on speed dial"]}, "q9": {"q": "Your pet's stuff", "o": ["A bowl and a bed", "A basket of toys", "A whole cupboard", "A room of their own"]}}];
+const META = [
+  {c:'#e0a35a',noun:'books',label:'Books'},{c:'#b06cff',noun:'movies',label:'Movies'},{c:'#ff6a4d',noun:'the gym',label:'Gym'},
+  {c:'#6aa8ff',noun:'dance and music',label:'Dance & Music'},{c:'#ff8b5c',noun:'food',label:'Food'},{c:'#ff7fb0',noun:'fashion',label:'Fashion'},
+  {c:'#4cf0c6',noun:'gaming',label:'Gaming'},{c:'#8fd16a',noun:'cricket and sports',label:'Cricket & Sports'},{c:'#5fd0d8',noun:'travel',label:'Travel'},
+  {c:'#6fd3ff',noun:'tech',label:'Tech'},{c:'#f2c14e',noun:'pets',label:'Pets'}
+];
+const GEN={c:'#f0913f'};
+const FEELS=['Free','Alive','Calm','At home','Unstoppable','Like a kid again','Proud','Loved','Brave','Myself','Happy','Connected'];
+
+/* Per-freak story kit: questions, example answers, the world's tagline, its tap moment and its scene. Copy is draft. */
+const holes=[0,72,144,216,288].map(r=>`<circle cx="${(70+30*Math.cos(r*Math.PI/180)).toFixed(1)}" cy="${(80+30*Math.sin(r*Math.PI/180)).toFixed(1)}" r="10" fill="#111"/>`).join('');
+const KIT=[
+ {mem:['The book that pulled you in','The book that pulled them in'],memPh:'Harry Potter at 11, reading under the blanket with a torch till Amma caught me…',
+  wth:['Who do you share your books with?','Who do they share books with?'],wthPh:'My sister. We swap every book we finish.',
+  msg:['What do books give you?','Your message to them'],msgPh:['Books gave me a hundred lives when one felt too small.','Every time you disappear into a book, you come back a little kinder. Never stop reading.'],
+  tag:['Lost in pages, ','found in stories.'],btn:'Turn a page',flash:'TWIST!',emo:['📖','✨','📚'],
+  svg:`<g class="a-bob"><path d="M18 64 Q58 48 100 66 V162 Q58 146 18 162Z" fill="#f3ead8"/><path d="M182 64 Q142 48 100 66 V162 Q142 146 182 162Z" fill="#e6dcc6"/><path class="a-flip" d="M100 66 Q142 48 182 64 V162 Q142 146 100 162Z" fill="#fff8ea" stroke="currentColor" stroke-width="2"/><path d="M34 86 H84 M34 101 H78 M34 116 H84 M34 131 H72" stroke="#b9ad96" stroke-width="3" stroke-linecap="round"/></g><g fill="currentColor" font-family="Georgia,serif" font-size="24"><text class="a-rise" x="56" y="40">a</text><text class="a-rise" style="animation-delay:.9s" x="108" y="34">z</text><text class="a-rise" style="animation-delay:1.7s" x="148" y="44">*</text></g>`},
+ {mem:["The film you'll never forget watching","The film they'll never forget watching"],memPh:'First day first show with my college gang, whistles and paper flying everywhere…',
+  wth:["Who's your movie partner?","Who's their movie partner?"],wthPh:'Appa. Every Friday night, without fail.',
+  msg:['What do movies give you?','Your message to them'],msgPh:['Two hours in the dark where I feel everything.','Here’s to every film we watched together, and every one still to come.'],
+  tag:['Lights down. ','Heart up.'],btn:'Roll camera',flash:'ACTION!',emo:['🎬','🍿','⭐'],
+  svg:`<g class="a-spin"><circle cx="70" cy="80" r="52" fill="currentColor"/>${holes}<circle cx="70" cy="80" r="7" fill="#f3ead8"/></g><path class="a-pulse" d="M116 98 L200 58 L200 176 Z" fill="currentColor" opacity=".3"/><rect x="34" y="136" width="82" height="42" rx="8" fill="#1b1b1b" stroke="currentColor" stroke-width="3"/><circle cx="102" cy="157" r="10" fill="currentColor" class="a-blink"/>`},
+ {mem:['The day you knew you were hooked','The day they got hooked'],memPh:'The first time I pulled 100 kg and the whole gym clapped…',
+  wth:['Who trains with you?','Who trains with them?'],wthPh:'My gym buddy Karthik, 6 AM every day.',
+  msg:['What does training give you?','Your message to them'],msgPh:['The gym is where I keep promises to myself.','I’ve watched you show up on the hardest days. That’s the strongest thing about you.'],
+  tag:['Every rep, ','a promise kept.'],btn:'Lift',flash:'NEW PR!',emo:['💪','🔥','🏋️'],
+  svg:`<g class="a-bob"><rect x="16" y="96" width="168" height="9" rx="4" fill="#d8d8d8"/><rect x="26" y="60" width="18" height="80" rx="4" fill="currentColor"/><rect x="46" y="72" width="13" height="56" rx="3" fill="currentColor" opacity=".7"/><rect x="156" y="60" width="18" height="80" rx="4" fill="currentColor"/><rect x="141" y="72" width="13" height="56" rx="3" fill="currentColor" opacity=".7"/></g><path class="a-pulse" d="M60 172 h18 l8 -16 l10 28 l9 -20 h35" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>`},
+ {mem:['The song or stage that changed you','The song or stage that changed them'],memPh:'Dancing to our song at my cousin’s wedding till 2 AM, nobody could stop us…',
+  wth:['Who do you dance or sing with?','Who do they dance or sing with?'],wthPh:'My dance crew from college.',
+  msg:['What does music give you?','Your message to them'],msgPh:['When the beat drops, every worry goes quiet.','Your playlists got me through my worst year. Keep the music loud.'],
+  tag:['When the beat drops, ','so does the world.'],btn:'Drop the beat',flash:'DROP!',emo:['🎵','🎶','✨'],
+  svg:`${[0,1,2,3,4,5,6].map(i=>`<rect class="a-eq" style="animation-delay:${(i*.13).toFixed(2)}s" x="${22+i*23}" y="60" width="15" height="110" rx="6" fill="currentColor" opacity="${(.55+i%3*.2).toFixed(2)}"/>`).join('')}<text class="a-rise" x="40" y="44" font-size="28" fill="#f3ead8">♪</text><text class="a-rise" style="animation-delay:1.2s" x="140" y="40" font-size="28" fill="#f3ead8">♫</text>`},
+ {mem:['The dish that tastes like home','The dish that tastes like home to them'],memPh:'Amma’s Sunday biryani. You could smell it from the street corner…',
+  wth:['Who do you eat or cook with?','Who do they eat or cook with?'],wthPh:'My whole family, around one big plate.',
+  msg:['What does food give you?','Your message to them'],msgPh:['Food is how my family says I love you.','Every meal you make for us is a hug. Thank you for feeding us so well.'],
+  tag:['Some love is ','served hot.'],btn:'Add spice',flash:'SPICY!',emo:['🌶️','🔥','😋'],
+  svg:`${[0,1,2].map(i=>`<path class="a-rise" style="animation-delay:${i*.8}s" d="M${70+i*30} 96 q-10 -15 0 -30 q10 -15 0 -30" stroke="#f3ead8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}<path d="M26 108 H174 Q168 172 100 174 Q32 172 26 108Z" fill="currentColor"/><ellipse cx="100" cy="108" rx="74" ry="13" fill="#f3ead8"/><path d="M120 60 L170 20" stroke="#d8d8d8" stroke-width="5" stroke-linecap="round"/>`},
+ {mem:['The outfit you felt most like yourself in','The outfit they felt most like themselves in'],memPh:'Paati’s silk saree at my sister’s wedding. Everyone stopped to look…',
+  wth:['Who do you dress up with?','Who do they dress up with?'],wthPh:'My best friend. We plan every look together.',
+  msg:['What does fashion give you?','Your message to them'],msgPh:['What I wear is how I say who I am.','You make every room brighter the moment you walk in. Never tone it down.'],
+  tag:['Every outfit ','tells who you are.'],btn:'Strike a pose',flash:'SLAY!',emo:['✨','💃','👗'],
+  svg:`<g class="a-sway"><path d="M100 18 q12 0 12 12 q0 9 -12 13 L36 74 H164 L100 43" fill="none" stroke="#ddd" stroke-width="4" stroke-linejoin="round"/><path d="M70 74 H130 L154 184 H46Z" fill="currentColor"/><path d="M70 74 Q100 100 130 74" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="100" cy="120" r="4" fill="#fff" class="a-blink"/></g>`},
+ {mem:['The game moment you still talk about','The game moment they still talk about'],memPh:'Our squad’s first win at 3 AM, all of us screaming on voice chat…',
+  wth:['Who’s in your squad?','Who’s in their squad?'],wthPh:'Rahul, Vicky and Sam. Same squad since school.',
+  msg:['What does gaming give you?','Your message to them'],msgPh:['Every match is a new start. That’s why I keep pressing play.','Player 2 is always here for you. GG, always.'],
+  tag:['One more match. ','One more memory.'],btn:'Level up',flash:'LEVEL UP!',emo:['⭐','🎮','💥'],
+  svg:`<g class="a-bob"><rect x="22" y="70" width="156" height="78" rx="39" fill="#1b1b1b" stroke="currentColor" stroke-width="3"/><rect x="52" y="104" width="34" height="10" rx="3" fill="currentColor"/><rect x="64" y="92" width="10" height="34" rx="3" fill="currentColor"/><circle class="a-blink" cx="136" cy="98" r="8" fill="currentColor"/><circle class="a-blink" style="animation-delay:.7s" cx="154" cy="116" r="8" fill="#f3ead8"/></g><rect x="30" y="168" width="140" height="10" rx="5" fill="#222"/><rect class="a-pulse" x="30" y="168" width="96" height="10" rx="5" fill="currentColor"/>`},
+ {mem:['The match or spell you’ll never forget','The match or spell they’ll never forget'],memPh:'Last over, 6 runs to defend, two yorkers in a row and we won the final…',
+  wth:['Who do you play or watch with?','Who do they play or watch with?'],wthPh:'Appa. We have watched every World Cup final together.',
+  msg:['What does cricket give you?','Your message to them'],msgPh:['On the field, nothing else exists but the next ball.','From gully cricket to club finals, I’ve loved watching you run in. Keep bowling.'],
+  tag:['Every ball, ','a heartbeat.'],btn:'Bowl a yorker',flash:'BOWLED!',emo:['🏏','💥','🔥'],
+  svg:`<g fill="#f3ead8"><rect x="148" y="78" width="7" height="96" rx="2"/><rect x="160" y="78" width="7" height="96" rx="2"/><rect x="172" y="78" width="7" height="96" rx="2"/><rect x="146" y="72" width="35" height="5" rx="2"/></g><path d="M28 152 Q90 60 150 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 8" class="a-dash"/><circle class="a-arc" cx="30" cy="150" r="9" fill="#c0392b"/>`},
+ {mem:['The trip that changed you','The trip that changed them'],memPh:'Sunrise at the summit after a freezing night climb. I cried a little…',
+  wth:['Who do you travel with?','Who do they travel with?'],wthPh:'My best friend Priya. Every trip since 2019.',
+  msg:['What does travel give you?','Your message to them'],msgPh:['Every new road reminds me how big the world is, and how small my worries are.','Wherever you go next, take me with you. Happy travels, always.'],
+  tag:['Every road ','leads somewhere new.'],btn:'Drop a pin',flash:'WANDER!',emo:['📍','✈️','🌄'],
+  svg:`<path d="M10 180 L70 70 L105 120 L140 50 L195 180Z" fill="currentColor" opacity=".35"/><path d="M140 50 L156 80 L146 78 L140 88 L132 76 L126 80Z" fill="#fff"/><path class="a-dash" d="M20 176 C60 150 70 160 100 130 S150 90 140 56" fill="none" stroke="#f3ead8" stroke-width="3" stroke-dasharray="4 8"/><g class="a-bob"><path d="M150 20 l22 6 l-22 6 l4 -6z" fill="#f3ead8"/></g><circle class="a-pulse" cx="140" cy="56" r="6" fill="currentColor"/>`},
+ {mem:['The gadget or build that hooked you','The gadget or build that hooked them'],memPh:'Opening Appa’s old Nokia at 12 and getting it to work again…',
+  wth:['Who do you geek out with?','Who do they geek out with?'],wthPh:'My cousin. We argue about phones every Diwali.',
+  msg:['What does tech give you?','Your message to them'],msgPh:['I love knowing how things really work.','You fix everything for everyone. This one is for you.'],
+  tag:['Curious hands, ','glowing screens.'],btn:'Power up',flash:'POWERED!',emo:['⚡','💡','🔋'],
+  svg:`<rect x="64" y="64" width="72" height="72" rx="10" fill="#151a1e" stroke="currentColor" stroke-width="3"/><text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="16" fill="currentColor">CPU</text>${[0,1,2,3].map(i=>`<path class="a-pulse" style="animation-delay:${i*.3}s" d="M${76+i*16} 64 V${30-i*4} M${76+i*16} 136 V${170+i*4} M64 ${76+i*16} H${30-i*4} M136 ${76+i*16} H${170+i*4}" stroke="currentColor" stroke-width="3"/>`).join('')}`},
+ {mem:['The day they came home','The day their pet came home'],memPh:'Bruno, 6 weeks old, slept on my chest the whole first night…',
+  wth:['Who’s in their pack?','Who’s in the pack?'],wthPh:'Me, Amma and my little brother.',
+  msg:['What does your pet give you?','Your message to them'],msgPh:['Coming home to that wagging tail fixes every bad day.','Thank you for loving our furry one as much as they love you.'],
+  tag:['Four paws, ','one whole heart.'],btn:'Give a treat',flash:'PAWSOME!',emo:['🐾','❤️','🦴'],
+  svg:`${[[40,160],[70,128],[96,150],[124,112],[150,132],[172,92]].map(([x,y],i)=>`<g class="a-paw" style="animation-delay:${(i*.4).toFixed(1)}s" fill="currentColor" transform="translate(${x} ${y}) rotate(${-30+i*6})"><ellipse cx="0" cy="6" rx="9" ry="8"/><circle cx="-9" cy="-6" r="4"/><circle cx="-3" cy="-11" r="4"/><circle cx="4" cy="-11" r="4"/><circle cx="10" cy="-6" r="4"/></g>`).join('')}<path class="a-bob" d="M150 40 c0 -10 16 -10 16 0 c0 -10 16 -10 16 0 c0 12 -16 20 -16 24 c0 -4 -16 -12 -16 -24z" fill="#ff6b81"/>`}
+];
+KIT[-1]={mem:['The moment it started','The moment it started for them'],memPh:'Tell it the way you would tell your best friend…',
+  wth:['Who do you share it with?','Who do they share it with?'],wthPh:'The people who make it special.',
+  msg:['What does it give you?','Your message to them'],msgPh:['It’s the thing that makes me feel most like me.','Never lose the thing that makes your eyes light up.'],
+  tag:['The thing that makes ','the heart race.'],btn:'Feel it',flash:'YES!',emo:['✨','❤️','🔥'],
+  svg:`<path class="a-pulse" d="M100 20 L118 82 L180 100 L118 118 L100 180 L82 118 L20 100 L82 82Z" fill="currentColor"/><circle cx="100" cy="100" r="14" fill="#f3ead8"/>`};
+
+const Q3E=['🙂','😅','😳','🤯'];
+const Q10E=[['🙂','Just enjoy it'],['😍','Big fan'],['🤯',"It's my personality"],['👹','Certified freak']];
+const REACT=[["Fair enough.","Noted."],["Okay, we see you.","Nice."],["Now we're talking.","Serious stuff."],["Okay, that's unhinged. Respect.","Certified behaviour."]];
+const CUTS=[[0,29],[30,54],[55,74],[75,89],[90,100]];
+const YEAR=new Date().getFullYear();
+const LVL_COPY=[
+ n=>`You enjoy ${n} when it shows up. The spark is there, it just hasn't taken over yet.`,
+ n=>`${cap(n)} is a real part of your week, and your friends know it's your thing.`,
+ n=>`You don't just like ${n}. You plan around it, and it has become part of who you are.`,
+ n=>`Most people have hobbies. You have ${n}, and it shows in your time, your money and your camera roll.`,
+ n=>`Rare air. ${cap(n)} isn't something you do, it's who you are, and people come to you for it.`];
+const FLAV_COPY=[
+ ["You read to live other lives, and the real world can wait till the chapter ends.","You read to get sharper. Every book is a tool.","A book is something you keep, not just words you read."],
+ ["First day, first show, full volume. You watch with the crowd.","You notice the shot, the cut and who directed it.","One more episode is never one more episode."],
+ ["You measure progress in plates on the bar.","Discipline is your flex: the plan, the macros, the mirror.","You train to perform, not to pose."],
+ ["You soundtrack everyone's life, whether they asked or not.","Music doesn't stay in your ears. It moves into your feet.","Recorded is fine. Live is the real thing."],
+ ["You know the best cart in town and the exact time it opens.","Your kitchen is your stage and your masala box is your secret.","You eat with curiosity, one course at a time."],
+ ["You wear it before everyone else knows it's a thing.","Silk, handloom and heritage. You dress with history.","You look at shoes first, and you judge kindly."],
+ ["Your phone is a battlefield, and you're rarely the first to fall.","Frame rates, setups and long sessions. You play it properly.","You follow the teams, the drafts and the drama."],
+ ["You'd rather be in the stands with no voice left than anywhere else.","You remember the strike rate, the venue and the year.","You watch every ball like it's your own team, because it is."],
+ ["Cheap beds, long routes, big stories.","You travel to feel a place, slowly and well.","Old stones and temple bells call you louder than beaches."],
+ ["If it launched this week, you probably own it.","You open it up to see how it works, then make it better.","You've read every review so your friends don't have to."],
+ ["Your dog has a better social life than you, and you're fine with that.","You live in the cat's house. You just pay the rent.","Fins, feathers or fur, your home is a small zoo."]];
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function personaCopy(t,lv,f){return LVL_COPY[lv](META[t].noun)+' '+FLAV_COPY[t][f]}
+
+/* ---------- state ---------- */
+const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',giver:'',w:{},msg:'',mode:'ai',age:false,perm:false,built:false});
+let S=blank(), photos=[], star=0, idx=0, toastT, unlocked=false;
+try{const s=JSON.parse(localStorage.getItem('freako-quiz-v2')||'null'); if(s&&s.S){S=Object.assign(blank(),s.S); idx=s.idx||0;}}catch(e){}
+const save=()=>{try{localStorage.setItem('freako-quiz-v2',JSON.stringify({S,idx}))}catch(e){}};
+const $=s=>R.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=()=>S.ts.find(k=>k>=0);
+const T=()=>QUIZ[main()];
+const M=()=>META[main()];
+const gift=()=>S.who==='gift';
+const you=(a,b)=>gift()?b:a;
+const G=()=>gift()?1:0;
+const kitOf=k=>KIT[k];
+const nameOf=(k,D=S)=>k<0?(D.custom||'Something else'):META[k].label;
+const colOf=k=>k<0?GEN.c:META[k].c;
+const W=k=>(S.w[k]=S.w[k]||{mem:'',with:'',feel:[]});
+
+/* ---------- scoring ---------- */
+function q8pts(n){return n<=1?0:n===2?1:n<=4?2:3}
+function scoreOf(D){let p=0;for(const k of ['q2','q3','q4','q5','q6','q7','q9','q10']) if(D.a[k]!=null) p+=D.a[k]; p+=q8pts((D.a.q8||[]).length); return Math.round(p/27*100)}
+const score=()=>scoreOf(S);
+function level(sc){return CUTS.findIndex(([a,b])=>sc>=a&&sc<=b)}
+
+/* ---------- steps ---------- */
+function quizSteps(){const t=T(); if(!t) return [];
+  const f=S.flav??0;
+  return [
+    {k:'q1',kind:'hook',q:t.q1.q,o:t.q1.o,sub:t.flavours},
+    {k:'q2',kind:'stops',q:t.q2.q,o:t.q2.o},
+    {k:'q3',kind:'emo',q:t.q3.q,o:t.q3.o},
+    {k:'q4',kind:'chips',q:t.q4.q,o:t.q4.o},
+    {k:'q5',kind:'cards',q:t.q5[f].q,o:t.q5[f].o},
+    {k:'q6',kind:'cards',q:t.q6.q,o:t.q6.o},
+    {k:'q7',kind:'cards',q:t.q7.q,o:t.q7.o},
+    {k:'q8',kind:'multi',q:t.q8.q,o:t.q8.o},
+    {k:'q9',kind:'cards',q:t.q9.q,o:t.q9.o},
+    {k:'q10',kind:'stops',emoji:true,q:`Be honest. How deep into ${M().noun} are you?`,o:Q10E.map(x=>x[1])}
+  ].map(s=>({id:s.k,view:'question',group:'quiz',...s}));
+}
+function steps(){
+  const L=[{id:'pick'}];
+  if(main()!=null){quizSteps().forEach(s=>L.push(s)); L.push({id:'result'});}
+  ['who','name'].forEach(id=>L.push({id,group:'story'}));
+  S.ts.forEach((k,i)=>{L.push({id:'mem'+i,view:'mem',k,i,group:'story'});L.push({id:'feel'+i,view:'feel',k,i,group:'story'})});
+  ['photos','msg','consent','done'].forEach(id=>L.push({id,group:'story'}));
+  return L;
+}
+
+/* ---------- render ---------- */
+function go(i){const L=steps(); idx=Math.max(0,Math.min(L.length-1,i)); save(); render();}
+function render(){
+  const L=steps(); if(idx>=L.length) idx=L.length-1;
+  const st=L[idx], scr=$('#screen'), bar=$('#bar');
+  scr.classList.remove('anim'); void scr.offsetWidth; scr.classList.add('anim'); scr.scrollTop=0;
+  $('#back').disabled=idx===0;
+  const qs=L.filter(s=>s.group==='quiz'), ss=L.filter(s=>s.group==='story'&&s.id!=='done');
+  if(st.group==='quiz'){const n=qs.findIndex(s=>s.id===st.id); $('#step').textContent=`Q${n+1} of ${qs.length}`; $('#mLeft').textContent='Freak meter'; $('#mRight').textContent=score(); $('#fill').style.width=score()+'%';}
+  else if(st.group==='story'){const n=Math.max(0,ss.findIndex(s=>s.id===st.id)); $('#step').textContent=st.id==='done'?'Done':`Story ${n+1} of ${ss.length}`; $('#mLeft').textContent='Story builder'; $('#mRight').textContent=st.id==='done'?'Ready':Math.round(n/ss.length*100)+'%'; $('#fill').style.width=(st.id==='done'?100:n/ss.length*100)+'%';}
+  else if(st.id==='result'){$('#step').textContent='Result';$('#mLeft').textContent='Freak score';$('#mRight').textContent=score();$('#fill').style.width=score()+'%';}
+  else{$('#step').textContent='Start';$('#mLeft').textContent='Freak meter';$('#mRight').textContent='';$('#fill').style.width='0%';}
+  bar.innerHTML='';
+  VIEWS[st.view||st.id](scr,bar,st);
+}
+function nextBtn(bar,label,ok,fn){const b=document.createElement('button');b.className='btn solid';b.type='button';b.id='next';b.textContent=label;b.disabled=!ok;b.onclick=fn||(()=>go(idx+1));bar.appendChild(b);return b}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1400)}
+function react(v,k){if(['q3','q7','q9','q2'].includes(k)){const r=REACT[v];toast(r[Math.floor(Math.random()*r.length)])}}
+function pick(st,v){
+  S.a[st.k]=v; if(st.k==='q1'){S.flav=v; delete S.a.q5;}
+  react(v,st.k); save(); render();
+  setTimeout(()=>{const c=steps()[idx]; if(c&&c.k===st.k) go(idx+1)},420);
+}
+function slugOf(n){return (n||'').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').slice(0,28)||'your-name'}
+function textField(id,val,ph,max,onv,area){return area?`<textarea class="in" id="${id}" maxlength="${max}" placeholder="${esc(ph)}">${esc(val)}</textarea>`:`<input class="in" id="${id}" maxlength="${max}" value="${esc(val)}" placeholder="${esc(ph)}">`}
+
+const VIEWS={
+  home(scr,bar){
+    scr.innerHTML=`<div class="home-hero"><div class="eyebrow">Freako · beta</div>
+      <h1 class="hero-h">Everyone is a <em>freak</em> for something.</h1>
+      <p class="hint">Turn what you love into an animated story page, for yourself or for someone you love.</p></div>
+      <ol class="how">
+        <li><b>1</b><div><strong>Pick your freaks</strong><span>Up to 3. Cricket and travel? Books and pets? Mix them.</span></div></li>
+        <li><b>2</b><div><strong>Take the freak quiz</strong><span>10 taps. Get your Freak Score and persona.</span></div></li>
+        <li><b>3</b><div><strong>Share the memories</strong><span>The moment it started, who you share it with, how it feels, and a few photos.</span></div></li>
+        <li><b>4</b><div><strong>Get your story</strong><span>One animated world for each freak, at getfreako.com/your-name.</span></div></li>
+      </ol>
+      <div class="offer"><span><strong>Free</strong> to try</span><span>₹299 to unlock and publish</span></div>
+      <button class="linkish" type="button" id="h-sample">See an example story →</button>`;
+    $('#h-sample').onclick=()=>openStory(SAMPLE,[],0,true);
+    nextBtn(bar,'Find my freakness',true);
+  },
+  pick(scr,bar){
+    const sel=S.ts;
+    const ord=k=>{const i=sel.indexOf(k);return i<0?'':`<span class="ord">${i+1}</span>`};
+    scr.innerHTML=`<div class="eyebrow">Step 1 · Pick your freaks</div>
+      <h1 class="hero-h" style="font-size:clamp(32px,9vw,46px)">What are you a <em>freak</em> for?</h1>
+      <p class="hint">Pick up to 3, in order of love. Your first pick gets the quiz. Each one becomes its own world in your story.</p>
+      <div class="types">${QUIZ.map((t,i)=>`<button class="type" type="button" style="--c:${META[i].c}" data-i="${i}" aria-pressed="${sel.includes(i)}">${ord(i)}<small>${t.flavours.length} flavours</small><b>${esc(META[i].label)}</b></button>`).join('')}
+      <button class="type" type="button" data-i="-1" style="--c:#888" aria-pressed="${sel.includes(-1)}">${ord(-1)}<small>Name it yourself</small><b>Something else</b></button></div>`;
+    scr.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, had=sel.indexOf(i), oldMain=main();
+      if(had>=0) S.ts.splice(had,1); else { if(S.ts.length>=3){toast('Up to 3 freaks');return} S.ts.push(i); }
+      if(main()!==oldMain){S.a={};S.flav=null;}
+      save(); render();
+    });
+    const n=S.ts.length, m=main();
+    nextBtn(bar,!n?'Pick at least one':m!=null?`Next · quiz on ${META[m].label}`:'Next',n>0);
+  },
+  question(scr,bar,st){
+    const v=S.a[st.k];
+    let h=`<div class="eyebrow">${esc(T().name)}${st.k==='q5'?' · '+esc(T().flavours[S.flav??0]):''}</div><h2 class="qh">${esc(st.q)}</h2>`;
+    if(st.kind==='hook') h+=`<div class="hook">${st.o.map((o,i)=>`<button class="opt" type="button" aria-pressed="${v===i}" data-v="${i}"><small>${esc(st.sub[i])}</small>${esc(o)}</button>`).join('')}</div>`;
+    else if(st.kind==='stops') h+=`<div class="stops"><div class="track">${st.o.map((o,i)=>`<button type="button" aria-pressed="${v===i}" class="${v!=null&&i<v?'lit':''}" data-v="${i}" aria-label="${esc(o)}">${st.emoji?`<span class="e">${Q10E[i][0]}</span>`:esc(o)}</button>`).join('')}</div>
+        <div class="ends"><span>${st.emoji?'Chill':'Less'}</span><span>${st.emoji?'Freak':'More'}</span></div><p class="stop-label">${v!=null?esc(st.o[v]):'Tap a stop'}</p></div>`;
+    else if(st.kind==='emo') h+=`<div class="opts emo">${st.o.map((o,i)=>`<button class="opt" type="button" aria-pressed="${v===i}" data-v="${i}"><span class="e">${Q3E[i]}</span>${esc(o)}</button>`).join('')}</div>`;
+    else if(st.kind==='chips') h+=`<div class="chips">${st.o.map((o,i)=>`<button class="opt" type="button" aria-pressed="${v===i}" data-v="${i}"><span class="k"></span>${esc(o)}</button>`).join('')}</div>`;
+    else if(st.kind==='multi'){const sel=v||[]; h+=`<p class="hint">Tick everything that's true.</p><div class="opts">${st.o.map((o,i)=>`<button class="opt multi" type="button" aria-pressed="${sel.includes(i)}" data-v="${i}"><span class="k">${sel.includes(i)?'✓':''}</span>${esc(o)}</button>`).join('')}</div>`;}
+    else h+=`<div class="opts">${st.o.map((o,i)=>`<button class="opt" type="button" aria-pressed="${v===i}" data-v="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>`;
+    scr.innerHTML=h;
+    if(st.kind==='multi'){
+      scr.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.v; let s=S.a.q8||[]; s=s.includes(i)?s.filter(x=>x!==i):[...s,i]; S.a.q8=s; save(); render();});
+      const n=(S.a.q8||[]).length;
+      nextBtn(bar,n?`Done · ${n} ticked`:'None of these',true,()=>{if(!S.a.q8)S.a.q8=[]; react(q8pts(S.a.q8.length),'q3'); save(); go(idx+1)});
+    } else {
+      scr.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>pick(st,+b.dataset.v));
+      if(v!=null) nextBtn(bar,'Next',true);
+    }
+  },
+  result(scr,bar){
+    const sc=score(), lv=level(sc), t=T(), flav=t.flavours[S.flav??0];
+    scr.innerHTML=`<div class="eyebrow">Your ${esc(t.name)} result</div>
+      <div class="result"><div class="score"><strong>${sc}</strong><span>Freak<br>Score</span></div>
+      <p class="persona">${esc(t.levels[lv])}<em>${esc(flav)}</em></p>
+      <p class="blurb">${esc(personaCopy(main(),lv,S.flav??0))}<small>Draft persona text</small></p>
+      <ul class="ladder">${t.levels.map((n,i)=>`<li class="${i===lv?'me':''}"><b>L${i+1}</b><span>${esc(n)}</span><span>${CUTS[i][0]}–${CUTS[i][1]}</span></li>`).reverse().join('')}</ul></div>
+      <p class="hint">Now the fun part. Share a few memories and photos, and Freako builds ${S.ts.length>1?S.ts.length+' worlds':'a world'} out of what you love.</p>`;
+    const b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='Copy result';
+    b.onclick=async()=>{const txt=`I'm a ${t.levels[lv]} · ${flav} with a Freak Score of ${sc}. What are you a freak for? getfreako.com`;
+      try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it in your story.')}catch(e){toast(txt)}};
+    bar.appendChild(b); nextBtn(bar,'Make my story',true);
+  },
+  who(scr,bar){
+    scr.innerHTML=`<div class="eyebrow">Your Freako story</div><h2 class="qh">Who is this story for?</h2>
+      <p class="hint">Make it for yourself, or as a gift for someone you love. A gift stays private until they choose to share it.</p>
+      <div class="modes"><button class="opt" type="button" data-w="me" aria-pressed="${S.who==='me'}"><span class="k"></span><b>Me</b>My own freakness</button>
+      <button class="opt" type="button" data-w="gift" aria-pressed="${S.who==='gift'}"><span class="k"></span><b>A gift</b>Someone I love</button></div>`;
+    scr.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.who=b.dataset.w;save();render()});
+    nextBtn(bar,'Next',true);
+  },
+  name(scr,bar){
+    const hasCustom=S.ts.includes(-1);
+    scr.innerHTML=`<div class="eyebrow">The names</div><h2 class="qh">${you("What's your first name?","What's their first name?")}</h2>
+      <div class="field"><label for="f-name">${you('Your','Their')} name, as it should appear</label>${textField('f-name',S.name,'e.g. Priya',28)}</div>
+      <p class="slug" id="slug">getfreako.com/<b>${esc(slugOf(S.name))}</b></p>
+      ${gift()?`<div class="field"><label for="f-giver">Your name, for the "from" line</label>${textField('f-giver',S.giver,'e.g. Arun',28)}</div>`:''}
+      ${hasCustom?`<div class="field"><label for="f-custom">${you('What else are you a freak for?','What else are they a freak for?')}</label>${textField('f-custom',S.custom,'e.g. Royal Enfield rides',30)}</div>`:''}`;
+    const ok=()=>S.name.trim().length>=2&&(!hasCustom||S.custom.trim().length>=2);
+    const n=nextBtn(bar,'Next',ok());
+    $('#f-name').oninput=e=>{S.name=e.target.value;$('#slug').innerHTML='getfreako.com/<b>'+esc(slugOf(S.name))+'</b>';n.disabled=!ok();save()};
+    if(gift())$('#f-giver').oninput=e=>{S.giver=e.target.value;save()};
+    if(hasCustom)$('#f-custom').oninput=e=>{S.custom=e.target.value;n.disabled=!ok();save()};
+  },
+  mem(scr,bar,st){
+    const k=st.k, kit=kitOf(k), w=W(k);
+    scr.innerHTML=`<div class="kitline" style="--kc:${colOf(k)}"><i></i>World ${st.i+1} of ${S.ts.length} · ${esc(nameOf(k))}</div>
+      <h2 class="qh">${esc(kit.mem[G()])}</h2>
+      <p class="hint">A few lines are enough. Write it the way you'd tell a friend. This becomes the heart of ${you('your','their')} ${esc(nameOf(k).toLowerCase())} world.</p>
+      <div class="field">${textField('f-mem',w.mem,kit.memPh,280,null,true)}<span class="count" id="cnt">${w.mem.length}/280</span></div>`;
+    const ok=()=>w.mem.trim().length>=10;
+    const n=nextBtn(bar,'Next',ok());
+    $('#f-mem').oninput=e=>{w.mem=e.target.value;$('#cnt').textContent=w.mem.length+'/280';n.disabled=!ok();save()};
+  },
+  feel(scr,bar,st){
+    const k=st.k, kit=kitOf(k), w=W(k);
+    scr.innerHTML=`<div class="kitline" style="--kc:${colOf(k)}"><i></i>World ${st.i+1} of ${S.ts.length} · ${esc(nameOf(k))}</div>
+      <h2 class="qh">How does ${esc(nameOf(k).toLowerCase())} make ${you('you','them')} feel?</h2>
+      <p class="hint">Pick up to 3. These words float through the world.</p>
+      <div class="feel">${FEELS.map(f=>`<button class="opt" type="button" data-f="${esc(f)}" aria-pressed="${w.feel.includes(f)}"><span class="k"></span>${esc(f)}</button>`).join('')}</div>
+      <div class="field"><label for="f-with">${esc(kit.wth[G()])} <span style="opacity:.7">(optional)</span></label>${textField('f-with',w.with,kit.wthPh,60)}</div>`;
+    const n=nextBtn(bar,'Next',w.feel.length>0);
+    scr.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(w.feel.includes(f))w.feel=w.feel.filter(x=>x!==f);else{if(w.feel.length>=3){toast('Up to 3 feelings');return}w.feel.push(f)}save();render()});
+    $('#f-with').oninput=e=>{w.with=e.target.value;save()};
+  },
+  photos(scr,bar){
+    const grid=()=>photos.map((p,i)=>`<div class="ph"><img src="${p.url}" alt="Photo ${i+1}"><button class="x" type="button" data-x="${i}" aria-label="Remove photo ${i+1}">×</button><button class="star" type="button" data-s="${i}" aria-pressed="${i===star}">${i===star?'★ Cover':'Set cover'}</button></div>`).join('')+(photos.length<5?`<label class="ph add" for="f-photos"><b>+</b>Add photo${photos.length?'':'s'}</label>`:'');
+    const worldsTxt=S.ts.map(k=>nameOf(k).toLowerCase()).join(', ');
+    scr.innerHTML=`<div class="eyebrow">Photos · 3 to 5</div><h2 class="qh">Add ${you('your','their')} photos</h2>
+      <p class="hint">Moments with ${esc(worldsTxt)}, with ${you('you','them')} in them. Star one for the cover. The rest fill the worlds in order.</p>
+      <input class="vh" type="file" id="f-photos" accept="image/*" multiple>
+      <div class="photos" id="grid">${grid()}</div>
+      <div class="field"><label>How should the pictures look?</label><div class="modes">
+        <button class="opt" type="button" data-m="ai" aria-pressed="${S.mode==='ai'}"><span class="k"></span><b>AI-painted</b>Painted in the Freako style</button>
+        <button class="opt" type="button" data-m="own" aria-pressed="${S.mode==='own'}"><span class="k"></span><b>As they are</b>Used as uploaded</button></div></div>`;
+    nextBtn(bar,photos.length>=3?'Next':`Add ${3-photos.length} more`,photos.length>=3);
+    $('#f-photos').onchange=e=>{[...e.target.files].slice(0,5-photos.length).forEach(f=>photos.push({name:f.name,size:f.size,url:URL.createObjectURL(f)})); render();};
+    scr.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;URL.revokeObjectURL(photos[i].url);photos.splice(i,1);if(star>=photos.length)star=0;render()});
+    scr.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{star=+b.dataset.s;render()});
+    scr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();render()});
+  },
+  msg(scr,bar){
+    const kit=kitOf(S.ts[0]??-1);
+    scr.innerHTML=`<div class="eyebrow">The last page</div><h2 class="qh">${gift()?`Your message to ${esc(S.name||'them')}`:esc(kit.msg[0])}</h2>
+      <p class="hint">${gift()?'This is the letter at the end of their story. Say what you never say out loud.':'The closing words of your story. One or two lines from the heart.'}</p>
+      <div class="field">${textField('f-msg',S.msg,kit.msgPh[G()],300,null,true)}<span class="count" id="cnt">${S.msg.length}/300</span></div>`;
+    const ok=()=>S.msg.trim().length>=5;
+    const n=nextBtn(bar,'Next',ok());
+    $('#f-msg').oninput=e=>{S.msg=e.target.value;$('#cnt').textContent=S.msg.length+'/300';n.disabled=!ok();save()};
+  },
+  consent(scr,bar){
+    scr.innerHTML=`<div class="eyebrow">Before we build it</div><h2 class="qh">Two quick checks</h2>
+      <label class="check" for="f-age"><input type="checkbox" id="f-age" ${S.age?'checked':''}><span>I am 18 or older.<small>Freako stories are for adults only.</small></span></label>
+      <label class="check" for="f-perm"><input type="checkbox" id="f-perm" ${S.perm?'checked':''}><span>${gift()?"I have permission from everyone in these photos, including the person this gift is for.":"These are my photos, and everyone in them is okay with me using them."}<small>${S.mode==='ai'?'Freako will use AI to paint these photos into the story.':'The photos will appear in the story as they are.'}</small></span></label>`;
+    const ok=()=>S.age&&S.perm;
+    const n=nextBtn(bar,'Build the story',ok(),()=>{S.built=false;save();go(idx+1)});
+    $('#f-age').onchange=e=>{S.age=e.target.checked;n.disabled=!ok();save()};
+    $('#f-perm').onchange=e=>{S.perm=e.target.checked;n.disabled=!ok();save()};
+  },
+  done(scr,bar){
+    if(!S.built){$('#back').disabled=true;runBuild(scr,()=>{S.built=true;save();render();openStory(S,photos,star,false)});return;}
+    const payload=buildPayload();
+    scr.innerHTML=`<div class="eyebrow">Story ready</div>
+      <h2 class="qh">${esc(S.name)}'s story, ${S.ts.length} world${S.ts.length>1?'s':''}</h2>
+      <p class="note">Prototype: nothing has been sent. In the real app these answers go to the story engine, which writes the captions and paints the photos.</p>
+      <ol class="chapters">${S.ts.map((k,i)=>{const w=W(k);return `<li><span class="eyebrow">World ${i+1} · ${esc(nameOf(k))}</span><p>${esc(w.mem)}</p><p class="none">${esc(w.feel.join(' · '))}${w.with?' · with '+esc(w.with):''}</p></li>`}).join('')}
+        <li><span class="eyebrow">${gift()?'The letter':'The last page'}</span><p>${esc(S.msg)}</p></li></ol>
+      <details><summary>What the engine receives (JSON)</summary><button class="linkish" type="button" id="d-copy">Copy answers</button><pre class="json">${esc(JSON.stringify(payload,null,2))}</pre></details>`;
+    const r=document.createElement('button');r.className='btn ghost';r.type='button';r.textContent='Start over';
+    r.onclick=()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];star=0;S=blank();unlocked=false;try{localStorage.removeItem('freako-quiz-v2')}catch(e){};go(0)};
+    bar.appendChild(r);
+    nextBtn(bar,'View the story',true,()=>openStory(S,photos,star,false));
+    $('#d-copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(payload,null,2));toast('Answers copied')}catch(e){toast('Copy blocked here. Select the JSON below.')}};
+  }
+};
+
+function buildPayload(){
+  const t=T(), sc=t?score():null;
+  return {for:S.who,name:S.name.trim(),from:gift()?S.giver.trim():null,
+    quiz:t?{type:t.name,flavour:t.flavours[S.flav??0],freakScore:sc,level:t.levels[level(sc)],answers:S.a}:null,
+    worlds:S.ts.map(k=>({freak:nameOf(k),kit:k<0?'general':META[k].label,memory:W(k).mem.trim(),feelings:W(k).feel,sharedWith:W(k).with.trim()})),
+    message:S.msg.trim(),photos:photos.map((p,i)=>({file:p.name,bytes:p.size,cover:i===star})),pictureStyle:S.mode,
+    consent:{over18:S.age,photoPermission:S.perm}};
+}
+
+/* ---------- example story (made-up people and answers) ---------- */
+const SAMPLE={ts:[7,8,10],custom:'',a:{q1:1,q2:3,q3:2,q4:1,q5:3,q6:3,q7:2,q8:[0,1,2,5],q9:1,q10:2},flav:1,who:'gift',name:'Arjun',giver:'Meera',mode:'ai',
+  w:{7:{mem:'Last over of the club final, 6 runs to defend. Two yorkers in a row and the whole team ran onto the ground.',feel:['Alive','Unstoppable','Proud'],with:'His Appa, every World Cup final since 2011'},
+     8:{mem:'Sunrise at the summit after a freezing night climb. He didn’t say a word for ten minutes.',feel:['Free','Calm'],with:'Me, on every trip since college'},
+     10:{mem:'Bruno came home at six weeks old and slept on his chest the whole first night.',feel:['Loved','At home','Happy'],with:'Bruno, the goodest boy'}},
+  msg:'From gully cricket to mountain tops, I have loved watching you chase what makes you happy. Never stop being this freak.'};
+
+/* ---------- build animation ---------- */
+function runBuild(scr,done){
+  const items=['Reading your memories',...S.ts.map((k,i)=>`Building world ${i+1}: ${nameOf(k)}`),gift()?'Writing the letter':'Writing the last page','Painting the cover'];
+  scr.innerHTML=`<div class="eyebrow">Building</div><h2 class="qh">Making ${esc(S.name||'your')}'s story</h2><div class="building"><ul>${items.map(t=>`<li><i></i>${esc(t)}</li>`).join('')}</ul><p class="s-note">Prototype: this step is simulated.</p></div>`;
+  const li=[...scr.querySelectorAll('li')];let i=0; const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{if(i>0){li[i-1].className='ok';li[i-1].querySelector('i').textContent='✓'} if(i<li.length){li[i].className='on';i++;setTimeout(tick,rm?120:650)} else setTimeout(done,300)};
+  tick();
+}
+
+/* ---------- story player ---------- */
+let storyIO, storyRAF, playing=false;
+function openStory(D,P,starI,isSample){
+  const el=$('#story'), locked=!isSample&&!unlocked;
+  const m=D.ts.find(k=>k>=0), sc=m!=null?scoreOf(D):null, lv=sc!=null?level(sc):null;
+  const persona=m!=null?`${QUIZ[m].levels[lv]} · ${QUIZ[m].flavours[D.flav??0]}`:null;
+  const isGift=D.who==='gift', nm=D.name||'You';
+  const names=D.ts.map(k=>nameOf(k,D).toLowerCase());
+  const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0];
+  const order=[starI,...[0,1,2,3,4].filter(i=>i!==starI)].filter(i=>P[i]);
+  const cover=order[0], worldPic=i=>order[i+1]??(i===0&&order.length===1?order[0]:null);
+  const bg=(pi)=>pi!=null&&P[pi]?`<div class="bgart ${D.mode==='ai'?'paint':''}" style="background-image:url('${P[pi].url}')"></div>`:'<div class="kit"></div>';
+  const allFeel=[...new Set(D.ts.flatMap(k=>(D.w[k]||{}).feel||[]))];
+  el.innerHTML=`
+  <div class="s-bar gut"><span class="wordmark" style="font-size:19px">freako</span><span class="url">getfreako.com/<b>${esc(slugOf(D.name))}</b></span><span class="s-flag">${isSample?'Example':'Preview'}</span><button class="s-btn" type="button" id="s-play">▶ Play</button><button class="s-btn" type="button" id="s-close" aria-label="Close the story">✕</button><i class="s-prog" id="s-prog"></i></div>
+  <section class="s-intro gut">
+    <div class="eyebrow">${isGift?`A gift${D.giver?' from '+esc(D.giver):''}`:'A Freako story'}</div>
+    <h1>${esc(nm)} ${D.name?'is':'are'} a freak for <em>${esc(list)}</em>.</h1>
+    ${persona?`<span class="pchip"><b>${sc}</b>${esc(persona)}</span>`:''}
+    <div class="sb" aria-hidden="true"><header><span>Freako story builder</span><b id="sb-step">Answers</b></header>
+      <div class="lbl">Name</div><div class="fld"><span id="sb-name"></span></div>
+      <div class="lbl">Freak for</div><div class="fld">${D.ts.map(k=>`<span class="cp" style="--c:${colOf(k)}">${esc(nameOf(k,D))}</span>`).join('')}</div>
+      <div class="lbl">Feels</div><div class="fld">${allFeel.map(f=>`<span class="cp" style="--c:#f0913f">${esc(f)}</span>`).join('')}</div>
+      <div class="bb"><i id="sb-fill"></i><span id="sb-txt">Waiting for answers</span></div></div>
+    <div class="cue">Scroll into the story ↓</div>
+  </section>
+  ${D.ts.map((k,i)=>{const kit=kitOf(k), w=D.w[k]||{mem:'',feel:[],with:''}, pic=i===0&&order.length===1?cover:worldPic(i);
+    return `<section class="wd" data-i="${i}" style="--k:${colOf(k)};height:260vh"><div class="stage">${bg(pic)}<div class="veil"></div>
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 200 200">${kit.svg}</svg></div>
+      <div class="feelwords" aria-hidden="true">${(w.feel||[]).map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+      <div class="flash" aria-hidden="true">${esc(kit.flash)}</div>
+      <div class="cap2 gut"><div class="eyebrow rv">World ${i+1} · ${esc(nameOf(k,D))}</div>
+        <h2 class="rv">${esc(kit.tag[0])}<em>${esc(kit.tag[1])}</em></h2>
+        <p class="quote rv">${esc(w.mem)}</p>
+        ${w.with?`<span class="withl rv">♥ <span>with <b>${esc(w.with)}</b></span></span>`:''}
+        <button class="tapbtn rv" type="button" data-tap="${i}">${esc(kit.btn)} <span>0</span></button></div>
+      ${locked&&i>0?'<div class="wm"><span>preview</span></div>':''}</div></section>`}).join('')}
+  <section class="letter gut">
+    <div class="eyebrow">${isGift?'The letter':'The last page'}</div>
+    <div class="paper rv"><div class="to">${isGift?`To ${esc(nm)},`:'Why I love it'}</div><p>${esc(D.msg)}</p><div class="from">${isGift?'— '+esc(D.giver||'someone who loves you'):'— '+esc(nm)}</div></div>
+    <p class="made rv">Made with Freako · getfreako.com/${esc(slugOf(D.name))}</p>
+    <p class="s-note rv">Prototype: world headlines are draft templates and photos get a simple filter. The real app paints the photos with AI.</p>
+    <div class="rv" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" type="button" id="s-make" style="flex:0 0 auto">${isSample?'Make yours':'Edit answers'}</button><button class="btn ghost" type="button" id="s-top">Watch again</button></div>
+    ${locked?'<div class="wm"><span>preview</span></div>':''}
+  </section>
+  ${locked?`<div class="unlock gut"><div><strong>₹299</strong>Free preview: world 1. Unlock every world and the public link.</div><button class="btn solid" type="button" id="s-unlock">Unlock</button></div>`:''}`;
+  el.classList.toggle('locked',locked); el.hidden=false; el.scrollTop=0; 
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // intro builder types itself in
+  (async()=>{const wait=ms=>new Promise(r=>setTimeout(r,rm?0:ms)); const nEl=el.querySelector('#sb-name'); if(!nEl)return;
+    for(const ch of nm){if(!el.contains(nEl))return; nEl.textContent+=ch; await wait(60)}
+    for(const c of el.querySelectorAll('.sb .cp')){await wait(220); c.classList.add('on')}
+    for(let i=0;i<D.ts.length;i++){el.querySelector('#sb-txt').textContent=`Building world ${i+1}: ${nameOf(D.ts[i],D)}`; el.querySelector('#sb-fill').style.width=((i+1)/D.ts.length*100)+'%'; await wait(600)}
+    if(el.querySelector('#sb-txt')){el.querySelector('#sb-txt').textContent=`${D.ts.length} world${D.ts.length>1?'s':''} ready. Scroll down`; el.querySelector('#sb-step').textContent='Built'}})();
+  storyIO&&storyIO.disconnect();
+  storyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('shown')}),{root:el,threshold:.15});
+  el.querySelectorAll('.rv').forEach(x=>storyIO.observe(x));
+  const secs=[...el.querySelectorAll('.wd')].map(s=>({s,art:s.querySelector('.bgart,.kit'),words:[...s.querySelectorAll('.feelwords span')]}));
+  const prog=el.querySelector('#s-prog');
+  const tick=()=>{
+    const max=el.scrollHeight-el.clientHeight; prog.style.transform=`scaleX(${max>0?el.scrollTop/max:0})`;
+    secs.forEach(o=>{const r=o.s.getBoundingClientRect(), tot=r.height-innerHeight; if(r.bottom<0||r.top>innerHeight)return; const p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;
+      if(!rm&&o.art)o.art.style.transform=`scale(${(1+.12*p).toFixed(3)}) translate3d(${(-p*2).toFixed(2)}%,${(p*1.5).toFixed(2)}%,0)`;
+      o.words.forEach((w,i)=>w.classList.toggle('on',p>.08+i*.18||r.top<-innerHeight*(.3+i*.3)));});
+    if(playing){el.scrollTop+=Math.max(1,innerHeight*.006); if(el.scrollTop>=max-2)setPlay(false)}
+    storyRAF=requestAnimationFrame(tick);
+  };
+  cancelAnimationFrame(storyRAF); tick();
+  const playB=el.querySelector('#s-play');
+  const setPlay=v=>{playing=v;playB.textContent=v?'❚❚ Pause':'▶ Play'};
+  playB.onclick=()=>{if(!playing&&el.scrollTop>=el.scrollHeight-el.clientHeight-4)el.scrollTop=0;setPlay(!playing)};
+  ['wheel','touchstart'].forEach(ev=>el.addEventListener(ev,()=>{if(playing)setPlay(false)},{passive:true}));
+  el.querySelectorAll('[data-tap]').forEach(b=>b.onclick=()=>{
+    const sec=b.closest('.stage'), c=b.querySelector('span'), kit=kitOf(D.ts[+b.dataset.tap]);
+    c.textContent=+c.textContent+1;
+    const f=sec.querySelector('.flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    const sc=sec.querySelector('.scene'); sc.classList.add('zap'); setTimeout(()=>sc.classList.remove('zap'),700);
+    burst(sec,b,kit.emo,rm);
+  });
+  $('#s-close').onclick=closeStory; $('#s-top').onclick=()=>{el.scrollTo({top:0,behavior:'smooth'})};
+  $('#s-make').onclick=()=>{closeStory(); if(isSample){go(0)} else {const i=steps().findIndex(s=>s.id==='mem0');go(i)}};
+  const u=$('#s-unlock'); if(u)u.onclick=()=>{unlocked=true;toast('Payment is mocked. Story unlocked.');openStory(D,P,starI,false)};
+}
+function burst(sec,from,emo,rm){
+  const sr=sec.getBoundingClientRect(), br=from.getBoundingClientRect();
+  const x0=br.left-sr.left+br.width/2, y0=br.top-sr.top;
+  for(let i=0;i<(rm?4:14);i++){
+    const p=document.createElement('span'); p.className='pt'; p.textContent=emo[i%emo.length]; sec.appendChild(p);
+    const a=-Math.PI/2+(Math.random()-.5)*2.2, v=180+Math.random()*260, t0=performance.now(), dur=900+Math.random()*500, rot=(Math.random()-.5)*360;
+    (function f(now){const k=Math.min(1,(now-t0)/dur), x=x0+Math.cos(a)*v*k, y=y0+Math.sin(a)*v*k+300*k*k;
+      p.style.transform=`translate(${x-15}px,${y-15}px) rotate(${rot*k}deg) scale(${1+.4*Math.sin(k*Math.PI)})`; p.style.opacity=k>.7?(1-k)/.3:1;
+      if(k<1)requestAnimationFrame(f); else p.remove()})(t0);
+  }
+}
+function closeStory(){const el=$('#story');el.hidden=true;el.innerHTML='';storyIO&&storyIO.disconnect();cancelAnimationFrame(storyRAF);playing=false}
+
+$('#back').onclick=()=>go(idx-1);
+(function(){const L=steps(), p=L.findIndex(s=>s.id==='photos'); if(idx>=L.length) idx=0; if(p>=0&&idx>p) idx=p;})();
+$('#x-close').onclick=()=>FQ.close();
+R.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#story').hidden)closeStory();else FQ.close();}});
+FQ.open=(t,sample)=>{
+  host.hidden=false; document.documentElement.style.overflow='hidden';
+  if(sample){render();openStory(SAMPLE,[],0,true);$('#s-close').onclick=()=>FQ.close();return}
+  if(t!=null&&S.ts[0]!==t){photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];star=0;const keep={who:S.who};S=blank();Object.assign(S,keep);S.ts=[t];idx=0;save();}
+  else if(t!=null){idx=0;}
+  render();
+};
+FQ.close=()=>{closeStory();host.hidden=true;document.documentElement.style.overflow='';};
+
+})();
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const v=b.dataset.quiz;FQ.open(v==='sample'?null:(v===''?null:+v),v==='sample')}));
+</script>

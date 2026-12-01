@@ -1,0 +1,233 @@
+"""Build the getfreako.com static site.
+
+Source of truth for the story page and quiz: the project's freako-page.html
+(built by merge.py from freako-quiz.html + Gopi's page). This script:
+  * extracts the quiz into /js/quiz.js and patches it for production
+    (real submission to the Google Apps Script endpoint, no mock payment,
+    no prototype labels, contact field),
+  * writes /gopi/index.html (Gopi's story) with full SEO head,
+  * fills the landing, legal and 404 templates with the shared head/footer.
+Run: python3 tools/build.py <path-to-freako-page.html>
+"""
+import json, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / 'docs'
+SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).parent / 'freako-page.html')).read_text()
+CFG = json.loads((ROOT / 'tools' / 'config.json').read_text())
+
+def sub1(s, old, new):
+    assert s.count(old) == 1, f'expected exactly one match for: {old[:80]!r} (found {s.count(old)})'
+    return s.replace(old, new)
+
+# ---------------------------------------------------------------- split
+cut = SRC.index('<div id="fq-host" hidden></div>')
+page, quiz = SRC[:cut], SRC[cut:]
+quiz_js = quiz[quiz.index('<script>') + 8: quiz.rindex('</script>')]
+
+# ---------------------------------------------------------------- quiz patches
+q = quiz_js
+q = sub1(q, "photos.push({name:f.name,size:f.size,url:URL.createObjectURL(f)})",
+            "photos.push({name:f.name,size:f.size,file:f,url:URL.createObjectURL(f)})")
+q = sub1(q, "<span>₹299 to unlock and publish</span>", "<span>Free during the beta</span>")
+q = sub1(q, "<small>Draft persona text</small>", "")
+q = sub1(q, "<p class=\"s-note\">Prototype: this step is simulated.</p>", "<p class=\"s-note\" id=\"send-note\">Please keep this page open.</p>")
+q = sub1(q, "const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',giver:'',w:{},msg:'',mode:'ai',age:false,perm:false,built:false});",
+            "const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',giver:'',w:{},msg:'',mode:'ai',age:false,perm:false,built:false,contact:'',sent:null});")
+
+# consent step: contact field, privacy link, honeypot, photo guard
+old_consent_start = "  consent(scr,bar){\n    scr.innerHTML=`<div class=\"eyebrow\">Before we build it</div><h2 class=\"qh\">Two quick checks</h2>"
+q = sub1(q, old_consent_start,
+ "  consent(scr,bar){\n    if(photos.length<3){toast('Add your photos again, please');go(steps().findIndex(s=>s.id==='photos'));return;}\n"
+ "    scr.innerHTML=`<div class=\"eyebrow\">Last step</div><h2 class=\"qh\">Where should we send ${gift()?'the':'your'} story?</h2>"
+ "<div class=\"field\"><label for=\"f-contact\">Your email or WhatsApp number</label>${textField('f-contact',S.contact,'you@example.com or 98765 43210',80)}"
+ "<small class=\"hint\" style=\"margin:0\">Only used to send ${gift()?'you the':'your'} story. No spam.</small></div>"
+ "<input type=\"text\" id=\"f-hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\" style=\"position:absolute;left:-9999px;width:1px;height:1px;opacity:0\">")
+q = sub1(q, "    const ok=()=>S.age&&S.perm;\n    const n=nextBtn(bar,'Build the story',ok(),()=>{S.built=false;save();go(idx+1)});",
+ "    const okC=()=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(S.contact.trim())||/^(\\+?91[\\s-]?)?[6-9]\\d{4}[\\s-]?\\d{5}$/.test(S.contact.trim());\n"
+ "    const ok=()=>S.age&&S.perm&&okC();\n"
+ "    const n=nextBtn(bar,'Send my story',ok(),()=>{HP=$('#f-hp').value;S.built=false;S.sent=null;save();go(idx+1)});\n"
+ "    scr.insertAdjacentHTML('beforeend',`<p class=\"hint\">By sending, you agree to the <a href=\"/terms/\" target=\"_blank\" rel=\"noopener\">Terms</a> and <a href=\"/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>.</p>`);\n"
+ "    $('#f-contact').setAttribute('autocomplete','email');$('#f-contact').setAttribute('inputmode','email');\n"
+ "    $('#f-contact').oninput=e=>{S.contact=e.target.value;n.disabled=!ok();save()};")
+
+# done step: real submission instead of the simulated build
+old_done = q[q.index("  done(scr,bar){"): q.index("function buildPayload(){")]
+new_done = r"""  done(scr,bar){
+    if(!S.built){$('#back').disabled=true;
+      let sent=null,err=null,anim=false;
+      const fin=()=>{if(!anim||(sent==null&&err==null))return;
+        if(err){S.built=false;save();showErr(scr,bar,err);return}
+        S.built=true;S.sent=sent;save();track('story_submit',{freaks:S.ts.length,for:S.who});render();};
+      submitStory().then(id=>{sent=id||'ok';fin()},e=>{err=e;fin()});
+      runBuild(scr,()=>{anim=true;fin()});return;}
+    scr.innerHTML=`<div class="eyebrow">Sent to Freako</div>
+      <h2 class="qh">${gift()?esc(S.name)+"'s story is on its way":"You're in, "+esc(S.name)}</h2>
+      <p class="note">Your answers and photos reached Freako. We'll message you at <b>${esc(S.contact)}</b> when ${gift()?'the':'your'} story is ready to view. Freako is in free beta, so stories are made in small batches.</p>
+      <ol class="chapters">${S.ts.map((k,i)=>{const w=W(k);return `<li><span class="eyebrow">World ${i+1} · ${esc(nameOf(k))}</span><p>${esc(w.mem)}</p><p class="none">${esc(w.feel.join(' · '))}${w.with?' · with '+esc(w.with):''}</p></li>`}).join('')}
+        <li><span class="eyebrow">${gift()?'The letter':'The last page'}</span><p>${esc(S.msg)}</p></li></ol>
+      <p class="hint">Follow <a href="https://www.instagram.com/getfreako/" target="_blank" rel="noopener">@getfreako</a> on Instagram for new worlds and stories.</p>`;
+    const r=document.createElement('button');r.className='btn ghost';r.type='button';r.textContent='Make another';
+    r.onclick=()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];star=0;S=blank();unlocked=false;try{localStorage.removeItem('freako-quiz-v2')}catch(e){};go(0)};
+    bar.appendChild(r);
+    nextBtn(bar,'See a rough preview',photos.length>0,()=>openStory(S,photos,star,false));
+  }
+};
+function showErr(scr,bar,e){
+  scr.innerHTML=`<div class="eyebrow">Not sent yet</div><h2 class="qh">That didn't go through</h2>
+    <p class="note">Your answers are still here. Check your internet connection and try again. If it keeps failing, message us on Instagram <a href="https://www.instagram.com/getfreako/" target="_blank" rel="noopener">@getfreako</a>.</p>`;
+  bar.innerHTML='';$('#back').disabled=false;
+  nextBtn(bar,'Try again',true,()=>{S.built=false;save();render()});
+  try{console.warn('Freako submit failed',e)}catch(_){}
+}
+let HP='';
+function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+function shrink(f){return new Promise(res=>{
+  const fallback=()=>{if(f.size>3.5e6)return res(null);const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>res(null);r.readAsDataURL(f)};
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{try{const m=1600,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82).split(',')[1])}catch(e){URL.revokeObjectURL(u);fallback()}};
+  img.onerror=()=>{URL.revokeObjectURL(u);fallback()};img.src=u;})}
+async function submitStory(){
+  const EP=window.FREAKO_ENDPOINT; if(!EP) throw new Error('No endpoint configured');
+  const payload=buildPayload(); payload.contact=S.contact.trim(); payload.coverIndex=star; payload.page=location.pathname;
+  const imgs=(await Promise.all(photos.map(p=>p.file?shrink(p.file):null))).filter(Boolean).map(d=>({data:d}));
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),90000);
+  try{
+    const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({payload,photos:imgs,website:HP}),signal:ctl.signal});
+    const j=await r.json(); if(!j.ok) throw new Error(j.error||'Not saved'); return j.id;
+  } finally {clearTimeout(t)}
+}
+
+"""
+q = q.replace(old_done, new_done)
+q = sub1(q, "const items=['Reading your memories',...S.ts.map((k,i)=>`Building world ${i+1}: ${nameOf(k)}`),gift()?'Writing the letter':'Writing the last page','Painting the cover'];",
+            "const items=['Packing your memories',...S.ts.map((k,i)=>`Saving world ${i+1}: ${nameOf(k)}`),gift()?'Folding the letter':'Adding the last page','Uploading your photos','Sending it to Freako'];")
+q = sub1(q, "scr.innerHTML=`<div class=\"eyebrow\">Building</div><h2 class=\"qh\">Making ${esc(S.name||'your')}'s story</h2>",
+            "scr.innerHTML=`<div class=\"eyebrow\">Sending</div><h2 class=\"qh\">Sending ${esc(S.name||'your')}'s story</h2>")
+q = sub1(q, '<p class="s-note rv">Prototype: world headlines are draft templates and photos get a simple filter. The real app paints the photos with AI.</p>',
+ "${isSample?'<p class=\"s-note rv\">An example story with made-up people. Yours is made from your own memories and photos.</p>':'<p class=\"s-note rv\">A rough preview made on your phone. Freako paints the real story from your photos.</p>'}")
+# mock payment -> beta note
+q = re.sub(r"\$\{locked\?`<div class=\"unlock gut\"><div><strong>₹299</strong>.*?</div>`:''\}",
+           "${locked?`<div class=\"unlock gut\"><div><strong>Rough preview</strong>Made on your phone. Freako paints the real story and sends you the link.</div></div>`:''}", q, count=1, flags=re.S)
+assert '₹299' not in q and 'Unlock every world' not in q, 'price left in quiz'
+q = sub1(q, "const u=$('#s-unlock'); if(u)u.onclick=()=>{unlocked=true;toast('Payment is mocked. Story unlocked.');openStory(D,P,starI,false)};", "")
+for _w in ['mocked','Prototype','What the engine receives']:
+    assert _w not in q, _w
+# analytics hooks
+q = sub1(q, "FQ.open=(t,sample)=>{", "FQ.open=(t,sample)=>{\n  track(sample?'example_open':'quiz_open',{freak:t==null?'none':String(t)});")
+quiz_out = f"/* Freako quiz and story builder. Generated by tools/build.py from freako-page.html; edit the source, not this file. */\nwindow.FREAKO_ENDPOINT={json.dumps(CFG['endpoint'])};\n" + q
+(SITE / 'js').mkdir(exist_ok=True)
+(SITE / 'js' / 'quiz.js').write_text(quiz_out)
+
+# ---------------------------------------------------------------- shared head / footer
+def head(title, desc, path, image='/img/og-image.jpg', extra='', ld=None, robots='index,follow'):
+    url = CFG['origin'] + path
+    ga = ''
+    if CFG.get('ga_id'):
+        ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script>\n'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>\n')
+    lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
+    return f'''<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#070908">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freako">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{CFG['origin']}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{CFG['origin']}{image}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{ga}{lds}{extra}'''
+
+ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": CFG['origin'] + "/#org", "name": "Freako",
+       "url": CFG['origin'] + "/", "logo": CFG['origin'] + "/icons/icon-512.png", "email": CFG['email'], "telephone": CFG['phone_e164'],
+       "sameAs": [CFG['instagram_url']], "founder": {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"},
+       "address": {"@type": "PostalAddress", "addressLocality": CFG['city'], "addressRegion": CFG['state'], "addressCountry": "IN"},
+       "areaServed": "IN"}
+
+TPL = {k: (ROOT / 'tools' / 'templates' / f'{k}.html').read_text() for k in ['footer']}
+def fill(s):
+    for k, v in CFG.items():
+        s = s.replace('{{' + k + '}}', str(v))
+    return s.replace('{{footer}}', fill_footer())
+def fill_footer():
+    s = TPL['footer']
+    for k, v in CFG.items():
+        s = s.replace('{{' + k + '}}', str(v))
+    return s
+
+# ---------------------------------------------------------------- Gopi's story page
+g = page
+g = re.sub(r'<title>[^<]*</title>\n?', '', g, count=1)
+g = g.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '').replace('<meta name="robots" content="noindex">\n', '')
+g = re.sub(r'(<link rel="preconnect" href="https://fonts.googleapis.com">\n)', '', g, count=1)
+g = re.sub(r'(<script src="https://(cdnjs|cdn\.jsdelivr)[^"]+"></script>\n?)+', '<script src="/js/three-r128-bundle.js"></script>\n', g)
+g = g.replace('src="img/', 'src="/img/').replace('url(img/', 'url(/img/').replace("'img/", "'/img/").replace('"img/${', '"/img/${').replace('src="img/${', 'src="/img/${')
+assert 'cdnjs' not in g and 'jsdelivr' not in g
+g = sub1(g, '<div class="price"><div><strong>₹299</strong>Free preview. Pay only to unlock and publish.</div>',
+            '<div class="price"><div><strong>Free</strong>Free during the beta. Limited spots.</div>')
+# brand in the top bar links home
+g = g.replace('<a class="btn solid" href="#yours" data-quiz="">Make yours</a>', '<a class="btn solid" href="#yours" data-quiz="">Make yours</a>')
+i = g.index('</style>') + len('</style>')
+gopi_ld = [ORG, {"@context": "https://schema.org", "@type": "ProfilePage", "url": CFG['origin'] + "/gopi/",
+           "name": "Gopi Sekar's Freako story", "isPartOf": {"@id": CFG['origin'] + "/#website"},
+           "mainEntity": {"@type": "Person", "name": CFG['owner'], "homeLocation": {"@type": "Place", "name": f"{CFG['city']}, {CFG['state']}"},
+                          "knowsAbout": ["Phone and laptop repair", "Trekking", "Badminton", "Cricket", "Web development"]}},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "Freako", "item": CFG['origin'] + "/"},
+               {"@type": "ListItem", "position": 2, "name": "Gopi's story", "item": CFG['origin'] + "/gopi/"}]}]
+gopi_head = head("Gopi's Freako story: repair bench, treks, badminton, cricket | Freako",
+                 "An example Freako story page: five animated worlds built from what Gopi from Erode loves, from fixing phones to trekking, badminton, cricket and building websites. Make yours free.",
+                 "/gopi/", image='/img/og-image.jpg', ld=gopi_ld)
+g = gopi_head + g[:i] + '\n</head>\n<body>' + g[i:]
+g = g.rstrip() + '\n<div id="fq-host" hidden></div>\n<script src="/js/quiz.js"></script>\n</body>\n</html>\n'
+(SITE / 'gopi').mkdir(exist_ok=True)
+(SITE / 'gopi' / 'index.html').write_text(g)
+
+# ---------------------------------------------------------------- templated pages
+FAQ = json.loads((ROOT / 'tools' / 'faq.json').read_text())
+faq_html = ''.join(f'<details class="faq-item"><summary>{x["q"]}</summary><p>{x["a"]}</p></details>\n' for x in FAQ)
+faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": x['q'], "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', x['a'])}} for x in FAQ]}
+site_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": CFG['origin'] + "/#website", "name": "Freako", "url": CFG['origin'] + "/",
+           "publisher": {"@id": CFG['origin'] + "/#org"}, "inLanguage": "en-IN"}
+service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Freako story page",
+              "serviceType": "Personalised animated story website", "provider": {"@id": CFG['origin'] + "/#org"}, "areaServed": "IN",
+              "description": "A personalised, animated story web page about what someone loves, built from a short quiz, their memories and photos. Made for yourself or as a gift.",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free during the beta, limited spots"}}
+
+pages = [
+  ('index', '/', "Freako: an animated story page about what you love, free for you or as a gift",
+   "Turn what you or someone you love is a freak for, like cricket, books, travel or pets, into a personalised animated story website. A unique birthday gift. Free beta in India.",
+   [ORG, site_ld, service_ld, faq_ld]),
+  ('privacy', '/privacy/', 'Privacy policy | Freako', 'How Freako collects, uses and protects your answers, photos and contact details.', [ORG]),
+  ('terms', '/terms/', 'Terms of use | Freako', 'The terms for using Freako and its free beta story pages.', [ORG]),
+  ('404', '/404.html', 'Page not found | Freako', 'This page does not exist on Freako.', []),
+]
+for name, path, title, desc, ld in pages:
+    body = fill((ROOT / 'tools' / 'templates' / f'{name}.html').read_text()).replace('{{faq}}', faq_html)
+    robots = 'noindex' if name == '404' else 'index,follow'
+    out = head(title, desc, path, ld=ld, robots=robots) + body
+    dest = SITE / ('index.html' if name == 'index' else '404.html' if name == '404' else f'{name}/index.html')
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(out)
+print('built', [p.name for p in SITE.rglob('*.html')])

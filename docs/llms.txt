@@ -1,0 +1,18 @@
+# Freako
+
+> Freako (getfreako.com) turns what a person loves into a personalised, animated story web page. You pick up to three things you are a "freak" for, take a 10-tap quiz, share a few memories and 3 to 5 photos, and Freako builds one animated, scrollable world for each, at getfreako.com/your-name. People make one for themselves or as a gift. Freako is made in Erode, Tamil Nadu, India, by Gopi Sekar, and is in a free beta with limited spots.
+
+## Key facts
+- What it is: a personalised animated story page (website) about someone's passions, built from their memories and photos.
+- Price: free during the beta. No login needed. Takes about 5 minutes. For people aged 18+.
+- Gift use: birthday gift, anniversary gift, farewell gift for a colleague or boss. Gift stories stay private until the recipient chooses to share.
+- Freak types: books, movies, gym, dance and music, food, fashion, gaming, cricket and sports, travel, tech and gadgets, pets, or "something else". Up to three in one story.
+- Photos can be used as they are, or painted with AI in an anime style.
+- Market: India, English.
+- Contact: see the privacy page, or Instagram @getfreako.
+
+## Pages
+- [Home](https://getfreako.com/): what Freako is, how it works, the freak quiz, FAQ
+- [Example story: Gopi](https://getfreako.com/gopi/): five animated worlds (phone repair bench, trekking, badminton, cricket fast bowling, building websites)
+- [Privacy policy](https://getfreako.com/privacy/)
+- [Terms of use](https://getfreako.com/terms/)
