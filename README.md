@@ -8,3 +8,7 @@ Static site for Freako, served by GitHub Pages from `docs/`.
 - `tools/render-assets.js` renders the favicons and social image (Playwright).
 
 Rebuild: `python3 tools/build.py`
+
+## Deploy
+GitHub Pages serves `docs/` on `main` at https://getfreako.com (custom domain via `docs/CNAME`, DNS at Hostinger). Every push to `main` redeploys.
+`docs/fitness/` is synced from the fitness app repo; don't edit it by hand.
