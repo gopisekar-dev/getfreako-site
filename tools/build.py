@@ -124,8 +124,9 @@ def head(title, desc, path, image='/img/og-image.jpg', extra='', ld=None, robots
     url = CFG['origin'] + path
     ga = ''
     if CFG.get('ga_id'):
-        ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={CFG["ga_id"]}"></script>\n'
-              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{CFG["ga_id"]}");</script>\n')
+        # Google tag exactly as Google Analytics gave it for this property (container tag, no config call needed)
+        ga = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={CFG["ga_id"]}"></script>\n'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());</script>\n')
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     return f'''<!doctype html>
 <html lang="en-IN">
