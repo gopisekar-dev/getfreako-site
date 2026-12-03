@@ -5,7 +5,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="w">
   <a class="brand" href="/" aria-label="Freako home">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
-  <nav aria-label="Main"><a class="hide-sm" href="/gopi/">Example</a><a class="hide-sm" href="/#faq">FAQ</a><a class="btn solid" href="#start" data-quiz="">Start free</a></nav>
+  <nav aria-label="Main"><a class="hide-sm" href="/gopi/">Example</a><a class="hide-sm" href="/ideas/">Gift ideas</a><a class="hide-sm" href="/#faq">FAQ</a><a class="hide-sm" href="/fitness/">Fitness</a><a class="btn solid" href="#start" data-quiz="">Start free</a></nav>
 </div></header>
 <main id="main">
 <div class="hero"><div class="w">
@@ -17,7 +17,7 @@
     <ul class="trust"><li>Free during beta</li><li>No login</li><li>About 5 minutes</li></ul>
   </div>
   <a class="card" href="/gopi/" aria-label="Open Gopi's example story">
-    <img src="/img/cricket.webp" width="1288" height="1288" alt="Painted anime-style scene of a fast bowler running in on a club cricket ground" fetchpriority="high">
+    <img src="/img/cricket.webp" srcset="/img/cricket-800.webp 800w, /img/cricket.webp 1288w" sizes="(max-width:860px) 100vw, 45vw" width="1288" height="949" alt="Painted anime-style scene of a fast bowler running in on a club cricket ground" fetchpriority="high">
     <span class="tag">Example story</span>
     <span class="cap"><span class="url">getfreako.com/gopi</span><strong>Runs in hard. Aims at the stumps.</strong><span>World 4 of 5 · cricket</span></span>
   </a>
@@ -50,6 +50,7 @@
       <li><strong>Anniversary</strong><span>Every trip, match or meal you shared, in one scroll.</span></li>
       <li><strong>Farewell for a colleague or boss</strong><span>The team's memories of what they're known for.</span></li>
     </ul>
+    <p style="margin-top:16px"><a href="/birthday-website/" style="color:var(--orange)">How a Freako birthday website works →</a></p>
     <div class="cta" style="margin-top:12px"><button class="btn solid" type="button" data-quiz="">Make a gift story</button></div>
   </div>
   <div class="card" style="aspect-ratio:4/3"><img src="/img/valley.webp" width="1288" height="966" alt="Painted trekking map of a flower valley with a trail and camp pins" loading="lazy"><span class="cap"><span class="url">A world from a story</span><strong>Every climb is one camp at a time.</strong></span></div>
@@ -67,10 +68,25 @@
   <a class="btn ghost" href="/gopi/">Open Gopi's story →</a>
 </div></section>
 
+<section id="ideas" aria-labelledby="ideas-h"><div class="w">
+  <div class="sec-head"><span class="eyebrow">Gift ideas</span><h2 id="ideas-h">Ideas for birthdays, anniversaries and farewells</h2><p class="lead">Short guides for planning a personal surprise, with or without Freako.</p></div>
+  <ul class="guide-grid">
+{{guide_cards}}  </ul>
+</div></section>
+
 <section id="faq" aria-labelledby="faq-h"><div class="w">
   <div class="sec-head"><span class="eyebrow">Questions</span><h2 id="faq-h">Freako FAQ</h2></div>
   <div class="faq">
 {{faq}}  </div>
+</div></section>
+
+<section id="fitness" aria-labelledby="fit-h"><div class="w">
+  <div class="sec-head" style="margin:0">
+    <span class="eyebrow">Also from Freako</span>
+    <h2 id="fit-h">Fresh Coach: a free fitness app for Indian diets</h2>
+    <p class="lead">For the gym freaks and the ones just starting. An Indian diet plan with recipes and a grocery list, injury-safe workouts and a daily check-in. Free, no sign-up.</p>
+    <div class="cta" style="margin-top:12px"><a class="btn ghost" href="/fitness/">Open Fresh Coach →</a></div>
+  </div>
 </div></section>
 
 <section class="final" aria-labelledby="final-h"><div class="w">
@@ -79,6 +95,7 @@
   <p class="lead">Free while the beta lasts. Takes about 5 minutes.</p>
   <button class="btn solid" type="button" data-quiz="">Start the freak quiz</button>
 </div></section>
+
 </main>
 {{footer}}
 <div id="fq-host" hidden></div>
