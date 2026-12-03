@@ -35,6 +35,10 @@ q = sub1(q, "<p class=\"s-note\">Prototype: this step is simulated.</p>", "<p cl
 q = sub1(q, "const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',giver:'',w:{},msg:'',mode:'ai',age:false,perm:false,built:false});",
             "const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',giver:'',w:{},msg:'',mode:'ai',age:false,perm:false,built:false,contact:'',sent:null});")
 
+# the logo in the quiz header links to the homepage (progress is kept in localStorage)
+q = sub1(q, '<span class=\\"wordmark\\">freako</span>',
+            '<a class=\\"wordmark\\" href=\\"/\\" aria-label=\\"Freako home\\" style=\\"text-decoration:none\\">freako</a>')
+
 # consent step: contact field, privacy link, honeypot, photo guard
 old_consent_start = "  consent(scr,bar){\n    scr.innerHTML=`<div class=\"eyebrow\">Before we build it</div><h2 class=\"qh\">Two quick checks</h2>"
 q = sub1(q, old_consent_start,
@@ -186,8 +190,10 @@ g = g.replace('src="img/', 'src="/img/').replace('url(img/', 'url(/img/').replac
 assert 'cdnjs' not in g and 'jsdelivr' not in g
 g = sub1(g, '<div class="price"><div><strong>₹299</strong>Free preview. Pay only to unlock and publish.</div>',
             '<div class="price"><div><strong>Free</strong>Free during the beta. Limited spots.</div>')
-# brand in the top bar links home
-g = g.replace('<a class="btn solid" href="#yours" data-quiz="">Make yours</a>', '<a class="btn solid" href="#yours" data-quiz="">Make yours</a>')
+# the Freako logo always links to the homepage
+g = sub1(g, '<a class="brand" href="#top">', '<a class="brand" href="/" aria-label="Freako home">')
+g = sub1(g, '<footer class="gutter"><span><span class="wordmark">freako</span>',
+            '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freako</a>')
 i = g.index('</style>') + len('</style>')
 gopi_ld = [ORG, {"@context": "https://schema.org", "@type": "ProfilePage", "url": CFG['origin'] + "/gopi/",
            "name": "Gopi Sekar's Freako story", "isPartOf": {"@id": CFG['origin'] + "/#website"},
