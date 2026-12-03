@@ -72,7 +72,7 @@ p{margin:0}
 /* top bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;background:linear-gradient(to bottom,rgba(7,9,8,.7),transparent)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
-.wordmark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}
+.wordmark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}.wordmark{display:inline-flex;align-items:baseline}.wordmark svg{height:.94em;width:auto;margin-left:.03em;transform-origin:30% 62%}a.wordmark:hover svg,.brand:hover .wordmark svg{animation:fk-blink .5s}.eye-mark{display:block;width:72px;height:auto;color:var(--orange);margin:0 0 14px;transform-origin:30% 62%;animation:fk-blink 6s 2s infinite}@keyframes fk-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}@media (prefers-reduced-motion:reduce){.eye-mark,a.wordmark:hover svg,.brand:hover .wordmark svg{animation:none}}
 .brand span:not(.wordmark){font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-actions{display:flex;gap:8px;flex:none}
 .bar .btn{padding:10px 14px;font-size:13px}
@@ -305,7 +305,7 @@ footer .wordmark{font-size:18px}
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="bar gutter">
-  <a class="brand" href="/" aria-label="Freako home"><span class="wordmark">freako</span><span>Gopi's page</span></a>
+  <a class="brand" href="/" aria-label="Freako home"><span class="wordmark">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></span><span>Gopi's page</span></a>
   <div class="bar-actions">
     <button class="btn ghost" id="play" type="button"><svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path id="playIcon" d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span id="playLabel">Play the story</span></button>
     <a class="btn solid" href="#yours" data-quiz="">Make yours</a>
@@ -440,6 +440,7 @@ footer .wordmark{font-size:18px}
 <section class="yours gutter" id="yours">
   <div class="yours-grid">
     <div>
+      <svg class="eye-mark" viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg>
       <div class="eyebrow">Your turn</div>
       <h2>What are you a freak for?</h2>
       <p class="lead">Pick up to 3 things you love. Take the 90-second freak quiz, share the memories behind them and a few photos, and Freako builds an animated world for each one, like the worlds above. Make one for yourself, or as a gift.</p>
@@ -464,7 +465,7 @@ footer .wordmark{font-size:18px}
   </div>
 </section>
 </main>
-<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freako</a>&nbsp; Made with Freako · getfreako.com is coming soon</span><span>Gopi's page · Erode, Tamil Nadu</span></footer>
+<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>&nbsp; Made with Freako · getfreako.com is coming soon</span><span>Gopi's page · Erode, Tamil Nadu</span></footer>
 
 <script src="/js/three-r128-bundle.js"></script>
 <script>

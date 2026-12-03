@@ -18,6 +18,9 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800}
 .logo img{width:32px;height:32px;border-radius:9px}
 .logo small{display:block;font:700 11px var(--f);letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+/* Freako wordmark ("freak" + the spark-eye o) above the app name; white glints on the light header */
+.logo small.fk{display:flex;align-items:baseline;font:800 14px/1 var(--f);letter-spacing:-.03em;text-transform:none;color:#f0913f}
+.logo small.fk svg{height:.94em;width:auto;margin-left:.04em}
 header.site nav{display:flex;gap:16px;align-items:center}
 header.site nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
 header.site nav a:hover{color:var(--acc)}

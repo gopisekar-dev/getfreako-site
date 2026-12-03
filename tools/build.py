@@ -20,6 +20,19 @@ def sub1(s, old, new):
     assert s.count(old) == 1, f'expected exactly one match for: {old[:80]!r} (found {s.count(old)})'
     return s.replace(old, new)
 
+# the Freako "spark eyes" mark: the eye drawn as the final o of "freako"
+EYE = ('<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/>'
+       '<ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/>'
+       '<path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg>')
+EYE_JS = EYE.replace('"', '\\"')  # inside a JS string with escaped quotes
+WORDMARK_CSS = ('.wordmark{display:inline-flex;align-items:baseline}'
+                '.wordmark svg{height:.94em;width:auto;margin-left:.03em;transform-origin:30% 62%}'
+                'a.wordmark:hover svg,.brand:hover .wordmark svg{animation:fk-blink .5s}'
+                '.eye-mark{display:block;width:72px;height:auto;color:var(--orange);margin:0 0 14px;transform-origin:30% 62%;animation:fk-blink 6s 2s infinite}'
+                '@keyframes fk-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}'
+                '@media (prefers-reduced-motion:reduce){.eye-mark,a.wordmark:hover svg,.brand:hover .wordmark svg{animation:none}}')
+WM_RULE = '.wordmark{font:800 22px/1 var(--display);letter-spacing:-.04em;color:var(--orange)}'
+
 # ---------------------------------------------------------------- split
 cut = SRC.index('<div id="fq-host" hidden></div>')
 page, quiz = SRC[:cut], SRC[cut:]
@@ -37,7 +50,10 @@ q = sub1(q, "const blank=()=>({ts:[],custom:'',a:{},flav:null,who:'me',name:'',g
 
 # the logo in the quiz header links to the homepage (progress is kept in localStorage)
 q = sub1(q, '<span class=\\"wordmark\\">freako</span>',
-            '<a class=\\"wordmark\\" href=\\"/\\" aria-label=\\"Freako home\\" style=\\"text-decoration:none\\">freako</a>')
+            '<a class=\\"wordmark\\" href=\\"/\\" aria-label=\\"Freako home\\" style=\\"text-decoration:none\\">freak' + EYE_JS + '</a>')
+# the story preview bar and quiz styles use the logo too
+q = sub1(q, '<span class="wordmark" style="font-size:19px">freako</span>', '<span class="wordmark" style="font-size:19px" role="img" aria-label="freako">freak' + EYE + '</span>')
+q = sub1(q, WM_RULE, WM_RULE + WORDMARK_CSS)
 
 # consent step: contact field, privacy link, honeypot, photo guard
 old_consent_start = "  consent(scr,bar){\n    scr.innerHTML=`<div class=\"eyebrow\">Before we build it</div><h2 class=\"qh\">Two quick checks</h2>"
@@ -191,9 +207,12 @@ assert 'cdnjs' not in g and 'jsdelivr' not in g
 g = sub1(g, '<div class="price"><div><strong>₹299</strong>Free preview. Pay only to unlock and publish.</div>',
             '<div class="price"><div><strong>Free</strong>Free during the beta. Limited spots.</div>')
 # the Freako logo always links to the homepage
-g = sub1(g, '<a class="brand" href="#top">', '<a class="brand" href="/" aria-label="Freako home">')
+g = sub1(g, '<a class="brand" href="#top"><span class="wordmark">freako</span>', '<a class="brand" href="/" aria-label="Freako home"><span class="wordmark">freak' + EYE + '</span>')
 g = sub1(g, '<footer class="gutter"><span><span class="wordmark">freako</span>',
-            '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freako</a>')
+            '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freak' + EYE + '</a>')
+g = sub1(g, WM_RULE, WM_RULE + WORDMARK_CSS)
+# the eye mark above the "Your turn" call to action
+g = sub1(g, '      <div class="eyebrow">Your turn</div>', '      ' + EYE.replace('<svg ', '<svg class="eye-mark" ', 1) + '\n      <div class="eyebrow">Your turn</div>')
 i = g.index('</style>') + len('</style>')
 gopi_ld = [ORG, {"@context": "https://schema.org", "@type": "ProfilePage", "url": CFG['origin'] + "/gopi/",
            "name": "Gopi Sekar's Freako story", "isPartOf": {"@id": CFG['origin'] + "/#website"},
