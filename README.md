@@ -11,4 +11,4 @@ Rebuild: `python3 tools/build.py`
 
 ## Deploy
 GitHub Pages serves `docs/` on `main` at https://getfreako.com (custom domain via `docs/CNAME`, DNS at Hostinger). Every push to `main` redeploys.
-`docs/fitness/` is synced from the fitness app repo; don't edit it by hand.
+`docs/fitness/` (getfreako.com/fitness/, the Fresh Coach app) is copied in by the `Sync to getfreako.com` workflow in `gopisekar-dev/getfreako-fitness` on every merge there. Don't edit it by hand.
