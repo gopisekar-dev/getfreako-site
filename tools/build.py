@@ -211,6 +211,8 @@ g = sub1(g, '<a class="brand" href="#top"><span class="wordmark">freako</span>',
 g = sub1(g, '<footer class="gutter"><span><span class="wordmark">freako</span>',
             '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freak' + EYE + '</a>')
 g = sub1(g, WM_RULE, WM_RULE + WORDMARK_CSS)
+# the site is live: the footer invites visitors to make their own instead of saying "coming soon"
+g = sub1(g, '&nbsp; Made with Freako · getfreako.com is coming soon</span>', '&nbsp; Made with Freako · <a href="/" style="color:inherit">Make yours at getfreako.com</a></span>')
 # the eye mark above the "Your turn" call to action
 g = sub1(g, '      <div class="eyebrow">Your turn</div>', '      ' + EYE.replace('<svg ', '<svg class="eye-mark" ', 1) + '\n      <div class="eyebrow">Your turn</div>')
 i = g.index('</style>') + len('</style>')
