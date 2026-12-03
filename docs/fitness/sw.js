@@ -1,5 +1,5 @@
 /* Fresh Coach service worker: offline app shell. Network first for pages, cache first for static assets. */
-const VERSION = 'fc-v1';
+const VERSION = 'fc-v2';
 const SHELL = ['/fitness/app/', '/fitness/assets/fonts/plus-jakarta-sans-latin.woff2', '/fitness/assets/icon.svg', '/fitness/manifest.webmanifest'];
 
 self.addEventListener('install', e => {

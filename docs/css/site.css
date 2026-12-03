@@ -29,7 +29,13 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:20;background:rgba(7,9,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
 .brand{display:inline-flex;align-items:baseline;font:800 30px/1 var(--display);letter-spacing:-.04em;color:var(--orange);text-decoration:none}
-.brand svg,.sf-brand svg{height:.94em;width:auto;margin-left:.03em}
+.brand svg,.sf-brand svg{height:.94em;width:auto;margin-left:.03em;transform-origin:30% 62%}
+.brand:hover svg,.sf-brand:hover svg{animation:fk-blink .5s}
+/* the eye "o" on its own, blinking now and then */
+.eye-mark{display:block;width:clamp(64px,9vw,88px);height:auto;color:var(--orange);transform-origin:30% 62%;animation:fk-blink 6s 2s infinite}
+.eye-mark.big{width:clamp(96px,16vw,140px)}
+@keyframes fk-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.eye-mark,.brand:hover svg,.sf-brand:hover svg{animation:none}}
 .top nav{display:flex;align-items:center;gap:18px}
 .top nav a:not(.btn){text-decoration:none;color:var(--dim);font-size:15px}
 .top nav a:not(.btn):hover{color:var(--paper)}
