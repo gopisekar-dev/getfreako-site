@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://getfreako.com/sitemap.xml
+Sitemap: https://getfreako.com/fitness/sitemap.xml

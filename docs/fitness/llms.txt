@@ -1,0 +1,41 @@
+# Fresh Coach
+
+> Free fitness coach web app at https://getfreako.com/fitness/. 14 tap questions produce a personalised Indian diet plan (South Indian veg, North Indian veg, eggetarian, non-veg, vegan, Jain) with recipe links and a weekly grocery list, injury-aware home or gym workouts with animated demos, smart-scale body tracking, and a daily habit check-in. No sign-up; data stays on the user's device. General guidance, not medical advice.
+
+## Pages
+- [App](https://getfreako.com/fitness/app/): the coach itself
+- [About and FAQ](https://getfreako.com/fitness/)
+- [High-protein Indian vegetarian diet](https://getfreako.com/fitness/guides/high-protein-indian-vegetarian-diet/): How much protein vegetarians need for fat loss or muscle, the best Indian protein foods with grams per serving, and a sample high-protein day.
+- [Shoulder-friendly home workout](https://getfreako.com/fitness/guides/shoulder-friendly-home-workout/): How to keep training your upper body at home with a sore shoulder: moves to swap, the 3 out of 10 pain rule, and a sample 30-minute session.
+- [Reading your smart scale: body fat, visceral fat and body water](https://getfreako.com/fitness/guides/smart-scale-body-fat/): What smart scale numbers like body fat percent, visceral fat and body water mean, healthy ranges, and how to weigh in for consistent readings.
+- [Privacy](https://getfreako.com/fitness/privacy/)
+- [Terms and health disclaimer](https://getfreako.com/fitness/terms/)
+
+## FAQ
+### Is Fresh Coach free?
+Yes. Fresh Coach is free to use and needs no sign-up. Open it in your phone's browser, answer 14 quick questions, and your diet plan, workout plan and daily tracker are ready in about 2 minutes.
+
+### Do I need to create an account?
+No. Your answers and logs are saved privately in your browser on your device, and nothing is sent to us. To move to a new phone, download a backup file from the Me tab and restore it there.
+
+### Who is Fresh Coach for?
+Adults who want to lose fat, build muscle, get fitter or move without pain, at home or in a gym. Meal plans cover South Indian vegetarian, North Indian vegetarian, eggetarian, non-vegetarian, vegan and Jain diets, and leave out foods you don't eat, such as curd, paneer, eggs, soya, peanuts or wheat.
+
+### How does Fresh Coach set my calories and protein?
+It estimates your resting energy with the Mifflin-St Jeor equation, or Katch-McArdle when you enter body fat, multiplies by your daily activity, then adjusts for your goal: about 15 to 20 percent below maintenance for fat loss and about 8 percent above for muscle gain. Protein is set near 1.6 g per kg of body weight, or about 2 g per kg of lean mass when body fat is known.
+
+### Can I use it with a shoulder, knee or back injury?
+Yes, with care. Tell the app where you have pain and it removes the moves that load that area, swaps in gentler ones, and lists what it left out. It is not a rehab program: check with a doctor or physiotherapist first, and stop any move that hurts more than 3 out of 10.
+
+### What equipment do I need?
+None. Every plan works with your body weight. If you have dumbbells, resistance bands, a skipping rope, a bench, a pull-up bar or a full gym, the plan uses them.
+
+### Does it work with my smart scale?
+Yes. Type in the readings from any smart scale app, such as Renpho, Mi Fit, Withings or Eufy: weight, body fat, muscle mass, visceral fat, body water and waist. Fresh Coach charts your trend and shows each number against a healthy range. It does not sync with scales automatically.
+
+### Can I install it like an app?
+Yes. In your phone's browser, choose Add to Home Screen. It opens full screen and works offline after your first visit.
+
+### Is Fresh Coach medical advice?
+No. Fresh Coach gives general fitness and nutrition guidance. It is not a substitute for a doctor, dietitian or physiotherapist. Talk to a professional before starting if you are pregnant, have a medical condition, take medication, or have an eating disorder history.
+
