@@ -243,19 +243,113 @@ service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Fre
               "description": "A personalised, animated story web page about what someone loves, built from a short quiz, their memories and photos. Made for yourself or as a gift.",
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free during the beta, limited spots"}}
 
+# ---------------------------------------------------------------- SEO guide pages (tools/guides/*.html)
+# Each file starts with <!--meta {json} --> (title, desc, eyebrow, h1, crumb, image, faq[, quiz]) followed by the article body.
+UPDATED_ISO = '2026-12-03'
+UPDATED_HUMAN = '3 December 2026'
+GUIDE_ORDER = ['birthday-website', 'birthday-surprise-for-husband', 'birthday-surprise-for-wife', 'birthday-surprise-for-girlfriend',
+               'birthday-surprise-for-boyfriend', 'farewell-gift-for-colleague', 'gift-for-cricket-lover']
+GUIDES = []
+for slug in GUIDE_ORDER:
+    raw = (ROOT / 'tools' / 'guides' / f'{slug}.html').read_text()
+    m = re.match(r'<!--meta (\{.*?\}) -->\n', raw, flags=re.S)
+    assert m, f'missing meta in {slug}'
+    meta = json.loads(m.group(1)); meta['slug'] = slug; meta['body'] = raw[m.end():]
+    GUIDES.append(meta)
+
+def strip_tags(x):
+    return re.sub('<[^>]+>', '', x)
+
+IMG_SIZES = {'cricket': (800, 589), 'badminton': (800, 589), 'valley': (800, 447), 'webdev': (800, 589), 'bench': (800, 479), 'camp0': (960, 720)}
+guide_cards = ''.join(
+    f'    <li><a href="/{g["slug"]}/"><span class="eyebrow">{g["eyebrow"]}</span><strong>{strip_tags(g["h1"])}</strong><span>{g["desc"]}</span></a></li>\n'
+    for g in GUIDES)
+TOP = (ROOT / 'tools' / 'templates' / '_top_plain.html').read_text()
+TAIL = '{{footer}}\n<div id="fq-host" hidden></div>\n<script src="/js/quiz.js"></script>\n</body>\n</html>\n'
+AUTHOR = {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"}
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": CFG['origin'] + u} for i, (n, u) in enumerate(items)]}
+
+def write_page(rel, html):
+    dest = SITE / rel / 'index.html'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html)
+
+for g in GUIDES:
+    path = f'/{g["slug"]}/'
+    stem = g['image'].rsplit('/', 1)[1].split('.')[0]
+    img800 = f'/img/{stem}-800.webp' if stem != 'camp0' else g['image']
+    w, h = IMG_SIZES[stem]
+    faq_items = ''.join(f'<details class="faq-item"><summary>{x["q"]}</summary><p>{x["a"]}</p></details>\n' for x in g['faq'])
+    related = ''.join(f'<li><a href="/{o["slug"]}/">{strip_tags(o["h1"])}</a></li>' for o in GUIDES if o['slug'] != g['slug'])
+    quiz = g.get('quiz', '')
+    body = f'''<main id="main" class="w"><article class="prose guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Freako</a> <span aria-hidden="true">›</span> <a href="/ideas/">Gift ideas</a> <span aria-hidden="true">›</span> <span>{g["crumb"]}</span></nav>
+<span class="eyebrow">{g["eyebrow"]}</span>
+<h1>{g["h1"]}</h1>
+<p class="meta">By <a href="/gopi/">{CFG["owner"]}</a>, maker of Freako · Updated {UPDATED_HUMAN}</p>
+<figure class="g-hero"><img src="{img800}" width="{w}" height="{h}" alt="A painted world from a Freako story page" fetchpriority="high"></figure>
+{g["body"]}
+<aside class="cta-box" aria-label="Make a Freako story">
+  <h2>Make them a story page</h2>
+  <p>Pick what they love, take the 10-tap quiz, add 3 to 5 photos and write the last page. Free during the beta, no login.</p>
+  <div class="cta"><button class="btn solid" type="button" data-quiz="{quiz}">Start the freak quiz</button><a class="btn ghost" href="/gopi/">See an example</a></div>
+</aside>
+<h2>Questions people ask</h2>
+<div class="faq">
+{faq_items}</div>
+<h2>More ideas</h2>
+<ul class="related">{related}</ul>
+</article></main>
+'''
+    ld = [ORG,
+          {"@context": "https://schema.org", "@type": "Article", "headline": strip_tags(g['h1']), "description": g['desc'],
+           "image": CFG['origin'] + img800, "datePublished": UPDATED_ISO, "dateModified": UPDATED_ISO, "inLanguage": "en-IN",
+           "author": AUTHOR, "publisher": {"@id": CFG['origin'] + "/#org"}, "mainEntityOfPage": CFG['origin'] + path},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": x['q'], "acceptedAnswer": {"@type": "Answer", "text": strip_tags(x['a'])}} for x in g['faq']]},
+          crumbs_ld([("Freako", "/"), ("Gift ideas", "/ideas/"), (g['crumb'], path)])]
+    write_page(g['slug'], head(g['title'], g['desc'], path, ld=ld) + TOP + body + fill(TAIL))
+
+# hub page
+hub_body = f'''<main id="main" class="w"><article class="prose guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Freako</a> <span aria-hidden="true">›</span> <span>Gift ideas</span></nav>
+<span class="eyebrow">Gift ideas</span>
+<h1>Personal gift and surprise <em>ideas</em></h1>
+<p class="answer"><strong>In short:</strong> the gifts people remember are about what they love. These guides help you plan a birthday surprise, a farewell or a gift for a passion, and show how to turn it into a Freako story page: an animated website built from your memories and photos.</p>
+<ul class="guide-grid">
+{guide_cards}</ul>
+</article></main>
+'''
+hub_ld = [ORG, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Gift ideas | Freako", "url": CFG['origin'] + "/ideas/",
+          "mainEntity": {"@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": f'{CFG["origin"]}/{g["slug"]}/', "name": strip_tags(g['h1'])} for i, g in enumerate(GUIDES)]}},
+          crumbs_ld([("Freako", "/"), ("Gift ideas", "/ideas/")])]
+write_page('ideas', head('Gift ideas: birthday surprises and farewells | Freako',
+                         'Personal gift and surprise ideas for a husband, wife, girlfriend, boyfriend, colleague or cricket lover, and how to make a birthday website about what they love.',
+                         '/ideas/', ld=hub_ld) + TOP + hub_body + fill(TAIL))
+
 pages = [
-  ('index', '/', "Freako: an animated story page about what you love, free for you or as a gift",
+  ('index', '/', "Freako: personalised story website about what you love",
    "Turn what you or someone you love is a freak for, like cricket, books, travel or pets, into a personalised animated story website. A unique birthday gift. Free beta in India.",
    [ORG, site_ld, service_ld, faq_ld]),
-  ('privacy', '/privacy/', 'Privacy policy | Freako', 'How Freako collects, uses and protects your answers, photos and contact details.', [ORG]),
-  ('terms', '/terms/', 'Terms of use | Freako', 'The terms for using Freako and its free beta story pages.', [ORG]),
+  ('privacy', '/privacy/', 'Privacy policy: how Freako handles your photos | Freako', 'How Freako collects, uses and protects your answers, photos and contact details.', [ORG]),
+  ('terms', '/terms/', 'Terms of use for Freako story pages | Freako', 'The terms for using Freako and its free beta story pages.', [ORG]),
   ('404', '/404.html', 'Page not found | Freako', 'This page does not exist on Freako.', []),
 ]
 for name, path, title, desc, ld in pages:
-    body = fill((ROOT / 'tools' / 'templates' / f'{name}.html').read_text()).replace('{{faq}}', faq_html)
+    body = fill((ROOT / 'tools' / 'templates' / f'{name}.html').read_text()).replace('{{faq}}', faq_html).replace('{{guide_cards}}', guide_cards)
     robots = 'noindex' if name == '404' else 'index,follow'
-    out = head(title, desc, path, ld=ld, robots=robots) + body
+    pre = ('<link rel="preload" as="image" href="/img/cricket.webp" imagesrcset="/img/cricket-800.webp 800w, /img/cricket.webp 1288w" imagesizes="(max-width:860px) 100vw, 45vw" fetchpriority="high">\n'
+           if name == 'index' else '')
+    out = head(title, desc, path, ld=ld, robots=robots, extra=pre) + body
     dest = SITE / ('index.html' if name == 'index' else '404.html' if name == '404' else f'{name}/index.html')
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out)
+# ---------------------------------------------------------------- sitemap (the fitness app keeps its own, listed in robots.txt)
+urls = ['/', '/ideas/'] + [f'/{g["slug"]}/' for g in GUIDES] + ['/gopi/', '/privacy/', '/terms/']
+(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{CFG["origin"]}{u}</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 print('built', [p.name for p in SITE.rglob('*.html')])
