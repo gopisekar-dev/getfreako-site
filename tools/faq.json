@@ -5,7 +5,11 @@
  },
  {
   "q": "How much does a Freako story cost?",
-  "a": "Nothing right now. Freako is in a free beta with limited spots."
+  "a": "Nothing right now. Story pages are free, with no login. If that ever changes, you will see the price before you start."
+ },
+ {
+  "q": "Can I just speak instead of typing?",
+  "a": "Yes. Open the <a href=\"/speak/\">voice story</a>, pick English, Tamil or Hindi, tap the mic and talk for a minute about what you love, or about someone you love. Your phone writes down your words, you fix anything it heard wrong, and Freako writes your story page in the same language."
  },
  {
   "q": "Can I make a Freako story as a gift?",
@@ -21,7 +25,7 @@
  },
  {
   "q": "What do I need to make one?",
-  "a": "About 5 minutes, a few memories, and 3 to 5 photos. There is no sign-up or login. You must be 18 or older, and you need permission from the people in your photos."
+  "a": "About 5 minutes, a few memories, and 3 to 5 photos. Or skip the typing and <a href=\"/speak/\">just speak</a> for a minute. There is no sign-up or login. You must be 18 or older, and you need permission from the people in your photos."
  },
  {
   "q": "Do you use AI on my photos?",
@@ -29,10 +33,14 @@
  },
  {
   "q": "How will I get my story?",
-  "a": "At the end of the quiz you give us your email or WhatsApp number. During the beta, stories are made in small batches, and we message you when yours is ready."
+  "a": "At the end you give us your email or WhatsApp number. Each story is made by hand, and we message you when yours is ready to view."
  },
  {
   "q": "Is Freako available outside India?",
-  "a": "Freako is made in Erode, Tamil Nadu, and the beta is open to everyone in India. The pages are in English."
+  "a": "Freako is made in Erode, Tamil Nadu, and is open to everyone in India. Story pages can be in English, Tamil or Hindi."
+ },
+ {
+  "q": "I run an Instagram page. Can Freako make its story?",
+  "a": "Yes. Fan pages, small creators and hobby pages can <a href=\"/speak/?for=creator\">tell us about the page by voice</a>. We make the page's Freako story, send it to you, and you decide whether to share it."
  }
 ]

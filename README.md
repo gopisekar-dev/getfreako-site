@@ -5,6 +5,8 @@ Static site for Freako, served by GitHub Pages from `docs/`.
 - `docs/` is the published site (landing `/`, example story `/gopi/`, `/privacy/`, `/terms/`, `404.html`, SEO files).
 - `tools/build.py` regenerates `docs/` pages and `docs/js/quiz.js` from `tools/freako-page.html` (the merged story page + quiz) and `tools/templates/`. Settings (endpoint, GA ID, contact details) are in `tools/config.json`.
 - `tools/apps-script.gs` is the Google Apps Script bound to the "Freako beta submissions" Google Sheet. It receives quiz submissions and saves photos to Drive.
+- `docs/js/voice.js` is hand-written (not generated): the voice story at `/speak/` (template `tools/templates/speak.html`). It uses the browser's Web Speech API (en-IN, ta-IN, hi-IN), falls back to typing, and posts to the same Apps Script endpoint. Voice rows arrive with Freaks = "Voice story (<language>)", the words in Message, and `source`, `language`, `inputMethod`, `instagram`, `ref` in Raw JSON.
+- Referrals: any `?ref=` or `?utm_source=` on first visit is kept in localStorage (`freako-ref`) and sent with quiz and voice submissions.
 - `tools/render-assets.js` renders the favicons and social image (Playwright).
 
 Rebuild: `python3 tools/build.py`

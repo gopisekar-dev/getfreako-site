@@ -22,7 +22,7 @@ const site=process.argv[2];
   p{font-size:28px;color:#c9c3b6;margin-top:28px;max-width:600px;line-height:1.35}
   .tag{position:absolute;left:72px;bottom:60px;font:500 20px 'Instrument Sans';letter-spacing:.12em;text-transform:uppercase;color:#f0913f}</style>
   <div class="pic"></div><div class="t"><div class="wm">freak<svg viewBox="0 0 84 88"><ellipse cx="30" cy="54" rx="25" ry="33" fill="#f0913f"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></div>
-  <h1>Everyone is a <em>freak</em> for something.</h1><p>Turn what you love into an animated story page. For you, or as a gift.</p></div><div class="tag">getfreako.com · free beta</div>`;
+  <h1>Everyone is a <em>freak</em> for something.</h1><p>Turn what you love into an animated story page. For you, or as a gift.</p></div><div class="tag">getfreako.com · speak or type</div>`;
   await shot(og,1200,630,'img/og-image.png');
   await b.close();
 })();
