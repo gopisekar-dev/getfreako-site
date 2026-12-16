@@ -191,7 +191,7 @@ def head(title, desc, path, image='/img/og-image.jpg', extra='', ld=None, robots
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": CFG['origin'] + "/#org", "name": "Freako",
        "url": CFG['origin'] + "/", "logo": CFG['origin'] + "/icons/icon-512.png", "email": CFG['email'], "telephone": CFG['phone_e164'],
-       "sameAs": [CFG['instagram_url']], "founder": {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"},
+       "sameAs": [CFG['instagram_url']],
        "address": {"@type": "PostalAddress", "addressLocality": CFG['city'], "addressRegion": CFG['state'], "addressCountry": "IN"},
        "areaServed": "IN"}
 
@@ -221,6 +221,9 @@ g = sub1(g, '<a class="brand" href="#top"><span class="wordmark">freako</span>',
 g = sub1(g, '<footer class="gutter"><span><span class="wordmark">freako</span>',
             '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freak' + EYE + '</a>')
 g = sub1(g, WM_RULE, WM_RULE + WORDMARK_CSS)
+# the example story must not present its subject as Freako's maker (owner's policy): the last camp is about the climb, not about Freako
+g = sub1(g, "title: 'Freako', text: 'A page for whatever you are a freak for. This one is his. The next one could be yours.' }",
+            "title: 'Still climbing', text: 'New trails, new courts, new things to fix. This story is his. The next one could be yours.' }")
 # the site is live: the footer invites visitors to make their own instead of saying "coming soon"
 g = sub1(g, '&nbsp; Made with Freako · getfreako.com is coming soon</span>', '&nbsp; Made with Freako · <a href="/" style="color:inherit">Make yours at getfreako.com</a></span>')
 # the eye mark above the "Your turn" call to action
@@ -261,8 +264,8 @@ service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Fre
 
 # ---------------------------------------------------------------- SEO guide pages (tools/guides/*.html)
 # Each file starts with <!--meta {json} --> (title, desc, eyebrow, h1, crumb, image, faq[, quiz]) followed by the article body.
-UPDATED_ISO = '2026-12-15'
-UPDATED_HUMAN = '15 December 2026'
+UPDATED_ISO = "2026-12-16"
+UPDATED_HUMAN = "16 December 2026"
 GUIDE_ORDER = ['birthday-website', 'birthday-wishes-in-tamil', 'birthday-wishes-in-hindi', 'gift-for-best-friend', 'birthday-surprise-for-husband', 'birthday-surprise-for-wife', 'birthday-surprise-for-girlfriend',
                'birthday-surprise-for-boyfriend', 'farewell-gift-for-colleague', 'gift-for-cricket-lover']
 GUIDES = []
@@ -282,7 +285,7 @@ guide_cards = ''.join(
     for g in GUIDES)
 TOP = (ROOT / 'tools' / 'templates' / '_top_plain.html').read_text()
 TAIL = '{{footer}}\n<div id="fq-host" hidden></div>\n<script src="/js/quiz.js"></script>\n</body>\n</html>\n'
-AUTHOR = {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"}
+AUTHOR = {"@type": "Organization", "name": "Freako", "url": CFG['origin'] + "/"}  # never name a person as Freako's maker (owner's policy)
 
 def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -306,7 +309,7 @@ for g in GUIDES:
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Freako</a> <span aria-hidden="true">›</span> <a href="/ideas/">Gift ideas</a> <span aria-hidden="true">›</span> <span>{g["crumb"]}</span></nav>
 <span class="eyebrow">{g["eyebrow"]}</span>
 <h1>{g["h1"]}</h1>
-<p class="meta">By <a href="/gopi/">{CFG["owner"]}</a>, maker of Freako · Updated {UPDATED_HUMAN}</p>
+<p class="meta">By the Freako team · Updated {UPDATED_HUMAN}</p>
 <figure class="g-hero"><img src="{img800}" width="{w}" height="{h}" alt="A painted world from a Freako story page" fetchpriority="high"></figure>
 {g["body"]}
 <aside class="cta-box" aria-label="Make a Freako story">
