@@ -225,6 +225,12 @@ g = sub1(g, WM_RULE, WM_RULE + WORDMARK_CSS)
 g = sub1(g, '&nbsp; Made with Freako · getfreako.com is coming soon</span>', '&nbsp; Made with Freako · <a href="/" style="color:inherit">Make yours at getfreako.com</a></span>')
 # the eye mark above the "Your turn" call to action
 g = sub1(g, '      <div class="eyebrow">Your turn</div>', '      ' + EYE.replace('<svg ', '<svg class="eye-mark" ', 1) + '\n      <div class="eyebrow">Your turn</div>')
+# phones: multi-line labels (world/camp eyebrows) overlapped at line-height 1; tighten small screens
+PHONE_CSS = ('<style>@media (max-width:820px){.eyebrow{flex-wrap:wrap;row-gap:4px;line-height:1.35;letter-spacing:.1em}.eyebrow i{white-space:nowrap}.caption .eyebrow,.hobby .eyebrow,.copy .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)}}'
+             '@media (max-width:380px){.ccard{grid-template-columns:84px minmax(0,1fr)}.ccard .body{padding:12px;gap:6px}.ccard h3{font-size:18px}'
+             '.ccard p{font-size:13px}.play-card{padding:10px 12px}.play-card .score strong{font-size:22px}.lines li{font-size:14px}}'
+             '@media (max-width:300px){.ccard{grid-template-columns:1fr}.ccard figure{display:none}}</style>')
+g = sub1(g, '</style>', '</style>\n' + PHONE_CSS) if g.count('</style>') == 1 else g.replace('</style>', '</style>\n' + PHONE_CSS, 1)
 i = g.index('</style>') + len('</style>')
 gopi_ld = [ORG, {"@context": "https://schema.org", "@type": "ProfilePage", "url": CFG['origin'] + "/gopi/",
            "name": "Gopi Sekar's Freako story", "isPartOf": {"@id": CFG['origin'] + "/#website"},
