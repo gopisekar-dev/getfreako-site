@@ -190,8 +190,8 @@ def head(title, desc, path, image='/img/og-image.jpg', extra='', ld=None, robots
 {ga}{lds}{extra}'''
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": CFG['origin'] + "/#org", "name": "Freako",
-       "url": CFG['origin'] + "/", "logo": CFG['origin'] + "/icons/icon-512.png", "email": CFG['email'], "telephone": CFG['phone_e164'],
-       "sameAs": [CFG['instagram_url']], "founder": {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"},
+       "url": CFG['origin'] + "/", "logo": CFG['origin'] + "/icons/icon-512.png", "email": CFG['email'],
+       "sameAs": [CFG['instagram_url']],
        "address": {"@type": "PostalAddress", "addressLocality": CFG['city'], "addressRegion": CFG['state'], "addressCountry": "IN"},
        "areaServed": "IN"}
 
@@ -221,6 +221,32 @@ g = sub1(g, '<a class="brand" href="#top"><span class="wordmark">freako</span>',
 g = sub1(g, '<footer class="gutter"><span><span class="wordmark">freako</span>',
             '<footer class="gutter"><span><a class="wordmark" href="/" aria-label="Freako home" style="text-decoration:none">freak' + EYE + '</a>')
 g = sub1(g, WM_RULE, WM_RULE + WORDMARK_CSS)
+# the example story must not present its subject as Freako's maker (owner's policy): the last camp is about the climb, not about Freako
+g = sub1(g, "title: 'Freako', text: 'A page for whatever you are a freak for. This one is his. The next one could be yours.' }",
+            "title: 'Still climbing', text: 'New trails, new courts, new things to fix. This story is his. The next one could be yours.' }")
+# the example story is about what Gopi loves, not his software work (owner's policy): drop the websites world,
+# the client sites and the software-career lines; four worlds remain
+g = sub1(g, '  <li><a href="#web" data-sec="web"><span>Websites</span></a></li>\n', '')
+g = sub1(g, 'A Freako page <i>built from 5 answers</i>', 'A Freako page <i>built from 4 answers</i>')
+g = sub1(g, '<span class="chip">Cricket</span><span class="chip">Building websites</span>', '<span class="chip">Cricket</span>')
+g = sub1(g, "'From a repair bench in Erode to building the web.'", "'From a repair bench in Erode to the mountains and back.'")
+g = g.replace("'5 worlds ready. Scroll down'", "'4 worlds ready. Scroll down'")
+assert '5 worlds ready' not in g
+g = sub1(g, "['Repair bench', 'Trekking', 'Badminton', 'Cricket', 'Websites']", "['Repair bench', 'Trekking', 'Badminton', 'Cricket']")
+g = sub1(g, '<article class="cap"><div class="eyebrow">The switch <i>November 2020</i></div><h2>Then the circuits turned into code.</h2><p>He moved into software. Same job, different tools: once he fixed broken phones; now he fixes and builds websites.</p></article>',
+            '<article class="cap"><div class="eyebrow">The habit <i>since then</i></div><h2>The bench taught him how to look.</h2><p>Whatever breaks now, a plan, a bad day, a lost match, he opens it up and finds the cause first.</p></article>')
+g = sub1(g, "label: 'The switch', when: 'Nov 2020', title: 'Crossing into software', text: 'He left hardware behind and walked across into code: an internship, then a full-stack role.' }",
+            "label: 'The bridge', when: 'next', title: 'Crossing over', text: 'Every trail has a bridge you cross before you can see the other side. He crossed it anyway.' }")
+g = sub1(g, "label: 'Lessons', when: '2021–2025', title: 'Six years of shipping', text: 'E-commerce products, payment integrations, interactive interfaces, and two promotions along the way.' }",
+            "label: 'Lessons', when: 'the long middle', title: 'Climbing in the fog', text: 'Some stretches have no view. Keep walking, and the valley opens up.' }")
+g = sub1(g, "label: 'What drives me', when: 'always', title: 'Make it actually work', text: 'For the shop owner who needs orders, and the team that needs it shipped. Find the real problem, then fix it.' }",
+            "label: 'What drives him', when: 'always', title: 'Find the real problem', text: 'Same habit as the repair bench: look closely, find what is really wrong, then fix it.' }")
+g, n = re.subn(r'<section class="world" id="web".*?</section>\n\n', '', g, flags=re.S); assert n == 1
+g, n = re.subn(r'  /\* ===== web world: a site assembles itself ===== \*/.*?\n  }\n\n', '', g, flags=re.S); assert n == 1
+g = sub1(g, 'hobbiesTick(); webTick(); navTick();', 'hobbiesTick(); navTick();')
+g, n = re.subn(r'/\* web world \*/\n(#web[^\n]*\n)+', '', g); assert n == 1
+g, n = re.subn(r'  #web [^\n]*\n', '', g); assert n == 2
+assert '#web' not in g and 'webTick' not in g and 'Mehar' not in g, 'web world left over'
 # the site is live: the footer invites visitors to make their own instead of saying "coming soon"
 g = sub1(g, '&nbsp; Made with Freako · getfreako.com is coming soon</span>', '&nbsp; Made with Freako · <a href="/" style="color:inherit">Make yours at getfreako.com</a></span>')
 # the eye mark above the "Your turn" call to action
@@ -235,12 +261,12 @@ i = g.index('</style>') + len('</style>')
 gopi_ld = [ORG, {"@context": "https://schema.org", "@type": "ProfilePage", "url": CFG['origin'] + "/gopi/",
            "name": "Gopi Sekar's Freako story", "isPartOf": {"@id": CFG['origin'] + "/#website"},
            "mainEntity": {"@type": "Person", "name": CFG['owner'], "homeLocation": {"@type": "Place", "name": f"{CFG['city']}, {CFG['state']}"},
-                          "knowsAbout": ["Phone and laptop repair", "Trekking", "Badminton", "Cricket", "Web development"]}},
+                          "knowsAbout": ["Phone and laptop repair", "Trekking", "Badminton", "Cricket"]}},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                {"@type": "ListItem", "position": 1, "name": "Freako", "item": CFG['origin'] + "/"},
                {"@type": "ListItem", "position": 2, "name": "Gopi's story", "item": CFG['origin'] + "/gopi/"}]}]
 gopi_head = head("Gopi's Freako story: repair bench, treks, badminton, cricket | Freako",
-                 "An example Freako story page: five animated worlds built from what Gopi from Erode loves, from fixing phones to trekking, badminton, cricket and building websites. Make yours free.",
+                 "An example Freako story page: four animated worlds built from what Gopi from Erode loves: fixing phones, trekking, badminton and cricket. Make yours free.",
                  "/gopi/", image='/img/og-image.jpg', ld=gopi_ld)
 g = gopi_head + g[:i] + '\n</head>\n<body>' + g[i:]
 g = g.rstrip() + '\n<div id="fq-host" hidden></div>\n<script src="/js/quiz.js"></script>\n</body>\n</html>\n'
@@ -261,8 +287,8 @@ service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Fre
 
 # ---------------------------------------------------------------- SEO guide pages (tools/guides/*.html)
 # Each file starts with <!--meta {json} --> (title, desc, eyebrow, h1, crumb, image, faq[, quiz]) followed by the article body.
-UPDATED_ISO = '2026-12-15'
-UPDATED_HUMAN = '15 December 2026'
+UPDATED_ISO = "2026-12-16"
+UPDATED_HUMAN = "16 December 2026"
 GUIDE_ORDER = ['birthday-website', 'birthday-wishes-in-tamil', 'birthday-wishes-in-hindi', 'gift-for-best-friend', 'birthday-surprise-for-husband', 'birthday-surprise-for-wife', 'birthday-surprise-for-girlfriend',
                'birthday-surprise-for-boyfriend', 'farewell-gift-for-colleague', 'gift-for-cricket-lover']
 GUIDES = []
@@ -276,13 +302,13 @@ for slug in GUIDE_ORDER:
 def strip_tags(x):
     return re.sub('<[^>]+>', '', x)
 
-IMG_SIZES = {'cricket': (800, 589), 'badminton': (800, 589), 'valley': (800, 447), 'webdev': (800, 589), 'bench': (800, 479), 'camp0': (960, 720)}
+IMG_SIZES = {'cricket': (800, 589), 'badminton': (800, 589), 'valley': (800, 447), 'bench': (800, 479), 'camp0': (960, 720)}
 guide_cards = ''.join(
     f'    <li><a href="/{g["slug"]}/"><span class="eyebrow">{g["eyebrow"]}</span><strong>{strip_tags(g["h1"])}</strong><span>{g["desc"]}</span></a></li>\n'
     for g in GUIDES)
 TOP = (ROOT / 'tools' / 'templates' / '_top_plain.html').read_text()
 TAIL = '{{footer}}\n<div id="fq-host" hidden></div>\n<script src="/js/quiz.js"></script>\n</body>\n</html>\n'
-AUTHOR = {"@type": "Person", "name": CFG['owner'], "url": CFG['origin'] + "/gopi/"}
+AUTHOR = {"@type": "Organization", "name": "Freako", "url": CFG['origin'] + "/"}  # never name a person as Freako's maker (owner's policy)
 
 def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -306,7 +332,7 @@ for g in GUIDES:
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Freako</a> <span aria-hidden="true">›</span> <a href="/ideas/">Gift ideas</a> <span aria-hidden="true">›</span> <span>{g["crumb"]}</span></nav>
 <span class="eyebrow">{g["eyebrow"]}</span>
 <h1>{g["h1"]}</h1>
-<p class="meta">By <a href="/gopi/">{CFG["owner"]}</a>, maker of Freako · Updated {UPDATED_HUMAN}</p>
+<p class="meta">By the Freako team · Updated {UPDATED_HUMAN}</p>
 <figure class="g-hero"><img src="{img800}" width="{w}" height="{h}" alt="A painted world from a Freako story page" fetchpriority="high"></figure>
 {g["body"]}
 <aside class="cta-box" aria-label="Make a Freako story">
