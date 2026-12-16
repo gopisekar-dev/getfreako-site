@@ -20,7 +20,7 @@ Most birthday website makers fill a template (cake, balloons, slideshow, song). 
 ## Pages
 - [Home](https://getfreako.com/): what Freako is, how it works, the freak quiz, FAQ
 - [Voice story](https://getfreako.com/speak/): speak instead of typing, in English, Tamil or Hindi
-- [Example story: Gopi](https://getfreako.com/gopi/): an example story made with Freako, five animated worlds (phone repair bench, trekking, badminton, cricket fast bowling, building websites)
+- [Example story: Gopi](https://getfreako.com/gopi/): an example story made with Freako, four animated worlds (phone repair bench, trekking, badminton, cricket fast bowling)
 - [Birthday website maker](https://getfreako.com/birthday-website/): what a birthday website is and how to make one with Freako
 - [Birthday wishes in Tamil](https://getfreako.com/birthday-wishes-in-tamil/): short Tamil wishes for family and friends, and how to turn yours into a story page
 - [Birthday wishes in Hindi](https://getfreako.com/birthday-wishes-in-hindi/): short Hindi wishes for friends and family
