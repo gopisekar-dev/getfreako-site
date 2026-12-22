@@ -1,0 +1,6 @@
+const CACHE='life-os-89ba34774893',FILES=["/life-os/app/assets/lib/@expo-google-fonts/anek-latin/400Regular/AnekLatin_400Regular.de8c801edf912c83c7c4ef650fa83dc5.ttf","/life-os/app/assets/lib/@expo-google-fonts/anek-latin/500Medium/AnekLatin_500Medium.b8098699db7b61f4c4dc5333a1c7b2b1.ttf","/life-os/app/assets/lib/@expo-google-fonts/anek-latin/600SemiBold/AnekLatin_600SemiBold.368bfdeb90dc870a4a828d04a29bdbe3.ttf","/life-os/app/assets/lib/@expo-google-fonts/anek-latin/800ExtraBold/AnekLatin_800ExtraBold.d403698d60d5b2c272abfcd3a2ae0f64.ttf","/life-os/app/expo/static/js/web/index-4399e923565a39eaa8c8eba9ab678eaa.js","/life-os/app/favicon.ico","/life-os/app/"];
+addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('life-os-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/life-os/app/')));
+ else e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
