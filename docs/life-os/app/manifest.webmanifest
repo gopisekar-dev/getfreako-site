@@ -6,8 +6,8 @@
  "start_url": "/life-os/app/",
  "scope": "/life-os/app/",
  "display": "standalone",
- "background_color": "#4A1240",
- "theme_color": "#4A1240",
+ "background_color": "#F6F5F2",
+ "theme_color": "#F6F5F2",
  "icons": [
   {
    "src": "../assets/icon-192.png",
