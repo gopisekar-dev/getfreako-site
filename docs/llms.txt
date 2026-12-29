@@ -37,3 +37,4 @@ Most birthday website makers fill a template (cake, balloons, slideshow, song). 
 
 ## Also from Freako
 - [Fresh Coach](https://getfreako.com/fitness/): a free fitness coach web app for India. Indian diet plan with recipes and a grocery list, injury-safe workouts, smart-scale tracking and a daily check-in. No sign-up. Its own summary is at https://getfreako.com/fitness/llms.txt
+- [Tools](https://getfreako.com/tools/): 444 tools for websites, apps, SEO, design, security and automation, with one plain sentence on what each is for. Checked on 28 December 2026.
