@@ -395,7 +395,9 @@ for name, path, title, desc, ld in pages:
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out)
 # ---------------------------------------------------------------- sitemap (the fitness app keeps its own, listed in robots.txt)
+TOOLS_ISO = '2026-12-29'  # docs/tools/ is hand-kept, not generated: change this when its list changes
 urls = ['/', '/speak/', '/ideas/'] + [f'/{g["slug"]}/' for g in GUIDES] + ['/gopi/', '/privacy/', '/terms/']
 (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{CFG["origin"]}{u}</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{CFG["origin"]}{u}</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n' for u in urls)
+    + f'  <url><loc>{CFG["origin"]}/tools/</loc><lastmod>{TOOLS_ISO}</lastmod></url>\n</urlset>\n')
 print('built', [p.name for p in SITE.rglob('*.html')])
