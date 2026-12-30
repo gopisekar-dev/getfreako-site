@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check your website, free | Freako Desk</title>
+<meta name="description" content="A free 13-point website check. See if enquiries reach you, if people can find you and if the site is safe, then get a plain one-page report.">
+<link rel="canonical" href="https://getfreako.com/desk/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#070908">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freako">
+<meta property="og:title" content="Check your website, free | Freako Desk">
+<meta property="og:description" content="A free 13-point website check. See if enquiries reach you, if people can find you and if the site is safe, then get a plain one-page report.">
+<meta property="og:url" content="https://getfreako.com/desk/">
+<meta property="og:image" content="https://getfreako.com/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freako Desk website check","url":"https://getfreako.com/desk/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A free 13-point website check. See if enquiries reach you, if people can find you and if the site is safe, then get a plain one-page report.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://getfreako.com/#org"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<!-- Freako Desk, hand-kept (build.py only writes its sitemap entry). No analytics on this page. -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w">
+  <a class="brand" href="/" aria-label="Freako home">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
+  <nav aria-label="Main"><a class="hide-sm" href="/gopi/">Example</a><a class="hide-sm" href="/ideas/">Gift ideas</a><a class="hide-sm" href="/#faq">FAQ</a><a class="hide-sm" href="/fitness/">Fitness</a><a class="hide-sm" href="/tools/">Tools</a><a class="btn solid" href="/#start">Start free</a></nav>
+</div></header>
+<main id="main" class="w dk">
+<div class="dk-intro">
+  <h1>Check your website</h1>
+  <p class="lead">Thirteen quick checks for the ways a website loses customers. You get a one-page report that says what to fix first. Free, no account.</p>
+  <noscript><p class="dk-err">This check needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+  <form class="dk-form" id="start" novalidate>
+    <label>Website address<input type="text" id="address" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="yourshop.com" aria-describedby="err"></label>
+    <p class="dk-err" id="err" role="alert" hidden>Enter a website address such as yourshop.com.</p>
+    <label>Business name (optional, helps with the Google searches)<input type="text" id="bname" maxlength="120" autocomplete="organization"></label>
+    <fieldset><legend>Is this your website?</legend>
+      <div class="dk-opts">
+        <label><input type="radio" name="mine" value="yes" checked><span>Yes, I own or manage it</span></label>
+        <label><input type="radio" name="mine" value="no"><span>No, it’s someone else’s</span></label>
+      </div></fieldset>
+    <div><button class="btn solid" type="submit">Check this website</button></div>
+    <p class="dk-small">When you press Check, the domain name is sent to Google’s public DNS and to the domain registry to look up its records. Your answers stay in this browser. Freako doesn’t receive them.</p>
+  </form>
+</div>
+<div class="dk-confirm" id="confirm" role="alertdialog" aria-label="Please confirm" hidden></div>
+<section id="checks" aria-labelledby="checking" hidden>
+  <h2 id="checking" tabindex="-1">Checking</h2>
+  <p class="dk-small">This page can’t open the website for you, so you do the looking. If you’re not sure about something, choose Not checked.</p>
+  <div class="dk-look" id="look" aria-live="polite"></div>
+  <div class="dk-look" id="ask" hidden><h3>Only the owner can check these</h3><ul id="asklist"></ul><p class="dk-small">Never send a form on someone else’s website, even as a test. Ask them to do it.</p></div>
+  <div id="list" class="dk-intro"></div>
+  <p class="dk-err" id="unsaved" role="alert" hidden>This browser isn’t saving your answers. Copy the report before you close the page.</p>
+  <div class="dk-bar"><span id="count" role="status"></span><button class="btn solid" type="button" id="show">Show my report</button></div>
+</section>
+<section id="report" aria-labelledby="rt" hidden>
+  <article class="dk-paper" id="paper"></article>
+  <div class="dk-acts"><button class="btn solid" type="button" id="copy">Copy report</button><button class="btn ghost" type="button" id="share">Share</button><button class="btn ghost" type="button" id="print">Print or save as PDF</button></div>
+  <p class="dk-status" id="status" role="status"></p>
+</section>
+<section aria-labelledby="keep-h">
+  <h2 id="keep-h">Your answers stay with you</h2>
+  <p class="dk-small">They are saved on this device only. Clearing your browser’s data deletes them. To move them to another phone or laptop, save a backup here and restore it there.</p>
+  <div class="dk-acts"><span id="keep" class="dk-acts" hidden><button class="btn ghost" type="button" id="backup">Save a backup</button><button class="btn ghost" type="button" id="wipe">Delete everything</button></span>
+  <label class="btn ghost dk-file">Restore a backup<input type="file" id="restore" accept="application/json,.json"></label></div>
+  <p class="dk-status" id="rstatus" role="status"></p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="sf-in">
+    <a class="sf-brand" href="/" aria-label="Freako home">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
+    <p>Everyone is a freak for something. Made in Erode, Tamil Nadu.</p>
+    <nav aria-label="Footer"><a href="/gopi/">Example story</a><a href="/birthday-website/">Birthday website</a><a href="/ideas/">Gift ideas</a><a href="/fitness/">Fresh Coach fitness app</a><a href="/tools/">Tools</a><a href="/#faq">FAQ</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    <div class="sf-social"><a href="mailto:gopineha.apple@gmail.com" aria-label="Email Freako" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://www.instagram.com/getfreako/" rel="noopener" target="_blank" aria-label="Freako on Instagram (@getfreako)" title="Instagram @getfreako"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a></div>
+    <small>© 2026 Freako.</small>
+  </div>
+</footer>
+<script src="desk.js"></script>
+</body>
+</html>
