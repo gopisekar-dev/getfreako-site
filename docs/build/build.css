@@ -1,0 +1,28 @@
+/* Freako build planner. Uses /css/site.css and /desk/desk.css; only what is new lives here. */
+.bp-needs{display:grid}
+.bp .bp-needs label,.bp .bp-done{display:flex;gap:14px;align-items:center;min-height:48px;padding:8px 0;color:var(--paper);font-size:16px;cursor:pointer}
+.bp-needs label{border-top:1px solid var(--line)}
+.bp input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--orange)}
+.bp input[type=checkbox]:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#fit{display:grid;gap:14px}
+.bp-fit{background:var(--ink-2);border-radius:10px;padding:18px 20px;display:grid;gap:8px}
+.bp-fit h3{font-size:22px}
+.bp-steps{list-style:none;margin:0;padding:0;display:grid}
+.bp-steps>li{border-top:1px solid var(--line);padding:26px 0;display:grid;gap:12px}
+.bp-steps h3{font-size:24px}
+.bp-you{color:var(--orange);font-weight:600}
+.bp-note{border:1px solid var(--bad);border-radius:10px;padding:12px 14px}
+.bp-tools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bp-tools a{font-weight:600}
+.bp-r{color:var(--dim);font-size:15px;white-space:nowrap}
+.bp-r.job{color:var(--ok)}
+.bp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--orange);font-weight:600}
+.bp summary::before{content:"+";width:20px;font-size:20px}.bp details[open] summary::before{content:"–"}
+.bp-ask{background:var(--ink-2);border-radius:10px;padding:14px 16px;margin:4px 0 12px}
+@media print{
+ /* desk.css hides everything but its report when printing: :not(#report) here outranks that */
+ .dk.bp>*:not(#report):not(.bp-noprint){display:block!important}
+ .bp,.bp *{color:#1a1712!important;background:none!important}
+ .bp .btn,.bp details,.bp .dk-acts,.bp .dk-bar,.bp .dk-status,.bp #sure{display:none!important}
+ .bp-steps>li{break-inside:avoid;padding:12px 0}
+}
