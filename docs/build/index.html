@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan your website or app, free | Freako</title>
+<meta name="description" content="Free planner for a website, web app or phone app. Get a suggested tech stack, the steps from brief to launch and free tools for each step.">
+<link rel="canonical" href="https://getfreako.com/build/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#070908">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freako">
+<meta property="og:title" content="Plan your website or app, free | Freako">
+<meta property="og:description" content="Free planner for a website, web app or phone app. Get a suggested tech stack, the steps from brief to launch and free tools for each step.">
+<meta property="og:url" content="https://getfreako.com/build/">
+<meta property="og:image" content="https://getfreako.com/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freako build planner","url":"https://getfreako.com/build/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Free planner for a website, web app or phone app. Get a suggested tech stack, the steps from brief to launch and free tools for each step.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://getfreako.com/#org"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/desk/desk.css">
+<link rel="stylesheet" href="build.css">
+</head>
+<body>
+<!-- Build planner, hand-kept (build.py only writes its sitemap entry). No analytics on this page. -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w">
+  <a class="brand" href="/" aria-label="Freako home">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
+  <nav aria-label="Main"><a class="hide-sm" href="/gopi/">Example</a><a class="hide-sm" href="/ideas/">Gift ideas</a><a class="hide-sm" href="/#faq">FAQ</a><a class="hide-sm" href="/fitness/">Fitness</a><a class="hide-sm" href="/tools/">Tools</a><a class="btn solid" href="/#start">Start free</a></nav>
+</div></header>
+<main id="main" class="w dk bp">
+<div class="dk-intro">
+  <h1>Plan your website or app</h1>
+  <p class="lead">Say what you need. Get a suggested tech stack, the steps from brief to launch, free tools for each step and messages to give your AI assistant. Free, no account.</p>
+  <noscript><p class="dk-err">This planner needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+  <form class="dk-form" onsubmit="return false">
+    <label for="pname">Project name (optional)<input type="text" id="pname" maxlength="120" autocomplete="off"></label>
+    <fieldset><legend>What are you building?</legend><div class="dk-opts" id="types"></div></fieldset>
+    <fieldset><legend>Tick everything that is true</legend><div class="bp-needs" id="needs"></div></fieldset>
+  </form>
+  <p class="dk-err" id="unsaved" role="alert" hidden>This browser isn’t saving your plan. Copy it before you close the page.</p>
+</div>
+<section aria-labelledby="fit-h"><h2 id="fit-h">Suggested tech stack</h2><div id="fit" role="status"></div><p class="dk-small">This is a starting point. Check it against your budget, your team and the rules where you live.</p></section>
+<section aria-labelledby="steps-h"><h2 id="steps-h">Your steps</h2>
+  <p class="dk-small">The tools are for the usual base. With another stack, keep the steps and the checks, and change the build tools. Tools marked “Worked in our test” did a real job in our small trials in December 2026. That is a good sign, not a promise.</p>
+  <ol class="bp-steps" id="steps"></ol>
+  <div class="dk-bar"><span id="count" role="status"></span><button class="btn solid" type="button" id="copy">Copy my plan</button></div>
+  <div class="dk-acts"><button class="btn ghost" type="button" id="print">Print or save as PDF</button><button class="btn ghost" type="button" id="wipe">Delete my plan</button></div>
+  <div class="dk-confirm" id="sure" role="alertdialog" aria-label="Please confirm" hidden><p>Delete this plan and your notes from this browser?</p><div class="dk-acts"><button class="btn solid" type="button" id="yes">Delete</button><button class="btn ghost" type="button" id="no">Keep it</button></div></div>
+  <p class="dk-status" id="status" role="status"></p>
+</section>
+<section class="bp-noprint" aria-labelledby="keep-h"><h2 id="keep-h">Good to know</h2>
+  <p class="dk-small">Your plan stays in this browser. Freako doesn’t receive it. Clearing your browser’s data deletes it, so copy anything you want to keep.</p>
+  <p class="dk-small">Freako is not connected to the projects listed here. Read each licence before you use a tool. Next, <a href="/pipeline/">take the plan through design, testing and launch</a>. <a href="/tools/">See all 444 tools</a>, or <a href="/desk/">check a website you already have</a>.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="sf-in">
+    <a class="sf-brand" href="/" aria-label="Freako home">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
+    <p>Everyone is a freak for something. Made in Erode, Tamil Nadu.</p>
+    <nav aria-label="Footer"><a href="/gopi/">Example story</a><a href="/birthday-website/">Birthday website</a><a href="/ideas/">Gift ideas</a><a href="/fitness/">Fresh Coach fitness app</a><a href="/tools/">Tools</a><a href="/#faq">FAQ</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    <div class="sf-social"><a href="mailto:gopineha.apple@gmail.com" aria-label="Email Freako" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://www.instagram.com/getfreako/" rel="noopener" target="_blank" aria-label="Freako on Instagram (@getfreako)" title="Instagram @getfreako"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg></a></div>
+    <small>© 2026 Freako.</small>
+  </div>
+</footer>
+<script src="build.js"></script>
+</body>
+</html>

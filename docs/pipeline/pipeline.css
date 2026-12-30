@@ -1,0 +1,33 @@
+/* Freako project pipeline. Uses /css/site.css; everything here is scoped to .pl. */
+.pl [hidden],.pl[hidden]{display:none!important}
+main.pl{padding-top:clamp(28px,5vw,60px);padding-bottom:72px;display:grid;gap:36px}
+.pl>*,.pl .two>*,.pl .ck>*{min-width:0}
+.pl-intro{display:grid;gap:16px}
+.pl h1{font-size:clamp(36px,7vw,72px);overflow-wrap:anywhere}.pl .pl-head h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px}
+.pl h2{font-size:clamp(24px,3.4vw,32px)}.pl h3{font-size:20px;line-height:1.2}
+.pl p{max-width:68ch;overflow-wrap:anywhere}.pl a:not(.btn){color:var(--orange)}
+.pl section{padding:0;border:0}.pl>section{display:grid;gap:14px}
+.pl ul{list-style:none;margin:0;padding:0}.pl-six{margin:0;padding-left:22px;display:grid;gap:8px;max-width:68ch}
+.pl .dim,.pl .sm{color:var(--dim)}.pl .sm{font-size:15px}.pl .err,.pl .late{color:#ff9a80;font-weight:600}
+.pl button{min-height:46px;border-radius:999px;padding:9px 18px;font-weight:600;font-size:16px;line-height:1.2;background:transparent;color:var(--paper);border:1px solid #6b7069;cursor:pointer}
+.pl button:hover{border-color:var(--orange)}.pl button.go{background:var(--orange);border-color:var(--orange);color:var(--ink)}.pl button.in{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.pl button.q{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--orange)}.pl button:disabled{opacity:.45;cursor:not-allowed}
+.pl .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pl .pl-top{justify-content:space-between;align-items:flex-start;margin-bottom:14px}.pl .pl-bar{margin-bottom:22px}.pl .pl-top h2{margin-bottom:8px}
+.pl .pill{background:var(--paper);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:15px;font-weight:600}.pl .pill.w{background:var(--orange);max-width:none;margin:0}
+.pl .map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:26px 0 30px;position:relative}
+.pl .map::before{content:"";position:absolute;left:8.33%;right:8.33%;top:21px;height:4px;background:var(--orange)}
+.pl .map button{border:0;border-radius:8px;padding:0 1px 6px;min-height:88px;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(13px,2.3vw,17px)}
+.pl .map i{font-style:normal;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:4px solid var(--orange);background:var(--ink);font:700 18px/1 var(--display)}
+.pl .map .ok i{background:var(--orange);color:var(--ink)}.pl .map .at i{box-shadow:0 0 0 4px var(--paper)}.pl .map [aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--orange);text-underline-offset:6px}.pl .map small{font-size:13px;font-weight:400;color:var(--dim)}
+.pl .mini{display:flex;gap:5px}.pl .mini b{width:24px;height:9px;border:2px solid var(--orange);border-radius:5px}.pl .mini .ok{background:var(--orange)}.pl .mini .at{background:var(--paper);border-color:var(--paper)}
+.pl .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}.pl .pl-card{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}.pl .pl-card h2{font-size:24px}.pl .pl-card h2 a{color:var(--paper);text-decoration-color:var(--orange);text-underline-offset:4px}
+.pl .two{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:44px;align-items:start}
+.pl .li{border-top:1px solid var(--line);padding:14px 0}.pl .li p{margin-top:4px}.pl .li .row{margin-top:8px}
+.pl .ck{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:start}.pl .ck>button:first-child{width:38px;height:38px;min-height:38px;margin:3px;padding:0;border-radius:8px;border:2px solid var(--dim);font-size:20px;line-height:1}.pl .ck .d{background:#8fd3ae;border-color:#8fd3ae!important;color:var(--ink)}.pl .ck .n{border-style:dashed!important}.pl .ck small{display:block;font-size:15px;color:var(--dim)}
+.pl .gate{border:2px solid var(--orange);border-radius:12px;padding:18px;margin-top:18px;display:grid;gap:10px;justify-items:start}.pl .gate.ok{border-color:#8fd3ae}.pl .gate ul{list-style:disc;padding-left:20px}
+.pl .sec{border-top:2px solid var(--dim)!important;padding:16px 0 26px!important}.pl .sec>.row{justify-content:space-between;margin-bottom:8px}.pl .sec h2{margin-bottom:6px;font-size:24px}
+dialog.pl{border:1px solid #6b7069;border-radius:14px;background:var(--ink-2);color:var(--paper);padding:22px;width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog.pl::backdrop{background:rgba(0,0,0,.72)}dialog.pl .row{margin-top:16px}dialog.pl h2{margin-bottom:10px}
+.pl label{display:block;font-weight:600;margin-top:14px}.pl label small{display:block;font-weight:400;font-size:15px;color:var(--dim)}
+.pl input,.pl select,.pl textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 13px;font:16px/1.4 var(--body);color:var(--paper);background:var(--ink);border:1px solid #6b7069;border-radius:10px}.pl textarea{min-height:100px;resize:vertical}
+.toast.pl{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);display:flex;gap:12px;align-items:center;background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 16px;z-index:60}.toast.pl button{color:var(--ink)}
+@media(max-width:820px){.pl .two{grid-template-columns:minmax(0,1fr);gap:20px}}
