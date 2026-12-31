@@ -8,22 +8,22 @@ const TYPES = { w: 'Website', a: 'Web app', p: 'Phone app' };
 
 const NEEDS = [
   { id: 'wp', label: 'It already uses WordPress and should stay there', stack: 'Stay on WordPress',
-    why: 'Moving costs money and new training. Improve speed, safety and search on the site you have. Try changes on a copy of the site first.' },
+    why: 'Improve the site you have. Try changes on a copy first.' },
   { id: 'shop', label: 'It is an online shop', stack: 'Compare shop systems first',
-    why: 'Stock, tax, delivery and refunds are a lot to build yourself. If the shop already runs on WooCommerce, start there. Medusa can sit behind a Next.js site. Do a small trial before you commit.' },
+    why: 'Stock, tax and refunds are a lot to build yourself. Already on WooCommerce? Start there. If not, Medusa can work with a Next.js site.' },
   { id: 'small', label: 'A simple site with no logins and few text changes', stack: 'Astro',
-    why: 'It sends far less code to the visitor and has no database to look after. If logins or bookings may come later, use the usual base.' },
+    why: 'Fast, with no database to look after. If logins or bookings may come later, use Next.js and Payload.' },
   { id: 'device', label: 'A phone app with heavy games, Bluetooth devices or constant background work', stack: 'Test the hard feature first, then decide',
-    why: 'Expo can use native code, so it may still fit. If the trial fails, build native apps: Swift for iPhone, Kotlin for Android. Native means looking after two apps.' },
+    why: 'Try it in Expo. If that fails, build two native apps: Swift for iPhone, Kotlin for Android.' },
   { id: 'team', label: 'A team or hosting company requires a certain technology', stack: 'Use what that team can maintain',
-    why: 'They live with it afterwards. Ask for their versions, their limits and who will look after it.' },
+    why: 'Ask for their versions, their limits and who will look after it.' },
   { id: 'data', label: 'Private records, or data that must stay in one country', stack: 'The usual base, with Postgres in the right country',
-    why: 'Keep Next.js and Payload, and choose a Postgres host in the country you need. Ask a professional about the legal rules.' },
+    why: 'Use Next.js and Payload with a Postgres host in that country. Ask a professional about the legal rules.' },
   { id: 'desk', label: 'It must be a Windows or Mac program', stack: 'Tauri around web screens',
-    why: 'It can reuse web screens. First ask if a web app would be enough. Test on real Windows and Mac computers.' }
+    why: 'First ask if a web app would be enough.' }
 ];
 const BASE = { stack: 'The usual base: Next.js and Payload, plus Expo for a phone app',
-  why: 'One language and one server can cover a website, a web app and a phone app, so there is less to learn and look after. Test a phone app on real phones.' };
+  why: 'One language and one server cover all three, so there is less to look after.' };
 
 /* tools: [project on GitHub, what it does here] */
 const STEPS = [
