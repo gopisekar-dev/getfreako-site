@@ -14,8 +14,6 @@
 .bp-note{border:1px solid var(--bad);border-radius:10px;padding:12px 14px}
 .bp-tools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .bp-tools a{font-weight:600}
-.bp-r{color:var(--dim);font-size:15px;white-space:nowrap}
-.bp-r.job{color:var(--ok)}
 .bp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--orange);font-weight:600}
 .bp summary::before{content:"+";width:20px;font-size:20px}.bp details[open] summary::before{content:"–"}
 .bp-ask{background:var(--ink-2);border-radius:10px;padding:14px 16px;margin:4px 0 12px}

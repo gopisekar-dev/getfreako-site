@@ -7,7 +7,7 @@ main.pl{padding-top:clamp(28px,5vw,60px);padding-bottom:72px;display:grid;gap:36
 .pl h2{font-size:clamp(24px,3.4vw,32px)}.pl h3{font-size:20px;line-height:1.2}
 .pl p{max-width:68ch;overflow-wrap:anywhere}.pl a:not(.btn){color:var(--orange)}
 .pl section{padding:0;border:0}.pl>section{display:grid;gap:14px}
-.pl ul{list-style:none;margin:0;padding:0}.pl-six{margin:0;padding-left:22px;display:grid;gap:8px;max-width:68ch}
+.pl ul{list-style:none;margin:0;padding:0}
 .pl .dim,.pl .sm{color:var(--dim)}.pl .sm{font-size:15px}.pl .err,.pl .late{color:#ff9a80;font-weight:600}
 .pl button{min-height:46px;border-radius:999px;padding:9px 18px;font-weight:600;font-size:16px;line-height:1.2;background:transparent;color:var(--paper);border:1px solid #6b7069;cursor:pointer}
 .pl button:hover{border-color:var(--orange)}.pl button.go{background:var(--orange);border-color:var(--orange);color:var(--ink)}.pl button.in{background:var(--paper);border-color:var(--paper);color:var(--ink)}
