@@ -13,6 +13,8 @@ Static site for Freako, served by GitHub Pages from `docs/`.
 - `docs/build/` (getfreako.com/build/) is the build planner. Hand-kept: `index.html`, `build.js` (`NEEDS` drives the stack suggestion, `STEPS` the plan) and `build.css`. It also uses `docs/desk/desk.css`, so check both pages after changing that file. No server and no analytics; plans stay in the visitor's browser. `build.py` only writes its sitemap entry.
 - `docs/pipeline/` (getfreako.com/pipeline/) is the Project pipeline. Hand-kept: `index.html`, `pipeline.js` (the `S` list holds the stages and checks; keep the ids) and `pipeline.css`. No server and no analytics; projects stay in the visitor's browser, with backup and restore. It reads a plan saved by `docs/build/`. `build.py` only writes its sitemap entry.
 
+- Creator reel pages (e.g. getfreako.com/suryaontherun/): private pages to show a creator the reel we made and ask their OK. Make one with `python3 tools/new_creator_page.py --handle <ig handle> --name <first name> --video <approved reel>`; it writes `docs/<handle>/` (index.html, compressed reel.mp4, poster.jpg) from `tools/creator-page/template.html`. Pages are noindex, not in the sitemap and not linked anywhere. Take one down by deleting its folder.
+
 Rebuild: `python3 tools/build.py`
 
 ## Deploy
