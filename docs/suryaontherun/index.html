@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surya's freak story | Freako</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="description" content="A short painted story reel Freako made for Surya.">
+<meta name="theme-color" content="#070908">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Freako">
+<meta property="og:title" content="Surya's freak story">
+<meta property="og:description" content="A short painted story reel we made for you. Tap to watch.">
+<meta property="og:url" content="https://getfreako.com/suryaontherun/">
+<meta property="og:image" content="https://getfreako.com/suryaontherun/poster.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="poster.jpg">
+<style>
+:root{--ink:#070908;--paper:#f5eee0;--muted:#b9b2a4;--acc:#ff8a3d}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--ink);color:var(--paper);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100svh;display:grid;justify-items:center;gap:18px;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.brand{display:inline-flex;align-items:flex-end;gap:2px;color:var(--paper);text-decoration:none;font:800 26px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.brand svg{width:22px;height:23px;color:var(--acc);margin-bottom:1px}
+.hi{text-align:center;max-width:440px}
+.hi h1{font:800 clamp(26px,7vw,36px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.hi p{color:var(--muted);margin-top:6px}
+.reel{position:relative;width:min(100%,420px,calc((100svh - 230px) * .5625));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000 url(poster.jpg) center/cover;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(245,238,224,.08)}
+.reel video{width:100%;height:100%;display:block;object-fit:cover;background:transparent}
+.play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));color:var(--paper);cursor:pointer;font:600 15px "Instrument Sans",system-ui,sans-serif}
+.play span{display:grid;justify-items:center;gap:10px}
+.play i{width:78px;height:78px;border-radius:50%;background:rgba(7,9,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;box-shadow:0 0 0 2px rgba(245,238,224,.7)}
+.play i::after{content:"";margin-left:6px;border-left:24px solid var(--paper);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.played .play{display:none}
+.note{max-width:440px;text-align:center;color:var(--muted);font-size:14.5px}
+.note b{color:var(--paper);font-weight:600}
+.line{font:700 15px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc);text-align:center}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="https://getfreako.com/" aria-label="Freako">freak<svg viewBox="0 0 84 88" aria-hidden="true"><ellipse cx="30" cy="54" rx="25" ry="33" fill="currentColor"/><ellipse cx="20.5" cy="40" rx="9" ry="10.5" fill="#f5eee0"/><circle cx="39" cy="69" r="4.6" fill="#f5eee0"/><path d="M70 4 L73.2 13.8 L83 17 L73.2 20.2 L70 30 L66.8 20.2 L57 17 L66.8 13.8 Z" fill="#f5eee0"/></svg></a>
+  <div class="hi">
+    <h1>Hi Surya, we made this for you.</h1>
+    <p>A short painted story about your running journey.</p>
+  </div>
+  <div class="reel" id="reel">
+    <video id="v" src="reel.mp4" poster="poster.jpg" preload="metadata" playsinline webkit-playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+    <button class="play" id="play" type="button" aria-label="Play Surya's story with sound"><span><i></i>Tap to watch (sound on)</span></button>
+  </div>
+  <p class="line">Not everyone has a talent, but everyone loves something.</p>
+  <p class="note">This page is only for <b>@suryaontherun</b>. It's not listed anywhere or on Google, and only people with this link can open it. If you'd rather we don't use it, just tell us and we'll take it down.</p>
+  <a class="btn" href="https://ig.me/m/getfreako" rel="noopener">Reply to @getfreako</a>
+</main>
+<script>
+(function(){var v=document.getElementById('v'),r=document.getElementById('reel'),b=document.getElementById('play');
+b.addEventListener('click',function(){r.classList.add('played');v.controls=true;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});});
+v.addEventListener('ended',function(){v.currentTime=0;});})();
+</script>
+</body>
+</html>
